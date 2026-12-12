@@ -765,6 +765,15 @@
       letter-spacing: 0.02em;
     }
 
+    .handpan-deg {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      line-height: 1;
+      color: var(--accent-terracotta);
+      opacity: 0.82;
+      margin-bottom: 1px;
+    }
+
     @keyframes handpanRingOut {
       0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.78; }
       100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
@@ -1176,6 +1185,227 @@
       gap: 8px;
     }
 
+    /* =====================================================================
+     * 12B. SUBTLE BILINGUAL COURSE ENTRY & BROCHURE MODAL
+     * ===================================================================== */
+    .footer-course-row {
+      max-width: 1180px;
+      margin: 12px auto 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-brand-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+    }
+
+    .footer-brand-mark {
+      font-family: var(--font-brand);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      color: var(--accent-pine);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .course-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-terracotta);
+      background: transparent;
+      color: var(--accent-terracotta);
+      font-size: 12px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .course-outline-btn:hover {
+      background: rgba(184, 107, 75, 0.1);
+      background: color-mix(in srgb, var(--accent-terracotta) 10%, transparent);
+    }
+
+    .journal-postscript {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .journal-postscript-text {
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .journal-postscript-link {
+      align-self: flex-start;
+      font-size: 11.5px;
+      color: var(--accent-terracotta);
+      font-family: var(--font-serif);
+      padding: 2px 0;
+      border-bottom: 1px solid rgba(184, 107, 75, 0.35);
+      transition: opacity 0.2s ease;
+    }
+
+    .journal-postscript-link:hover { opacity: 0.78; }
+
+    .course-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 65;
+      background: rgba(23, 38, 32, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .course-modal-backdrop.open { display: flex; }
+
+    .course-modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      color: var(--text-primary);
+    }
+
+    .course-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(197, 160, 89, 0.14);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      color: var(--accent-pine);
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .course-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .course-step-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .course-step-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--accent-pine);
+      font-weight: 500;
+    }
+
+    .course-step-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .course-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 0 2px;
+    }
+
+    .course-contact-box {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(184, 107, 75, 0.08);
+      border: 1px solid rgba(184, 107, 75, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .channel-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .channel-chip:hover { border-color: var(--accent-terracotta); }
+
+    .channel-mini-copy {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--accent-terracotta);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .course-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
     kbd {
       padding: 1px 6px;
       border-radius: 5px;
@@ -1501,9 +1731,12 @@
           <div class="inst-head">
             <div>
               <h3 class="inst-title" id="handpan-title" data-i18n="handpanTitle">手碟 · Handpan</h3>
-              <p class="inst-sub" data-i18n="handpanSub">中央 Ding 跟随全局主调，支持多点触控、滑屏划奏与空白碟面 Tak 拍击</p>
+              <p class="inst-sub" data-i18n="handpanSub">真实手碟左右交替 Z 字排布（由下至上音高递增），支持多点触控、滑奏与 Tak 拍击</p>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;">
+              <button id="btn-handpan-mirror" type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;">
+                <span data-i18n="handpanMirrorRight">1在右 · 右手型</span>
+              </button>
               <button id="btn-handpan-keys" type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;">
                 <span data-i18n="handpanKeyHints">显示键位</span>
               </button>
@@ -1513,7 +1746,7 @@
             </div>
           </div>
           <div id="handpan-stage" class="circular-stage handpan-shell"></div>
-          <p style="font-size:11px;color:var(--text-muted);text-align:center;margin:0;" data-i18n="handpanTip">中心音色浑厚 · 边缘泛音清亮 · 空白处轻拍 Tak · 键盘 Space / A S D F J K L ; / B</p>
+          <p style="font-size:11px;color:var(--text-muted);text-align:center;margin:0;" data-i18n="handpanTip">由下至上左右交替 1→8 · 中心浑厚/边缘清亮 · 空白处 Tak · 键盘左手 F D S A / 右手 J K L ; / Space / B</p>
         </div>
 
         <!-- Steel Tongue Drum -->
@@ -1808,6 +2041,13 @@
       <span data-i18n="footerShortcuts">快捷键：<kbd>1</kbd>–<kbd>7</kbd> 脉轮颂钵 · <kbd>Space</kbd> 藏式碰铃 · <kbd>Esc</kbd> 回归寂静</span>
       <span style="font-family:var(--font-brand);letter-spacing:0.16em;">MOKSHA LAB · Ancient Wisdom, Tested in Your Own Body</span>
     </div>
+    <div class="footer-course-row">
+      <div class="footer-brand-line">
+        <span class="footer-brand-mark">MOKSHA <span class="brand-dot" style="margin-left:0;"></span> LAB</span>
+        <span data-i18n="footerCourseTagline">听见声音，回到寂静 · 东方智慧与觉知实验室</span>
+      </div>
+      <button id="btn-open-course-footer" type="button" class="course-outline-btn" data-i18n="footerCourseBtn">了解中英双语入门课 →</button>
+    </div>
   </footer>
 
   <!-- ==================== STILLNESS OVERLAY ==================== -->
@@ -1829,7 +2069,8 @@
         <h3 style="font-family:var(--font-serif);font-size:18px;color:var(--accent-pine);margin:0;" data-i18n="handpanTitle">手碟 · Handpan</h3>
         <p id="handpan-focus-meta" style="font-size:12px;color:var(--text-muted);margin:2px 0 0;"></p>
       </div>
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+        <button id="btn-focus-mirror" type="button" class="pill-btn" data-i18n="handpanMirrorRight">1在右 · 右手型</button>
         <button id="btn-focus-keys" type="button" class="pill-btn" data-i18n="handpanKeyHints">显示键位</button>
         <button id="btn-focus-close" type="button" class="pill-btn primary" data-i18n="handpanFocusClose">返回实验室</button>
       </div>
@@ -1837,7 +2078,7 @@
 
     <div id="handpan-focus-stage" class="circular-stage handpan-shell handpan-focus-stage"></div>
 
-    <p style="font-size:12px;color:var(--text-muted);text-align:center;max-width:460px;margin:0;" data-i18n="handpanTip">中心音色浑厚 · 边缘泛音清亮 · 空白处轻拍 Tak · 键盘 Space / A S D F J K L ; / B</p>
+    <p style="font-size:12px;color:var(--text-muted);text-align:center;max-width:460px;margin:0;" data-i18n="handpanTip">由下至上左右交替 1→8 · 中心浑厚/边缘清亮 · 空白处 Tak · 键盘左手 F D S A / 右手 J K L ; / Space / B</p>
   </div>
 
   <!-- ==================== SOUND JOURNAL DRAWER ==================== -->
@@ -1907,8 +2148,68 @@
 
     <div style="padding:14px 20px;border-top:1px solid var(--border-hairline);background:var(--bg-subtle);">
       <button id="btn-copy-journal" type="button" class="pill-btn primary" style="width:100%;justify-content:center;padding:10px;" data-i18n="copyJournal">一键复制手账记录</button>
+      <div class="journal-postscript">
+        <p class="journal-postscript-text" data-i18n="journalCourseNote">如果你喜欢这种用身体听见声音的实验，欢迎翻看 Moksha Lab 三节中英双语音声疗愈入门课。</p>
+        <button id="btn-open-course-journal" type="button" class="journal-postscript-link" data-i18n="journalCourseLink">翻看双语课程小册子 →</button>
+      </div>
     </div>
   </aside>
+
+  <!-- ==================== BILINGUAL COURSE BROCHURE MODAL ==================== -->
+  <div id="course-modal-backdrop" class="course-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="course-modal-title">
+    <div class="course-modal">
+      <div class="course-modal-head">
+        <div>
+          <div class="course-badge" data-i18n="courseBadge">中英双语 · EN / ZH Bilingual · 面向海内外学员</div>
+          <h2 id="course-modal-title" style="font-family:var(--font-serif);font-size:18px;color:var(--accent-pine);margin:0 0 4px;" data-i18n="courseTitle">听见声音，回到寂静</h2>
+          <p style="font-size:12px;color:var(--text-muted);margin:0;" data-i18n="courseSubtitle">三节中英双语音声疗愈入门课 · 无需唱功，用身体体验声波</p>
+        </div>
+        <button id="btn-close-course" type="button" class="pill-btn" style="padding:4px 10px;flex-shrink:0;" aria-label="Close">✕</button>
+      </div>
+
+      <div class="course-steps">
+        <div class="course-step-item">
+          <span class="course-step-title" data-i18n="courseStep1Title">一 · 聆听共振</span>
+          <p class="course-step-desc" data-i18n="courseStep1Desc">感受声波与节律如何安抚神经系统，把思绪带回当下身体。</p>
+        </div>
+        <div class="course-step-item">
+          <span class="course-step-title" data-i18n="courseStep2Title">二 · 唤醒人声</span>
+          <p class="course-step-desc" data-i18n="courseStep2Desc">松开喉轮与自我审查，不考唱功，用呼吸与哼鸣发出自在之声。</p>
+        </div>
+        <div class="course-step-item">
+          <span class="course-step-title" data-i18n="courseStep3Title">三 · 器乐探索与回归寂静</span>
+          <p class="course-step-desc" data-i18n="courseStep3Desc">线上乐器互动探索与沉浸声浴，从有声之音走向 Anahata 无声安住。</p>
+        </div>
+      </div>
+
+      <div class="course-highlights">
+        <div data-i18n="courseHighlight1">• 附赠《声音实验手账》：课前课后真实体感记录，零打卡压力</div>
+        <div data-i18n="courseHighlight2">• 附赠《跨传统七脉轮唱诵指南》：含原字、读音与日常练习法</div>
+      </div>
+
+      <div class="course-contact-box">
+        <div style="font-family:var(--font-serif);font-size:12.5px;color:var(--accent-pine);" data-i18n="courseEarlyBird">早鸟名额预约 · 发送暗号「shanti」领取完整双语课纲</div>
+        <div class="contact-channels">
+          <a id="link-course-ig" href="https://instagram.com/moksha_lab" target="_blank" rel="noopener noreferrer" class="channel-chip">
+            <span>Instagram</span>
+            <strong id="text-course-ig" style="color:var(--accent-pine);">@moksha_lab</strong>
+            <span style="color:var(--text-muted);font-size:11px;">↗</span>
+          </a>
+          <div class="channel-chip">
+            <span data-i18n="wechatLabel">微信 / WeChat</span>
+            <strong id="text-course-wechat" style="color:var(--accent-pine);">yogtara</strong>
+            <button id="btn-copy-wechat" type="button" class="channel-mini-copy" data-i18n="copySmall">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-modal-actions">
+        <button id="btn-copy-keyword" type="button" class="pill-btn primary" style="flex:1;justify-content:center;padding:10px 16px;" data-i18n="courseCopyKeyword">复制暗号「shanti」</button>
+        <a id="link-course-booking" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn" style="display:none;text-decoration:none;padding:10px 14px;" data-i18n="courseBookingLink">查看详情 ↗</a>
+        <button id="btn-continue-listening" type="button" class="pill-btn" style="padding:10px 14px;" data-i18n="courseContinue">继续听声音</button>
+      </div>
+    </div>
+  </div>
 
   <div id="toast" class="toast"></div>
 
@@ -1916,6 +2217,17 @@
   <script>
     (function () {
       'use strict';
+
+      /* ------------------------------------------------------------------
+       * 0. EDITABLE COURSE & CONTACT CONFIG
+       * ------------------------------------------------------------------ */
+      const COURSE_CONFIG = {
+        keyword: 'shanti',
+        instagramHandle: '@moksha_lab',
+        instagramUrl: 'https://instagram.com/moksha_lab',
+        wechatId: 'yogtara',
+        bookingUrl: ''
+      };
 
       /* ------------------------------------------------------------------
        * 1. GLOBAL MUSIC THEORY & DYNAMIC TRANSPOSITION MATH
@@ -2070,11 +2382,13 @@
           rimStop: '停止持续',
           tapFeel: '轻敲感受',
           handpanTitle: '手碟 · Handpan',
-          handpanSub: '中央 Ding 跟随全局主调，支持多点触控、滑屏划奏与空白碟面 Tak 拍击',
+          handpanSub: '真实手碟左右交替 Z 字排布（由下至上音高递增），支持多点触控、滑奏与 Tak 拍击',
+          handpanMirrorRight: '1在右 · 右手型',
+          handpanMirrorLeft: '1在左 · 左手型',
           handpanKeyHints: '显示键位',
           handpanFocus: '放大独奏',
           handpanFocusClose: '返回实验室',
-          handpanTip: '中心音色浑厚 · 边缘泛音清亮 · 空白处轻拍 Tak · 键盘 Space / A S D F J K L ; / B',
+          handpanTip: '由下至上左右交替 1→8 · 中心浑厚/边缘清亮 · 空白处 Tak · 键盘左手 F D S A / 右手 J K L ; / Space / B',
           handpanTakName: '手碟 · Tak 金属拍击',
           handpanTakCue: '干脆轻柔的碟面节奏拍点',
           tongueTitle: '空灵鼓 · Steel Tongue Drum',
@@ -2160,7 +2474,30 @@
           waterDropCue: '一圈细微涟漪在水面荡开',
           mobileAudioBanner: '手机端请先轻点「开启声音」（iPhone 若无声请关闭左侧静音开关或佩戴耳机）',
           mobileUnlockBtn: '开启声音',
-          audioReadyToast: '声音引擎已就绪，轻触任意乐器即可体验'
+          audioReadyToast: '声音引擎已就绪，轻触任意乐器即可体验',
+          footerCourseTagline: '听见声音，回到寂静 · 东方智慧与觉知实验室',
+          footerCourseBtn: '了解中英双语入门课 →',
+          journalCourseNote: '如果你喜欢这种用身体听见声音的实验，欢迎翻看 Moksha Lab 三节中英双语音声疗愈入门课。',
+          journalCourseLink: '翻看双语课程小册子 →',
+          courseBadge: '中英双语 · EN / ZH Bilingual · 面向海内外学员',
+          courseTitle: '听见声音，回到寂静',
+          courseSubtitle: '三节中英双语音声疗愈入门课 · 无需唱功，用身体体验声波',
+          courseStep1Title: '一 · 聆听共振',
+          courseStep1Desc: '感受声波与节律如何安抚神经系统，把思绪带回当下身体。',
+          courseStep2Title: '二 · 唤醒人声',
+          courseStep2Desc: '松开喉轮与自我审查，不考唱功，用呼吸与哼鸣发出自在之声。',
+          courseStep3Title: '三 · 器乐探索与回归寂静',
+          courseStep3Desc: '线上乐器互动探索与沉浸声浴，从有声之音走向 Anahata 无声安住。',
+          courseHighlight1: '• 附赠《声音实验手账》：课前课后真实体感记录，零打卡压力',
+          courseHighlight2: '• 附赠《跨传统七脉轮唱诵指南》：含原字、读音与日常练习法',
+          courseEarlyBird: '早鸟名额预约 · 发送暗号「shanti」领取完整双语课纲',
+          wechatLabel: '微信 / WeChat',
+          copySmall: '复制',
+          courseCopyKeyword: '复制暗号「shanti」',
+          courseBookingLink: '查看详情 ↗',
+          courseContinue: '继续听声音',
+          copiedKeywordToast: '已复制暗号「shanti」· 发送至 IG @moksha_lab 或微信 yogtara 预约早鸟名额',
+          copiedWechatToast: '已复制微信号 yogtara，可直接前往微信添加'
         },
         en: {
           brandSub: 'Online Sound Healing Studio · Moksha Lab',
@@ -2212,11 +2549,13 @@
           rimStop: 'Stop',
           tapFeel: 'Tap & Feel',
           handpanTitle: 'Handpan',
-          handpanSub: 'Center Ding locks to Master Key · Multi-touch, Swipe Glissando & Shell Tak',
+          handpanSub: 'Authentic zig-zag L/R tonefield layout (ascending bottom to top) · Multi-touch, Swipe & Shell Tak',
+          handpanMirrorRight: '1-Right (Std)',
+          handpanMirrorLeft: '1-Left (Mirror)',
           handpanKeyHints: 'Key Hints',
           handpanFocus: 'Focus Mode',
           handpanFocusClose: 'Back to Studio',
-          handpanTip: 'Center = warm · Edge = bright · Blank shell = Tak · Keys: Space / A S D F J K L ; / B',
+          handpanTip: 'Ascending zig-zag 1→8 bottom to top · Center=warm / Edge=bright · Blank=Tak · Left: F D S A / Right: J K L ; / Space',
           handpanTakName: 'Handpan · Shell Tak',
           handpanTakCue: 'Crisp percussive metallic ghost-note',
           tongueTitle: 'Steel Tongue Drum',
@@ -2302,7 +2641,30 @@
           waterDropCue: 'A soft ripple expands across the water',
           mobileAudioBanner: 'On mobile, tap "Enable Sound" first (iPhone: turn off silent switch or wear headphones)',
           mobileUnlockBtn: 'Enable Sound',
-          audioReadyToast: 'Sound engine ready — tap any instrument to play'
+          audioReadyToast: 'Sound engine ready — tap any instrument to play',
+          footerCourseTagline: 'Hear the Sound, Return to Stillness · Somatic & Contemplative Lab',
+          footerCourseBtn: 'Explore Bilingual Intro Course →',
+          journalCourseNote: 'If this somatic sound experiment resonates with you, peek at our 3-session bilingual intro course.',
+          journalCourseLink: 'View Bilingual Course Guide →',
+          courseBadge: 'Bilingual EN / ZH · Open Worldwide',
+          courseTitle: 'Hear the Sound, Return to Stillness',
+          courseSubtitle: '3-Session Bilingual Sound Healing Intro Course (EN / ZH) · No singing skill needed',
+          courseStep1Title: '1 · Listening & Resonance',
+          courseStep1Desc: 'Experience how sound waves and rhythm soothe the nervous system and anchor the body.',
+          courseStep2Title: '2 · Awakening the Voice',
+          courseStep2Desc: 'Release throat self-judgment — breathe, sigh, and tone freely with zero performance pressure.',
+          courseStep3Title: '3 · Instrument Exploration & Stillness',
+          courseStep3Desc: 'Interactive instrument play and a closing sound bath, resting into Anahata silence.',
+          courseHighlight1: '• Includes Sound Journal: honest somatic check-ins with zero streak pressure',
+          courseHighlight2: '• Includes 7-Chakra Cross-Tradition Mantra Guidebook with daily practice cues',
+          courseEarlyBird: 'Early Bird Spots · Send keyword "shanti" for the full bilingual syllabus',
+          wechatLabel: 'WeChat',
+          copySmall: 'Copy',
+          courseCopyKeyword: 'Copy Keyword "shanti"',
+          courseBookingLink: 'Details ↗',
+          courseContinue: 'Back to Listening',
+          copiedKeywordToast: 'Copied "shanti" · DM @moksha_lab on IG or yogtara on WeChat for early bird spots',
+          copiedWechatToast: 'Copied WeChat ID "yogtara" to clipboard'
         }
       };
 
@@ -2343,6 +2705,7 @@
         activeTab: 'bowls',
         handpanKeyHints: false,
         handpanFocusOpen: false,
+        handpanMirror: false, // false = standard 1 on bottom-right (R-L zig-zag); true = 1 on bottom-left (L-R)
         rootIndex: 2, // Default = D
         scaleMode: 'minor',
         concertPitch: 432,
@@ -3870,10 +4233,10 @@
           pad.type = 'button';
           pad.className = `bowl-pad ${isSus ? 'bowl-sustaining' : ''}`;
           pad.innerHTML = state.blindMode
-            ? `<span style="font-family:var(--font-brand);font-size:20px;color:var(--accent-pine);">${c.key}</span><span style="font-size:10px;color:var(--text-muted);">${t('tapFeel')}</span>`
-            : `<span style="font-family:var(--font-brand);font-size:16px;font-weight:600;color:var(--accent-pine);">${c.mantra}</span>
-               <span style="font-family:var(--font-serif);font-size:11px;">${state.lang === 'zh' ? c.zh : c.en}</span>
-               <span style="font-size:9.5px;color:var(--text-muted);">${midiToName(midi)} · ${Math.round(hz)}Hz</span>`;
+            ? `<span style="font-family:var(--font-brand);font-size:18px;color:var(--accent-pine);">${c.key}</span><span style="font-size:10px;color:var(--text-muted);">${t('tapFeel')}</span>`
+            : `<span style="font-family:var(--font-serif);font-size:13px;color:var(--accent-pine);font-weight:500;">${state.lang === 'zh' ? c.zh : c.en}</span>
+               <span style="font-family:var(--font-brand);font-size:13.5px;color:var(--accent-terracotta);font-weight:600;">${midiToName(midi)} · ${c.mantra}</span>
+               <span style="font-size:10px;color:var(--text-muted);">${Math.round(hz)} Hz</span>`;
 
           pad.addEventListener('click', () => {
             strikeChakra(c);
@@ -3882,19 +4245,44 @@
             pad.classList.add('bowl-struck');
           });
 
-          const sBtn = document.createElement('button');
-          sBtn.type = 'button';
-          sBtn.className = `sustain-btn ${isSus ? 'active' : ''}`;
-          sBtn.textContent = isSus ? t('rimStop') : t('rimSustain');
-          sBtn.addEventListener('click', () => toggleBowlSustain(c));
+          const susBtn = document.createElement('button');
+          susBtn.type = 'button';
+          susBtn.className = `sustain-btn ${isSus ? 'active' : ''}`;
+          susBtn.textContent = isSus ? t('rimStop') : t('rimSustain');
+          susBtn.addEventListener('click', () => toggleBowlSustain(c));
 
           card.appendChild(pad);
-          card.appendChild(sBtn);
+          card.appendChild(susBtn);
           grid.appendChild(card);
         });
       }
 
-      const HANDPAN_KEY_LABELS = ['Space', 'A', 'S', 'D', 'F', 'J', 'K', 'L', ';'];
+      // Authentic Handpan zig-zag angles (0 rad = 3 o'clock, +PI/2 = 6 o'clock / closest to player)
+      // Notes ascend bottom-to-top alternating Right (1,3,5,7) and Left (2,4,6,8)
+      const HANDPAN_ZIGZAG_ANGLES = [
+        0,                  // 0: Center Ding
+        (3 * Math.PI) / 8,  // 1: Bottom-Right (~5 o'clock, lowest outer note)
+        (5 * Math.PI) / 8,  // 2: Bottom-Left  (~7 o'clock)
+        (1 * Math.PI) / 8,  // 3: Lower-Mid-Right (~4 o'clock)
+        (7 * Math.PI) / 8,  // 4: Lower-Mid-Left  (~8 o'clock)
+        -(1 * Math.PI) / 8, // 5: Upper-Mid-Right (~2 o'clock)
+        -(7 * Math.PI) / 8, // 6: Upper-Mid-Left  (~10 o'clock)
+        -(3 * Math.PI) / 8, // 7: Top-Right (~1 o'clock)
+        -(5 * Math.PI) / 8  // 8: Top-Left  (~11 o'clock, highest note)
+      ];
+
+      function getHandpanKeyLabels() {
+        // Left side bottom->top is always F, D, S, A; Right side bottom->top is always J, K, L, ;
+        return state.handpanMirror
+          ? ['Space', 'F', 'J', 'D', 'K', 'S', 'L', 'A', ';']
+          : ['Space', 'J', 'F', 'K', 'D', 'L', 'S', ';', 'A'];
+      }
+
+      function getHandpanKeyMap() {
+        return state.handpanMirror
+          ? { f: 1, j: 2, d: 3, k: 4, s: 5, l: 6, a: 7, ';': 8 }
+          : { j: 1, f: 2, k: 3, d: 4, l: 5, s: 6, ';': 7, a: 8 };
+      }
 
       function spawnHandpanRing(stage, x, y, isTak = false) {
         const ring = document.createElement('span');
@@ -3909,17 +4297,19 @@
         if (!stage) return;
         stage.innerHTML = '';
         const midis = getHandpanMidis();
+        const keyLabels = getHandpanKeyLabels();
         const size = stage.clientWidth || (stage.classList.contains('handpan-focus-stage') ? 380 : 300);
         const cx = size / 2;
         const cy = size / 2;
-        const ringR = size * 0.335;
+        const ringR = size * 0.34;
         const padCoords = [];
 
         midis.forEach((midi, idx) => {
           const isDing = idx === 0;
           let px = cx, py = cy;
           if (!isDing) {
-            const angle = ((idx - 1) / 8) * Math.PI * 2 - Math.PI / 2;
+            const baseAngle = HANDPAN_ZIGZAG_ANGLES[idx];
+            const angle = state.handpanMirror ? (Math.PI - baseAngle) : baseAngle;
             px = cx + Math.cos(angle) * ringR;
             py = cy + Math.sin(angle) * ringR;
           }
@@ -3930,14 +4320,17 @@
           btn.style.left = `${px}px`;
           btn.style.top = `${py}px`;
 
+          const degHtml = state.blindMode
+            ? ''
+            : `<span class="handpan-deg">${isDing ? 'DING' : idx}</span>`;
           const noteHtml = state.blindMode
             ? `<span>•</span>`
-            : `<span style="font-family:var(--font-brand);font-size:14.5px;font-weight:600;">${midiToName(midi)}</span>`;
+            : `<span style="font-family:var(--font-brand);font-size:14.5px;font-weight:600;line-height:1.1;">${midiToName(midi)}</span>`;
           const keyHtml = state.handpanKeyHints
-            ? `<span class="keycap-hint">${HANDPAN_KEY_LABELS[idx]}</span>`
+            ? `<span class="keycap-hint">${keyLabels[idx]}</span>`
             : '';
 
-          btn.innerHTML = noteHtml + keyHtml;
+          btn.innerHTML = degHtml + noteHtml + keyHtml;
           stage.appendChild(btn);
 
           const hitR = (isDing ? (size > 340 ? 55 : 44) : (size > 340 ? 44 : 35));
@@ -4271,6 +4664,7 @@
           else if (key === 'deepWater') el.textContent = state.deepWater ? t('ricePaper') : t('deepWater');
           else if (key === 'blindMode') el.textContent = state.blindMode ? t('blindActive') : t('blindMode');
           else if (key === 'shrutiOff') el.textContent = state.shrutiOn ? t('shrutiOn') : t('shrutiOff');
+          else if (key === 'handpanMirrorRight') el.textContent = state.handpanMirror ? t('handpanMirrorLeft') : t('handpanMirrorRight');
           else el.textContent = t(key);
         });
 
@@ -4398,24 +4792,46 @@
           spawnRipple('#5B8A8E', 0.9, x, y);
         });
 
-        // Continuous Sound Bath Presets
+        // 4 One-Click Sound Bath Presets
         document.querySelectorAll('.preset-btn').forEach(b => {
           b.addEventListener('click', () => togglePreset(b.dataset.preset));
         });
 
-        // Tabs
+        // 4-Tab Navigation
         document.querySelectorAll('.tab-btn').forEach(b => {
           b.addEventListener('click', () => {
-            const tab = b.dataset.tab;
-            state.activeTab = tab;
-            document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
-            if (tab === 'melodic') setTimeout(() => { renderHandpan(); renderTongueDrum(); }, 25);
-            if (tab === 'nature') setTimeout(resizeRainCanvas, 25);
+            state.activeTab = b.dataset.tab;
+            document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === state.activeTab));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${state.activeTab}`));
+            if (state.activeTab === 'melodic') {
+              renderHandpan();
+              renderTongueDrum();
+            } else if (state.activeTab === 'nature') {
+              resizeRainCanvas();
+            }
           });
         });
 
-        // Handpan Keycap Hints & Focus Mode
+        // Handpan Mirror Layout, Keycap Hints & Focus Mode
+        const toggleHandpanMirror = () => {
+          state.handpanMirror = !state.handpanMirror;
+          const lbl = state.handpanMirror ? t('handpanMirrorLeft') : t('handpanMirrorRight');
+          const m1 = document.getElementById('btn-handpan-mirror');
+          const m2 = document.getElementById('btn-focus-mirror');
+          if (m1) {
+            m1.classList.toggle('active', state.handpanMirror);
+            const sp = m1.querySelector('span');
+            if (sp) sp.textContent = lbl;
+          }
+          if (m2) {
+            m2.classList.toggle('active', state.handpanMirror);
+            m2.textContent = lbl;
+          }
+          renderHandpan();
+        };
+        document.getElementById('btn-handpan-mirror').addEventListener('click', toggleHandpanMirror);
+        document.getElementById('btn-focus-mirror').addEventListener('click', toggleHandpanMirror);
+
         const toggleKeyHints = () => {
           state.handpanKeyHints = !state.handpanKeyHints;
           document.getElementById('btn-handpan-keys').classList.toggle('active', state.handpanKeyHints);
@@ -4584,62 +5000,104 @@
         document.getElementById('btn-close-journal').addEventListener('click', () => openDrawer(false));
         document.getElementById('drawer-backdrop').addEventListener('click', () => openDrawer(false));
 
-        [['s-cb', 'v-cb'], ['s-eb', 'v-eb'], ['s-fb', 'v-fb'], ['s-ca', 'v-ca'], ['s-ea', 'v-ea'], ['s-fa', 'v-fa']].forEach(([s, v]) => {
-          document.getElementById(s).addEventListener('input', (e) => {
-            document.getElementById(v).textContent = e.target.value;
-          });
+        // Journal Sliders & Copy Journal Entry
+        [
+          ['s-cb', 'v-cb'], ['s-eb', 'v-eb'], ['s-fb', 'v-fb'],
+          ['s-ca', 'v-ca'], ['s-ea', 'v-ea'], ['s-fa', 'v-fa']
+        ].forEach(([sId, vId]) => {
+          const sEl = document.getElementById(sId);
+          const vEl = document.getElementById(vId);
+          if (sEl && vEl) {
+            sEl.addEventListener('input', () => { vEl.textContent = sEl.value; });
+          }
         });
 
-        document.getElementById('btn-copy-journal').addEventListener('click', () => {
-          const tags = Array.from(state.selectedBody).map(id => {
-            const c = BODY_CHIPS.find(x => x.id === id);
-            return state.lang === 'zh' ? c.zh : c.en;
-          }).join(' / ') || (state.lang === 'zh' ? '未选择' : 'None');
-          const explored = Array.from(state.exploredInstruments).join('、') || (state.lang === 'zh' ? '自由探索' : 'Open Exploration');
-          const keyStr = `${NOTE_NAMES[state.rootIndex]} (${state.concertPitch}Hz)`;
-          const intention = document.getElementById('journal-intention').value.trim() || (state.lang === 'zh' ? '（未填写）' : '(None)');
-          const note = document.getElementById('journal-text').value.trim() || (state.lang === 'zh' ? '（留白）' : '(Blank)');
-
-          const lines = state.lang === 'zh' ? [
-            '【Moksha Lab · 声音实验手账】',
-            `今日意图：${intention}`,
-            `今日主调：${keyStr} · 探索乐器：${explored}`,
-            `平静 Calm：${document.getElementById('s-cb').value} → ${document.getElementById('s-ca').value}`,
-            `能量 Energy：${document.getElementById('s-eb').value} → ${document.getElementById('s-ea').value}`,
-            `专注 Focus：${document.getElementById('s-fb').value} → ${document.getElementById('s-fa').value}`,
-            `身体共鸣落点：${tags}`,
-            `体感记录：${note}`
-          ] : [
-            '[Moksha Lab · Sound Journal]',
-            `My Intention: ${intention}`,
-            `Master Key: ${keyStr} · Explored: ${explored}`,
-            `Calm: ${document.getElementById('s-cb').value} → ${document.getElementById('s-ca').value}`,
-            `Energy: ${document.getElementById('s-eb').value} → ${document.getElementById('s-ea').value}`,
-            `Focus: ${document.getElementById('s-fb').value} → ${document.getElementById('s-fa').value}`,
-            `Body Resonance: ${tags}`,
-            `Reflection: ${note}`
-          ];
-
+        // Subtle Bilingual Course Brochure Modal (never interrupts playing audio)
+        const courseBackdrop = document.getElementById('course-modal-backdrop');
+        const setCourseModal = (open) => {
+          if (open) openDrawer(false);
+          if (courseBackdrop) courseBackdrop.classList.toggle('open', open);
+        };
+        const copyTextFallback = (text, toastKey) => {
           const ta = document.createElement('textarea');
-          ta.value = lines.join('\n');
+          ta.value = text;
           ta.style.position = 'fixed';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
           ta.select();
           try {
             document.execCommand('copy');
-            showToast(t('copiedToast'));
+            showToast(t(toastKey));
           } catch (err) {}
           document.body.removeChild(ta);
+        };
+
+        document.getElementById('btn-copy-journal').addEventListener('click', () => {
+          const intention = (document.getElementById('journal-intention').value || '').trim();
+          const note = (document.getElementById('journal-text').value || '').trim();
+          const bodyList = Array.from(state.selectedBody).map(id => {
+            const c = BODY_CHIPS.find(x => x.id === id);
+            return c ? (state.lang === 'zh' ? c.zh : c.en) : id;
+          });
+          const instList = Array.from(state.exploredInstruments);
+          const lines = state.lang === 'zh'
+            ? [
+                `【Moksha Lab · 声音实验手账】`,
+                `全局调性：${NOTE_NAMES[state.rootIndex]} (${state.concertPitch} Hz)`,
+                intention ? `今日意图：${intention}` : '',
+                `平静：${document.getElementById('s-cb').value} → ${document.getElementById('s-ca').value} | 能量：${document.getElementById('s-eb').value} → ${document.getElementById('s-ea').value} | 专注：${document.getElementById('s-fb').value} → ${document.getElementById('s-fa').value}`,
+                bodyList.length ? `身体共鸣：${bodyList.join('、')}` : '',
+                instList.length ? `探索声音：${instList.join('、')}` : '',
+                note ? `体感记录：${note}` : ''
+              ]
+            : [
+                `[Moksha Lab · Sound Journal]`,
+                `Key: ${NOTE_NAMES[state.rootIndex]} (${state.concertPitch} Hz)`,
+                intention ? `Intention: ${intention}` : '',
+                `Calm: ${document.getElementById('s-cb').value} -> ${document.getElementById('s-ca').value} | Energy: ${document.getElementById('s-eb').value} -> ${document.getElementById('s-ea').value} | Focus: ${document.getElementById('s-fb').value} -> ${document.getElementById('s-fa').value}`,
+                bodyList.length ? `Body Resonance: ${bodyList.join(', ')}` : '',
+                instList.length ? `Explored: ${instList.join(', ')}` : '',
+                note ? `Reflection: ${note}` : ''
+              ];
+          copyTextFallback(lines.filter(Boolean).join('\n'), 'copiedToast');
+        });
+
+        const igLink = document.getElementById('link-course-ig');
+        const igText = document.getElementById('text-course-ig');
+        const wcText = document.getElementById('text-course-wechat');
+        const bookLink = document.getElementById('link-course-booking');
+        if (igLink) igLink.href = COURSE_CONFIG.instagramUrl;
+        if (igText) igText.textContent = COURSE_CONFIG.instagramHandle;
+        if (wcText) wcText.textContent = COURSE_CONFIG.wechatId;
+        if (bookLink && COURSE_CONFIG.bookingUrl) {
+          bookLink.href = COURSE_CONFIG.bookingUrl;
+          bookLink.style.display = 'inline-flex';
+        }
+
+        document.getElementById('btn-open-course-footer').addEventListener('click', () => setCourseModal(true));
+        document.getElementById('btn-open-course-journal').addEventListener('click', () => setCourseModal(true));
+        document.getElementById('btn-close-course').addEventListener('click', () => setCourseModal(false));
+        document.getElementById('btn-continue-listening').addEventListener('click', () => setCourseModal(false));
+        courseBackdrop.addEventListener('click', (e) => {
+          if (e.target === courseBackdrop) setCourseModal(false);
+        });
+        document.getElementById('btn-copy-keyword').addEventListener('click', () => {
+          copyTextFallback(COURSE_CONFIG.keyword, 'copiedKeywordToast');
+        });
+        document.getElementById('btn-copy-wechat').addEventListener('click', () => {
+          copyTextFallback(COURSE_CONFIG.wechatId, 'copiedWechatToast');
         });
 
         // Keyboard shortcuts
-        const HANDPAN_KEY_MAP = { a: 1, s: 2, d: 3, f: 4, j: 5, k: 6, l: 7, ';': 8 };
         window.addEventListener('keydown', (e) => {
           if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
           if (e.repeat) return;
 
           if (e.key === 'Escape') {
+            if (courseBackdrop && courseBackdrop.classList.contains('open')) {
+              setCourseModal(false);
+              return;
+            }
             if (state.handpanFocusOpen) {
               setHandpanFocus(false);
               return;
@@ -4659,8 +5117,9 @@
               playHandpanTak(1.0);
               return;
             }
-            if (HANDPAN_KEY_MAP[k] !== undefined) {
-              triggerHandpanByIndex(HANDPAN_KEY_MAP[k]);
+            const hpKeyMap = getHandpanKeyMap();
+            if (hpKeyMap[k] !== undefined) {
+              triggerHandpanByIndex(hpKeyMap[k]);
               return;
             }
           }
