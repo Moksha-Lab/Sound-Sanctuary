@@ -1,0 +1,4700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Moksha Lab · 线上音声疗愈实验室 / Online Sound Healing Studio</title>
+
+  <!-- Non-blocking Google Fonts with instant native fallback for China & mobile networks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  </noscript>
+
+  <style>
+    /* =====================================================================
+     * 1. DESIGN TOKENS & THEME VARIABLES (@moksha_lab Sanctuary Palette)
+     * ===================================================================== */
+    :root {
+      --bg-page: #F6F1E7;
+      --bg-card: #FAF7F1;
+      --bg-subtle: #EFE9DD;
+      --border-hairline: #E3DACB;
+      --accent-pine: #22382E;
+      --accent-terracotta: #B86B4B;
+      --accent-gold: #C5A059;
+      --text-primary: #2A2B28;
+      --text-muted: #6E6A61;
+      --text-inverse: #FAF7F1;
+      --shadow-soft: 0 8px 30px rgba(34, 56, 46, 0.05);
+      --pad-grad-a: #FCF9F4;
+      --pad-grad-b: #EDE4D3;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong', 'Cormorant Garamond', Georgia, serif;
+      --font-brand: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    body.deep-water {
+      --bg-page: #172620;
+      --bg-card: #1F322A;
+      --bg-subtle: #1A2B24;
+      --border-hairline: #2E463C;
+      --accent-pine: #EBE2D4;
+      --accent-terracotta: #D48766;
+      --accent-gold: #D6B46E;
+      --text-primary: #F6F1E7;
+      --text-muted: #A9B8B0;
+      --text-inverse: #172620;
+      --shadow-soft: 0 10px 36px rgba(0, 0, 0, 0.28);
+      --pad-grad-a: #263D33;
+      --pad-grad-b: #1B2D25;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      touch-action: manipulation;
+    }
+
+    /* =====================================================================
+     * 2. HEADER & TOP UTILITY BAR
+     * ===================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-page);
+      background: color-mix(in srgb, var(--bg-page) 92%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block { display: flex; flex-direction: column; }
+
+    .brand-wordmark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-brand);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: var(--accent-pine);
+      line-height: 1;
+    }
+
+    .brand-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent-terracotta);
+      display: inline-block;
+      margin-left: -4px;
+    }
+
+    .brand-lab {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 300;
+      letter-spacing: 0.26em;
+    }
+
+    .brand-rule {
+      width: 92px;
+      height: 1px;
+      background: var(--accent-gold);
+      margin: 6px 0 4px;
+      opacity: 0.85;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin: 0;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 12px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .pill-btn:hover { border-color: var(--accent-gold); }
+
+    .pill-btn.active {
+      border-color: var(--accent-terracotta);
+      background: rgba(184, 107, 75, 0.12);
+      background: color-mix(in srgb, var(--accent-terracotta) 12%, var(--bg-card));
+      color: var(--accent-terracotta);
+    }
+
+    .pill-btn.primary {
+      background: var(--accent-pine);
+      color: var(--text-inverse);
+      border-color: var(--accent-pine);
+    }
+
+    .pill-btn.primary:hover { opacity: 0.92; }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-hairline);
+      transition: background-color 0.2s ease;
+    }
+
+    .status-dot.on {
+      background: var(--accent-terracotta);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-terracotta) 25%, transparent);
+    }
+
+    .vol-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+     * 3. GLOBAL HARMONIC TUNING BAR (Master Key, Scale, 432/440Hz)
+     * ===================================================================== */
+    .tuning-bar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .tuning-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .tuning-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tuning-label {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--accent-pine);
+      margin-right: 4px;
+      white-space: nowrap;
+    }
+
+    .note-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .note-pill {
+      min-width: 30px;
+      height: 26px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      font-family: var(--font-brand);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .note-pill:hover { border-color: var(--accent-gold); }
+
+    .note-pill.active {
+      background: var(--accent-terracotta);
+      border-color: var(--accent-terracotta);
+      color: #FAF7F1;
+    }
+
+    .step-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: all 0.16s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent-terracotta);
+      color: var(--accent-terracotta);
+    }
+
+    /* =====================================================================
+     * 4. CUSTOM RANGE SLIDERS
+     * ===================================================================== */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--border-hairline);
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-pine);
+      border: 2px solid var(--bg-card);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      margin-top: -5.5px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+      background: var(--accent-terracotta);
+    }
+
+    input[type="range"].ocean-slider::-webkit-slider-runnable-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+    }
+
+    input[type="range"].ocean-slider::-webkit-slider-thumb {
+      width: 24px;
+      height: 24px;
+      margin-top: -8px;
+      background: radial-gradient(circle at 35% 35%, #D99577, var(--accent-terracotta) 70%, #8E4F35 100%);
+      border: 2px solid var(--bg-card);
+    }
+
+    /* =====================================================================
+     * 5. MAIN WORKSPACE & HERO WATER RESONANCE POOL
+     * ===================================================================== */
+    .workspace {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .pool-card { overflow: hidden; }
+
+    .pool-header {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pool-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--accent-pine);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pool-title span.sub {
+      font-family: var(--font-brand);
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .canvas-wrap { height: 240px; }
+    }
+
+    #ripple-canvas { display: block; width: 100%; height: 100%; }
+
+    .stage-overlay {
+      pointer-events: none;
+      position: absolute;
+      inset-inline: 16px;
+      bottom: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .readout-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px 10px;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(246, 241, 231, 0.92);
+      background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    body.deep-water .readout-pill {
+      background: rgba(23, 38, 32, 0.9);
+      background: color-mix(in srgb, var(--bg-page) 88%, transparent);
+    }
+
+    .readout-name { font-family: var(--font-serif); color: var(--accent-pine); font-weight: 500; }
+    .readout-freq { font-family: var(--font-brand); font-size: 14px; color: var(--accent-terracotta); }
+    .readout-cue { color: var(--text-muted); }
+
+    .layers-bar {
+      padding: 10px 18px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .layers-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .layer-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      border: 1px solid var(--accent-gold);
+      font-size: 11px;
+      color: var(--accent-pine);
+      transition: all 0.15s ease;
+    }
+
+    .layer-chip:hover { border-color: var(--accent-terracotta); color: var(--accent-terracotta); }
+
+    /* =====================================================================
+     * 6. ONE-CLICK CONTINUOUS SOUND BATH PRESETS
+     * ===================================================================== */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) { .presets-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .presets-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .preset-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.22s ease;
+    }
+
+    .preset-btn:hover { border-color: var(--accent-gold); transform: translateY(-1px); }
+
+    .preset-btn.active {
+      border-color: var(--accent-terracotta);
+      background: rgba(184, 107, 75, 0.1);
+      background: color-mix(in srgb, var(--accent-terracotta) 9%, var(--bg-card));
+      box-shadow: 0 4px 18px rgba(184, 107, 75, 0.16);
+    }
+
+    .preset-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+
+    .preset-title {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--accent-pine);
+      font-weight: 500;
+    }
+
+    .preset-badge {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .preset-btn.active .preset-badge {
+      background: var(--accent-terracotta);
+      color: #FAF7F1;
+      border-color: var(--accent-terracotta);
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #FAF7F1;
+      display: none;
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    .preset-btn.active .pulse-dot { display: inline-block; }
+
+    .preset-desc { font-size: 11.5px; color: var(--text-muted); margin: 0; line-height: 1.45; }
+
+    /* =====================================================================
+     * 7. 4-TAB NAVIGATION
+     * ===================================================================== */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 12px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--accent-gold); }
+    .tab-btn.active { background: var(--accent-pine); color: var(--text-inverse); border-color: var(--accent-pine); }
+
+    .tab-active-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-terracotta);
+      display: none;
+      box-shadow: 0 0 6px var(--accent-terracotta);
+    }
+
+    .tab-btn.has-sound .tab-active-dot { display: inline-block; }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* =====================================================================
+     * 8. TAB 1: CHAKRA BOWLS & TUNING FORKS
+     * ===================================================================== */
+    .toolbar-card {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .seg-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+    .chakra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) { .chakra-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1024px) { .chakra-grid { grid-template-columns: repeat(7, 1fr); } }
+
+    .chakra-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s ease;
+    }
+
+    .chakra-card:hover { border-color: var(--accent-gold); }
+
+    .bowl-pad {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 2px solid var(--border-hairline);
+      background: radial-gradient(circle at 35% 30%, var(--pad-grad-a), var(--pad-grad-b));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .bowl-pad:hover { border-color: var(--accent-terracotta); }
+    .bowl-pad:active { transform: scale(0.95); }
+
+    @keyframes bowlGlow {
+      0% { box-shadow: 0 0 0 0 rgba(184, 107, 75, 0.42); }
+      100% { box-shadow: 0 0 0 18px rgba(184, 107, 75, 0); }
+    }
+    .bowl-struck { animation: bowlGlow 0.85s ease-out; }
+
+    @keyframes sustainPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(197, 160, 89, 0.42), inset 0 0 12px rgba(197, 160, 89, 0.15); }
+      50% { box-shadow: 0 0 0 6px rgba(197, 160, 89, 0.14), inset 0 0 20px rgba(197, 160, 89, 0.28); }
+    }
+    .bowl-sustaining {
+      animation: sustainPulse 3.4s ease-in-out infinite;
+      border-color: var(--accent-gold) !important;
+    }
+
+    .sustain-btn {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .sustain-btn.active { background: var(--accent-pine); color: var(--text-inverse); border-color: var(--accent-pine); }
+
+    /* =====================================================================
+     * 9. TAB 2: MELODIC INSTRUMENTS
+     * ===================================================================== */
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 900px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+    .inst-card { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .inst-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .inst-title { font-family: var(--font-serif); font-size: 15.5px; color: var(--accent-pine); margin: 0; }
+    .inst-sub { font-size: 12px; color: var(--text-muted); margin: 3px 0 0; }
+
+    .circular-stage {
+      position: relative;
+      width: min(100%, 272px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      margin: 4px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, rgba(197, 160, 89, 0.18), var(--bg-subtle) 65%, rgba(34, 56, 46, 0.14));
+      border: 2px solid var(--border-hairline);
+      box-shadow: inset 0 6px 24px rgba(0, 0, 0, 0.08);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .circular-stage.handpan-shell {
+      width: min(100%, 300px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      touch-action: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 36% 30%, rgba(197, 160, 89, 0.25), rgba(184, 107, 75, 0.12) 62%, rgba(34, 56, 46, 0.2));
+      border: 2px solid var(--accent-gold);
+      box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.12), 0 8px 24px rgba(34, 56, 46, 0.08);
+      overflow: hidden;
+    }
+
+    .handpan-pad {
+      position: absolute;
+      width: 66px;
+      height: 66px;
+      margin-left: -33px;
+      margin-top: -33px;
+      border-radius: 50%;
+      border: 1.5px solid color-mix(in srgb, var(--accent-gold) 70%, var(--border-hairline));
+      background: radial-gradient(circle at 35% 30%, var(--pad-grad-a), var(--pad-grad-b));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--accent-pine);
+      pointer-events: none;
+      transition: transform 0.09s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .handpan-pad.ding {
+      width: 84px;
+      height: 84px;
+      margin-left: -42px;
+      margin-top: -42px;
+      border-width: 2px;
+      border-color: var(--accent-terracotta);
+      font-weight: 500;
+    }
+
+    .handpan-pad.lit {
+      transform: scale(0.92);
+      border-color: var(--accent-terracotta);
+      box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent-terracotta) 24%, transparent), inset 0 0 12px color-mix(in srgb, var(--accent-gold) 30%, transparent);
+    }
+
+    .keycap-hint {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      line-height: 1;
+      padding: 2px 5px;
+      margin-top: 2px;
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--accent-pine) 12%, transparent);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes handpanRingOut {
+      0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.78; }
+      100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+    }
+
+    .handpan-hit-ring {
+      position: absolute;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-gold);
+      pointer-events: none;
+      animation: handpanRingOut 0.65s ease-out forwards;
+    }
+
+    .handpan-hit-ring.tak {
+      width: 34px;
+      height: 34px;
+      border-color: var(--accent-terracotta);
+      animation-duration: 0.4s;
+    }
+
+    .handpan-focus-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(246, 241, 231, 0.97);
+      background: color-mix(in srgb, var(--bg-page) 96%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 18px;
+    }
+
+    body.deep-water .handpan-focus-overlay {
+      background: rgba(23, 38, 32, 0.97);
+      background: color-mix(in srgb, var(--bg-page) 96%, transparent);
+    }
+
+    .handpan-focus-overlay.open { display: flex; }
+
+    .handpan-focus-stage {
+      width: min(86vw, 430px) !important;
+      height: min(86vw, 430px) !important;
+    }
+
+    .handpan-focus-stage .handpan-pad {
+      width: 82px;
+      height: 82px;
+      margin-left: -41px;
+      margin-top: -41px;
+    }
+
+    .handpan-focus-stage .handpan-pad.ding {
+      width: 106px;
+      height: 106px;
+      margin-left: -53px;
+      margin-top: -53px;
+    }
+
+    .tongue-pad {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      margin-left: -27px;
+      margin-top: -27px;
+      border-radius: 50% 50% 50% 12%;
+      border: 1.5px solid var(--accent-gold);
+      background: linear-gradient(135deg, var(--pad-grad-a), var(--pad-grad-b));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: var(--accent-pine);
+      transition: transform 0.12s ease, box-shadow 0.2s ease;
+    }
+
+    .tongue-pad:hover { border-color: var(--accent-terracotta); }
+    .tongue-pad:active, .tongue-pad.lit {
+      transform: scale(0.93);
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent-gold) 28%, transparent);
+    }
+
+    .flute-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      user-select: none;
+      touch-action: none;
+    }
+
+    @media (max-width: 600px) { .flute-bar { grid-template-columns: repeat(4, 1fr); } }
+
+    .flute-key {
+      padding: 14px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+
+    .flute-key:hover { border-color: var(--accent-gold); }
+    .flute-key.active {
+      background: var(--accent-pine);
+      color: var(--text-inverse);
+      border-color: var(--accent-pine);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+     * 10. TAB 3: NATURE & PERCUSSION (Redesigned Rainstick, Shaker, Koshi, Ocean, Drum)
+     * ===================================================================== */
+    .rainstick-tube-wrap {
+      position: relative;
+      height: 54px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent-gold) 22%, var(--bg-subtle)), color-mix(in srgb, var(--accent-terracotta) 14%, var(--bg-subtle)));
+      border: 1.5px solid color-mix(in srgb, var(--accent-gold) 55%, var(--border-hairline));
+      overflow: hidden;
+    }
+
+    #rainstick-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .rain-progress-track {
+      height: 4px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      margin-top: -6px;
+    }
+
+    .rain-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-terracotta));
+      transition: width 0.08s linear;
+    }
+
+    .shaker-pad {
+      height: 104px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--accent-gold);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: background-color 0.15s ease, border-color 0.2s ease;
+    }
+
+    .shaker-pad:hover { border-color: var(--accent-terracotta); }
+    .shaker-pad.shaking {
+      background: color-mix(in srgb, var(--accent-terracotta) 12%, var(--bg-subtle));
+      border-style: solid;
+    }
+
+    .koshi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) { .koshi-grid { grid-template-columns: repeat(4, 1fr); } }
+
+    .koshi-el-card {
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .koshi-rods {
+      height: 76px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      user-select: none;
+      touch-action: none;
+      cursor: pointer;
+    }
+
+    .koshi-rod-wrap {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .koshi-rod {
+      width: 9px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent-gold), var(--accent-terracotta));
+      opacity: 0.78;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .koshi-rod.lit {
+      opacity: 1;
+      transform: scaleY(1.1);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent-gold) 70%, transparent);
+    }
+
+    .round-pad {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--accent-terracotta) 55%, var(--border-hairline));
+      background: radial-gradient(circle at 35% 30%, var(--pad-grad-a), var(--pad-grad-b));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .round-pad:hover { border-color: var(--accent-terracotta); }
+    .round-pad:active { transform: scale(0.94); }
+
+    /* =====================================================================
+     * 11. TAB 4: SHRUTI BOX, TANPURA & BINAURAL
+     * ===================================================================== */
+    .shruti-box {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent-terracotta) 12%, var(--bg-subtle)), var(--bg-subtle));
+      border: 1.5px solid color-mix(in srgb, var(--accent-terracotta) 35%, var(--border-hairline));
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .reed-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) { .reed-grid { grid-template-columns: repeat(8, 1fr); } }
+
+    .reed-switch {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .reed-knob {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-gold);
+      background: var(--bg-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .reed-switch.on {
+      border-color: var(--accent-gold);
+      background: color-mix(in srgb, var(--accent-gold) 15%, var(--bg-card));
+    }
+
+    .reed-switch.on .reed-knob {
+      background: radial-gradient(circle at 35% 35%, #E6CA86, var(--accent-gold));
+      box-shadow: 0 0 8px color-mix(in srgb, var(--accent-gold) 55%, transparent);
+    }
+
+    .binaural-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+    .binaural-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .binaural-btn.active {
+      background: var(--accent-pine);
+      color: var(--text-inverse);
+      border-color: var(--accent-pine);
+    }
+
+    /* =====================================================================
+     * 12. STILLNESS OVERLAY, JOURNAL DRAWER, TOAST & FOOTER
+     * ===================================================================== */
+    .stillness-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(23, 38, 32, 0.94);
+      backdrop-filter: blur(12px);
+      color: #F6F1E7;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 20px;
+    }
+
+    .stillness-overlay.open { display: flex; }
+
+    .stillness-clock {
+      font-family: var(--font-brand);
+      font-size: 64px;
+      letter-spacing: 0.12em;
+      color: #D6B46E;
+      line-height: 1;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(23, 38, 32, 0.35);
+      backdrop-filter: blur(2px);
+      display: none;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .journal-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 100%;
+      max-width: 420px;
+      z-index: 50;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border-hairline);
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.14);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .journal-drawer.open { transform: translateX(0); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-pine);
+      color: var(--text-inverse);
+      font-size: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-card);
+      padding: 14px 20px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    kbd {
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+    }
+
+    /* =====================================================================
+     * 13. MOBILE OPTIMIZATIONS & AUDIO UNLOCK BANNER
+     * ===================================================================== */
+    .mobile-unlock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(184, 107, 75, 0.12);
+      border: 1px solid var(--accent-terracotta);
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .mobile-unlock-bar.hidden {
+      display: none;
+    }
+
+    @media (max-width: 767px) {
+      .topbar {
+        position: relative;
+      }
+
+      .topbar-inner {
+        padding: 10px 14px;
+        gap: 10px;
+      }
+
+      .brand-wordmark {
+        font-size: 19px;
+      }
+
+      .controls-row {
+        gap: 6px;
+        width: 100%;
+      }
+
+      .pill-btn {
+        padding: 6px 10px;
+        font-size: 11.5px;
+      }
+
+      .tuning-inner {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+
+      .note-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        max-width: calc(100vw - 140px);
+        padding-bottom: 2px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .note-pill {
+        flex-shrink: 0;
+        min-width: 32px;
+        height: 28px;
+      }
+
+      .workspace {
+        padding: 14px 12px 36px;
+        gap: 14px;
+      }
+
+      .inst-card {
+        padding: 14px;
+      }
+
+      .toolbar-card {
+        padding: 12px 14px;
+      }
+
+      .tabs-nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .tab-btn {
+        flex-shrink: 0;
+        padding: 7px 13px;
+        font-size: 12.5px;
+      }
+
+      .handpan-pad {
+        width: 56px;
+        height: 56px;
+        margin-left: -28px;
+        margin-top: -28px;
+      }
+
+      .handpan-pad.ding {
+        width: 72px;
+        height: 72px;
+        margin-left: -36px;
+        margin-top: -36px;
+      }
+
+      .tongue-pad {
+        width: 48px;
+        height: 48px;
+        margin-left: -24px;
+        margin-top: -24px;
+      }
+
+      .canvas-wrap {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP UTILITY BAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <div class="brand-wordmark">
+          <span>MOKSHA</span>
+          <span class="brand-dot"></span>
+          <span class="brand-lab">LAB</span>
+        </div>
+        <div class="brand-rule"></div>
+        <p class="brand-sub" data-i18n="brandSub">线上音声疗愈实验室 · Online Sound Healing Studio</p>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-lang" type="button" class="pill-btn" aria-label="Switch Language">
+          <span id="lang-label">EN</span>
+        </button>
+
+        <button id="btn-theme" type="button" class="pill-btn">
+          <span data-i18n="deepWater">深墨水面</span>
+        </button>
+
+        <button id="btn-blind" type="button" class="pill-btn">
+          <span id="blind-dot" class="status-dot"></span>
+          <span data-i18n="blindMode">盲测模式</span>
+        </button>
+
+        <button id="btn-stop-all" type="button" class="pill-btn">
+          <span data-i18n="stopAll">全部停止</span>
+        </button>
+
+        <button id="btn-stillness" type="button" class="pill-btn primary">
+          <span data-i18n="returnStillness">回归寂静</span>
+          <span style="font-family:var(--font-brand);font-style:italic;color:var(--accent-gold);font-size:13px;">Anahata</span>
+        </button>
+
+        <div class="vol-pill">
+          <span data-i18n="masterVol">总音量</span>
+          <input id="master-volume" type="range" min="0" max="1" step="0.01" value="0.78" style="width:68px;" />
+        </div>
+
+        <button id="btn-journal" type="button" class="pill-btn" style="border-color:var(--accent-gold);">
+          <span data-i18n="journalBtn">实验手账</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== GLOBAL HARMONIC TUNING BAR ==================== -->
+  <section class="tuning-bar" aria-label="Global Harmonic Tuning">
+    <div class="tuning-inner">
+      <div class="tuning-group">
+        <span class="tuning-label" data-i18n="masterKeyLabel">全局主调：</span>
+        <button id="btn-transpose-down" type="button" class="step-btn" data-i18n="semiDown">−半音</button>
+        <div id="master-key-pills" class="note-pills"></div>
+        <button id="btn-transpose-up" type="button" class="step-btn" data-i18n="semiUp">+半音</button>
+      </div>
+
+      <div class="tuning-group">
+        <span class="tuning-label" data-i18n="scaleLabel">音阶：</span>
+        <button type="button" class="pill-btn primary scale-btn" data-scale="minor" style="padding:5px 11px;font-size:11.5px;" data-i18n="scaleMinor">冥想小调</button>
+        <button type="button" class="pill-btn scale-btn" data-scale="major" style="padding:5px 11px;font-size:11.5px;" data-i18n="scaleMajor">温暖大调</button>
+        <button type="button" class="pill-btn scale-btn" data-scale="pentatonic" style="padding:5px 11px;font-size:11.5px;" data-i18n="scalePent">五声和谐</button>
+      </div>
+
+      <div class="tuning-group">
+        <span class="tuning-label" data-i18n="pitchLabel">基准：</span>
+        <button type="button" class="pill-btn primary pitch-btn" data-pitch="432" style="padding:5px 10px;font-size:11.5px;">432 Hz</button>
+        <button type="button" class="pill-btn pitch-btn" data-pitch="440" style="padding:5px 10px;font-size:11.5px;">440 Hz</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN WORKSPACE ==================== -->
+  <main class="workspace">
+
+    <!-- MOBILE AUDIO UNLOCK BAR (Auto-hides after first tap) -->
+    <div id="mobile-unlock-bar" class="mobile-unlock-bar">
+      <span data-i18n="mobileAudioBanner">手机端请先轻点「开启声音」（iPhone 若无声请关闭左侧静音开关或佩戴耳机）</span>
+      <button id="btn-mobile-unlock" type="button" class="pill-btn primary" style="flex-shrink:0;" data-i18n="mobileUnlockBtn">开启声音</button>
+    </div>
+
+    <!-- HERO WATER RESONANCE POOL -->
+    <section class="card pool-card">
+      <div class="pool-header">
+        <div class="pool-title">
+          <span data-i18n="poolTitle">水波共鸣池</span>
+          <span class="sub">Water Resonance Pool</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:11px;color:var(--text-muted);" data-i18n="iosHint" title="iPhone / iPad">iOS 请关闭侧边静音键或佩戴耳机</span>
+          <button id="btn-reveal" type="button" class="pill-btn" style="display:none;padding:4px 10px;font-size:11px;border-color:var(--accent-terracotta);color:var(--accent-terracotta);" data-i18n="revealSound">揭晓当前声音</button>
+        </div>
+      </div>
+
+      <div id="canvas-wrap" class="canvas-wrap">
+        <canvas id="ripple-canvas"></canvas>
+        <div class="stage-overlay">
+          <div class="readout-pill">
+            <span id="readout-name" class="readout-name" data-i18n="readoutDefault">轻触下方任意乐器或水面，感受声波荡开</span>
+            <span id="readout-sep" style="display:none;color:var(--accent-gold);">·</span>
+            <span id="readout-freq" class="readout-freq" style="display:none;"></span>
+            <span id="readout-cue" class="readout-cue" style="display:none;"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layers-bar">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+          <span style="font-size:11px;color:var(--text-muted);" data-i18n="activeLayers">当前共鸣层：</span>
+          <div id="active-layers-list" class="layers-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 ONE-CLICK CONTINUOUS SOUND BATH RECIPES -->
+    <section class="presets-grid">
+      <button type="button" class="preset-btn" data-preset="ocean">
+        <div class="preset-head">
+          <span class="preset-title" data-i18n="preset1Title">深海松弛</span>
+          <span class="preset-badge"><span class="pulse-dot"></span><span class="preset-badge-text" data-i18n="recipeTag">一键声浴</span></span>
+        </div>
+        <p class="preset-desc" data-i18n="preset1Desc">海浪呼吸潮汐 + 海底/心轮磨钵 + 舒鲁蒂盒 + Theta + 缓慢泛音</p>
+      </button>
+
+      <button type="button" class="preset-btn" data-preset="forest">
+        <div class="preset-head">
+          <span class="preset-title" data-i18n="preset2Title">林间细雨</span>
+          <span class="preset-badge"><span class="pulse-dot"></span><span class="preset-badge-text" data-i18n="recipeTag">一键声浴</span></span>
+        </div>
+        <p class="preset-desc" data-i18n="preset2Desc">持续细雨 + 科希微风 + 坦布拉底音 + 手碟与疗愈笛子慢速即兴</p>
+      </button>
+
+      <button type="button" class="preset-btn" data-preset="heart">
+        <div class="preset-head">
+          <span class="preset-title" data-i18n="preset3Title">心喉共振</span>
+          <span class="preset-badge"><span class="pulse-dot"></span><span class="preset-badge-text" data-i18n="recipeTag">一键声浴</span></span>
+        </div>
+        <p class="preset-desc" data-i18n="preset3Desc">心轮/喉轮磨钵 + 舒鲁蒂温暖三和弦 + 舒曼 7.83Hz + 空灵鼓泛音</p>
+      </button>
+
+      <button type="button" class="preset-btn" data-preset="grounded">
+        <div class="preset-head">
+          <span class="preset-title" data-i18n="preset4Title">大地归零</span>
+          <span class="preset-badge"><span class="pulse-dot"></span><span class="preset-badge-text" data-i18n="recipeTag">一键声浴</span></span>
+        </div>
+        <p class="preset-desc" data-i18n="preset4Desc">萨满帧鼓 56 BPM + 低沉海底轮磨钵 + 坦布拉 + 偶尔果壳铃与碰铃</p>
+      </button>
+    </section>
+
+    <!-- 4 STUDIO TABS -->
+    <nav class="tabs-nav" aria-label="Studio Tabs">
+      <button type="button" class="tab-btn active" data-tab="bowls">
+        <span data-i18n="tab1">一 · 脉轮钵与音叉</span>
+        <span class="tab-active-dot"></span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="melodic">
+        <span data-i18n="tab2">二 · 旋律乐器</span>
+        <span class="tab-active-dot"></span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="nature">
+        <span data-i18n="tab3">三 · 自然与敲击</span>
+        <span class="tab-active-dot"></span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="drones">
+        <span data-i18n="tab4">四 · 底音与脑波</span>
+        <span class="tab-active-dot"></span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: BOWLS & FORKS ==================== -->
+    <section id="panel-bowls" class="tab-panel active">
+      <div class="card toolbar-card">
+        <div class="seg-group">
+          <span style="font-size:12px;color:var(--text-muted);margin-right:4px;" data-i18n="timbreLabel">乐器音色：</span>
+          <button type="button" class="pill-btn primary timbre-btn" data-timbre="tibetan" data-i18n="timbreTibetan">手工古铜颂钵</button>
+          <button type="button" class="pill-btn timbre-btn" data-timbre="crystal" data-i18n="timbreCrystal">纯净水晶钵</button>
+          <button type="button" class="pill-btn timbre-btn" data-timbre="fork" data-i18n="timbreFork">精准音叉</button>
+        </div>
+
+        <div class="seg-group">
+          <span style="font-size:12px;color:var(--text-muted);margin-right:4px;" data-i18n="octaveLabel">音域：</span>
+          <button type="button" class="pill-btn octave-btn" data-octave="low" data-i18n="octaveLow">低沉厚重</button>
+          <button type="button" class="pill-btn primary octave-btn" data-octave="mid" data-i18n="octaveMid">清透中频</button>
+        </div>
+      </div>
+
+      <div id="chakra-grid" class="chakra-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 2: MELODIC INSTRUMENTS ==================== -->
+    <section id="panel-melodic" class="tab-panel">
+      <div class="two-col" style="margin-bottom:18px;">
+        <!-- Handpan -->
+        <div class="card inst-card">
+          <div class="inst-head">
+            <div>
+              <h3 class="inst-title" id="handpan-title" data-i18n="handpanTitle">手碟 · Handpan</h3>
+              <p class="inst-sub" data-i18n="handpanSub">中央 Ding 跟随全局主调，支持多点触控、滑屏划奏与空白碟面 Tak 拍击</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;">
+              <button id="btn-handpan-keys" type="button" class="pill-btn" style="padding:5px 10px;font-size:11px;">
+                <span data-i18n="handpanKeyHints">显示键位</span>
+              </button>
+              <button id="btn-handpan-focus" type="button" class="pill-btn primary" style="padding:5px 11px;font-size:11px;">
+                <span data-i18n="handpanFocus">放大独奏</span>
+              </button>
+            </div>
+          </div>
+          <div id="handpan-stage" class="circular-stage handpan-shell"></div>
+          <p style="font-size:11px;color:var(--text-muted);text-align:center;margin:0;" data-i18n="handpanTip">中心音色浑厚 · 边缘泛音清亮 · 空白处轻拍 Tak · 键盘 Space / A S D F J K L ; / B</p>
+        </div>
+
+        <!-- Steel Tongue Drum -->
+        <div class="card inst-card">
+          <div class="inst-head">
+            <div>
+              <h3 class="inst-title" data-i18n="tongueTitle">空灵鼓 · Steel Tongue Drum</h3>
+              <p class="inst-sub" data-i18n="tongueSub">8 片莲花音舌锁定主调五声音阶，温润空灵、怎么敲都和谐</p>
+            </div>
+          </div>
+          <div id="tongue-stage" class="circular-stage"></div>
+        </div>
+      </div>
+
+      <!-- Healing Flute -->
+      <div class="card inst-card">
+        <div class="inst-head">
+          <div>
+            <h3 class="inst-title" data-i18n="fluteTitle">疗愈笛子 · Healing Flute</h3>
+            <p class="inst-sub" data-i18n="fluteSub">轻点或长按音键持续送气（含自然竹笛气声与温柔颤音）</p>
+          </div>
+          <button id="btn-flute-auto" type="button" class="pill-btn">
+            <span id="flute-auto-dot" class="status-dot"></span>
+            <span data-i18n="fluteAuto">自动微风即兴</span>
+          </button>
+        </div>
+        <div id="flute-bar" class="flute-bar"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NATURE & PERCUSSION ==================== -->
+    <section id="panel-nature" class="tab-panel">
+      <div class="two-col" style="margin-bottom:18px;">
+
+        <!-- Redesigned Rainstick -->
+        <div class="card inst-card">
+          <div class="inst-head">
+            <div>
+              <h3 class="inst-title" data-i18n="rainTitle">雨棍 · Rainstick</h3>
+              <p class="inst-sub" data-i18n="rainSub">模拟沙粒缓缓滑落竹筒的细雨声</p>
+            </div>
+          </div>
+
+          <div class="rainstick-tube-wrap">
+            <canvas id="rainstick-canvas"></canvas>
+          </div>
+          <div class="rain-progress-track">
+            <div id="rain-progress-fill" class="rain-progress-fill"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+            <button id="btn-rain-pour" type="button" class="pill-btn primary" data-i18n="rainPour">倾倒一次 (8秒)</button>
+            <button id="btn-rain-loop" type="button" class="pill-btn">
+              <span id="rain-loop-dot" class="status-dot"></span>
+              <span data-i18n="rainLoop">持续细雨</span>
+            </button>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);">
+            <div style="display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--text-muted);flex:1;min-width:190px;">
+              <span data-i18n="rainSoft">轻雾细雨</span>
+              <input id="rain-intensity" type="range" min="1" max="10" step="1" value="5" style="flex:1;" />
+              <span data-i18n="rainHeavy">林间丰雨</span>
+            </div>
+            <div class="vol-pill" style="padding:4px 10px;">
+              <span data-i18n="vol">音量</span>
+              <input id="rain-vol" type="range" min="0.1" max="1" step="0.05" value="0.58" style="width:62px;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Seed Shell Shaker -->
+        <div class="card inst-card">
+          <div class="inst-head">
+            <div>
+              <h3 class="inst-title" data-i18n="shakerTitle">果壳铃 · Seed Shell Shaker</h3>
+              <p class="inst-sub" data-i18n="shakerSub">在下方区域滑动或轻点，模拟干果壳清脆沙沙的森林触感</p>
+            </div>
+          </div>
+          <div id="shaker-pad" class="shaker-pad">
+            <span style="font-family:var(--font-serif);color:var(--accent-pine);font-size:14px;" data-i18n="shakerPrompt">滑动或轻点摇响果壳</span>
+            <span style="font-size:11px;color:var(--text-muted);" data-i18n="shakerTip">快速移动更清脆 · 缓慢移动更轻柔</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <button id="btn-shaker-loop" type="button" class="pill-btn">
+              <span id="shaker-loop-dot" class="status-dot"></span>
+              <span data-i18n="shakerLoop">轻柔摇曳</span>
+            </button>
+            <div class="vol-pill">
+              <span data-i18n="vol">音量</span>
+              <input id="shaker-vol" type="range" min="0.1" max="1" step="0.05" value="0.55" style="width:72px;" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Koshi Chimes (4 Element Cards harmonized to Master Key) -->
+      <div class="card inst-card" style="margin-bottom:18px;">
+        <div class="inst-head">
+          <div>
+            <h3 class="inst-title" data-i18n="koshiTitle">科希风铃 · Koshi Chimes</h3>
+            <p class="inst-sub" data-i18n="koshiSub">四种元素自动围绕全局主调和谐定音，轻拂风铃管或开启独立微风</p>
+          </div>
+        </div>
+        <div id="koshi-grid" class="koshi-grid"></div>
+      </div>
+
+      <!-- Ocean Drum + Shamanic Drum & Tingsha -->
+      <div class="two-col">
+        <!-- Ocean Drum -->
+        <div class="card inst-card">
+          <div class="inst-head">
+            <div>
+              <h3 class="inst-title" data-i18n="oceanTitle">海浪鼓 · Ocean Drum</h3>
+              <p class="inst-sub" data-i18n="oceanSub">左右缓慢倾斜滑块，或开启 4 秒吸 / 6 秒呼呼吸潮汐</p>
+            </div>
+          </div>
+          <div style="padding:14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);">
+              <span data-i18n="oceanLeft">← 潮退</span>
+              <span id="ocean-phase" style="font-family:var(--font-serif);color:var(--accent-pine);" data-i18n="oceanStill">静止水面</span>
+              <span data-i18n="oceanRight">潮起 →</span>
+            </div>
+            <input id="ocean-tilt" type="range" min="-100" max="100" value="0" class="ocean-slider" style="width:100%;" />
+            <div style="height:5px;border-radius:999px;background:var(--border-hairline);overflow:hidden;">
+              <div id="ocean-bar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--accent-pine),var(--accent-gold),var(--accent-terracotta));transition:width 0.1s linear;"></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <button id="btn-ocean-auto" type="button" class="pill-btn">
+              <span id="ocean-auto-dot" class="status-dot"></span>
+              <span data-i18n="oceanAuto">呼吸潮汐 (4s吸 / 6s呼)</span>
+            </button>
+            <div class="vol-pill">
+              <span data-i18n="vol">音量</span>
+              <input id="ocean-vol" type="range" min="0.1" max="1" step="0.05" value="0.55" style="width:64px;" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Shamanic Drum & Tingsha -->
+        <div class="card inst-card">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <button id="btn-drum-hit" type="button" class="round-pad">
+              <span style="font-family:var(--font-serif);font-size:13px;color:var(--accent-pine);" data-i18n="drumTap">轻击鼓面</span>
+              <span id="drum-hz-label" style="font-size:10px;color:var(--text-muted);">73 Hz</span>
+            </button>
+            <div style="display:flex;flex-direction:column;gap:8px;flex:1;">
+              <div>
+                <h3 class="inst-title" data-i18n="drumTitle">萨满帧鼓 · Shamanic Drum</h3>
+                <p class="inst-sub" data-i18n="drumSub">低频自动对齐主调低八度，将注意力拉回心跳</p>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <button id="btn-drum-pulse" type="button" class="pill-btn">
+                  <span id="drum-pulse-dot" class="status-dot"></span>
+                  <span data-i18n="drumPulse">心跳节律</span>
+                </button>
+                <div class="vol-pill" style="padding:4px 10px;">
+                  <span id="drum-bpm-val">60 BPM</span>
+                  <input id="drum-bpm" type="range" min="48" max="80" step="2" value="60" style="width:58px;" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-hairline);padding-top:12px;display:flex;align-items:center;gap:14px;">
+            <button id="btn-tingsha" type="button" class="round-pad" style="width:76px;height:76px;border-color:var(--accent-gold);">
+              <span style="font-family:var(--font-serif);font-size:12px;color:var(--accent-pine);" data-i18n="tingshaTap">藏式碰铃</span>
+              <span style="font-size:9.5px;color:var(--text-muted);">Space</span>
+            </button>
+            <div>
+              <h3 class="inst-title" style="font-size:14px;" data-i18n="tingshaTitle">藏式碰铃 · Tingsha</h3>
+              <p class="inst-sub" data-i18n="tingshaSub">高频晶莹泛音，用于开启声浴或寂静尾声唤醒（快捷键 Space）</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: DRONES & BRAINWAVES ==================== -->
+    <section id="panel-drones" class="tab-panel">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+
+        <!-- Shruti Box -->
+        <div class="card inst-card">
+          <div class="inst-head">
+            <div>
+              <h3 class="inst-title" data-i18n="shrutiTitle">印度舒鲁蒂盒 · Shruti Box</h3>
+              <p class="inst-sub" data-i18n="shrutiSub">8 枚铜片簧键自动随全局主调转调，风箱呼吸感极适合人声唱诵</p>
+            </div>
+            <button id="btn-shruti-power" type="button" class="pill-btn">
+              <span id="shruti-dot" class="status-dot"></span>
+              <span id="shruti-power-label" data-i18n="shrutiOff">开启风箱</span>
+            </button>
+          </div>
+
+          <div class="shruti-box">
+            <div id="reed-grid" class="reed-grid"></div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+            <div class="seg-group">
+              <button type="button" class="pill-btn shruti-chord" data-chord="fifth" data-i18n="chordFifth">Sa + Pa 五度纯净</button>
+              <button type="button" class="pill-btn shruti-chord" data-chord="triad" data-i18n="chordTriad">Sa + Ga + Pa 温暖三和弦</button>
+              <button type="button" class="pill-btn shruti-chord" data-chord="clear" data-i18n="chordClear">全部关闭</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <div class="vol-pill">
+                <span data-i18n="bellowsSpeed">风箱呼吸</span>
+                <input id="shruti-breath" type="range" min="0.06" max="0.42" step="0.02" value="0.16" style="width:74px;" />
+              </div>
+              <div class="vol-pill">
+                <span data-i18n="vol">音量</span>
+                <input id="shruti-vol" type="range" min="0.05" max="0.8" step="0.02" value="0.34" style="width:70px;" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Tanpura Drone -->
+          <div class="card inst-card">
+            <div class="inst-head">
+              <div>
+                <h3 class="inst-title" data-i18n="tanpuraTitle">坦布拉底音 · Tanpura Drone</h3>
+                <p class="inst-sub" data-i18n="tanpuraSub">四弦循环泛音底床，自动锁定当前全局主调</p>
+              </div>
+              <button id="btn-tanpura" type="button" class="pill-btn">
+                <span id="tanpura-dot" class="status-dot"></span>
+                <span id="tanpura-label" data-i18n="turnOn">开启</span>
+              </button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);">
+              <div class="seg-group">
+                <span style="font-size:12px;color:var(--text-muted);" data-i18n="tanpuraVoicing">定弦：</span>
+                <button type="button" class="pill-btn primary tanpura-voicing" data-voicing="pa" style="padding:5px 11px;">Pa · Sa' · Sa' · Sa</button>
+                <button type="button" class="pill-btn tanpura-voicing" data-voicing="ma" style="padding:5px 11px;">Ma · Sa' · Sa' · Sa</button>
+              </div>
+              <div class="vol-pill">
+                <span data-i18n="vol">音量</span>
+                <input id="tanpura-vol" type="range" min="0.05" max="0.8" step="0.02" value="0.34" style="width:68px;" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Binaural Beats -->
+          <div class="card inst-card">
+            <div class="inst-head">
+              <div>
+                <h3 class="inst-title" data-i18n="binauralTitle">双耳节拍同频 · Binaural Beats</h3>
+                <p class="inst-sub" style="color:var(--accent-terracotta);" data-i18n="binauralSub">建议佩戴耳机 · 载波频率自动锁定当前全局主调</p>
+              </div>
+              <button id="btn-binaural" type="button" class="pill-btn">
+                <span id="binaural-dot" class="status-dot"></span>
+                <span id="binaural-label" data-i18n="turnOn">开启</span>
+              </button>
+            </div>
+            <div class="binaural-grid">
+              <button type="button" class="binaural-btn active" data-binaural="alpha">
+                <div style="font-family:var(--font-serif);font-size:12.5px;" data-i18n="binAlpha">Alpha 放松专注</div>
+                <div style="font-size:10.5px;opacity:0.78;">10 Hz</div>
+              </button>
+              <button type="button" class="binaural-btn" data-binaural="schumann">
+                <div style="font-family:var(--font-serif);font-size:12.5px;" data-i18n="binSchumann">舒曼大地共振</div>
+                <div style="font-size:10.5px;opacity:0.78;">7.83 Hz</div>
+              </button>
+              <button type="button" class="binaural-btn" data-binaural="theta">
+                <div style="font-family:var(--font-serif);font-size:12.5px;" data-i18n="binTheta">Theta 深度冥想</div>
+                <div style="font-size:10.5px;opacity:0.78;">6 Hz</div>
+              </button>
+              <button type="button" class="binaural-btn" data-binaural="delta">
+                <div style="font-family:var(--font-serif);font-size:12.5px;" data-i18n="binDelta">Delta 深度睡眠</div>
+                <div style="font-size:10.5px;opacity:0.78;">2.5 Hz</div>
+              </button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span id="binaural-carrier-info" style="font-size:11px;color:var(--text-muted);">Carrier: D3</span>
+              <div class="vol-pill">
+                <span data-i18n="vol">音量</span>
+                <input id="binaural-vol" type="range" min="0.02" max="0.45" step="0.01" value="0.16" style="width:74px;" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span data-i18n="footerShortcuts">快捷键：<kbd>1</kbd>–<kbd>7</kbd> 脉轮颂钵 · <kbd>Space</kbd> 藏式碰铃 · <kbd>Esc</kbd> 回归寂静</span>
+      <span style="font-family:var(--font-brand);letter-spacing:0.16em;">MOKSHA LAB · Ancient Wisdom, Tested in Your Own Body</span>
+    </div>
+  </footer>
+
+  <!-- ==================== STILLNESS OVERLAY ==================== -->
+  <div id="stillness-overlay" class="stillness-overlay">
+    <p style="font-family:var(--font-brand);letter-spacing:0.24em;font-size:13px;color:#D6B46E;margin:0;">AHATA → ANAHATA</p>
+    <h2 style="font-family:var(--font-serif);font-weight:400;font-size:22px;margin:0;" data-i18n="stillnessHeadline">声音散去了，留意身体里剩下的那片安静</h2>
+    <p id="stillness-sub" style="font-size:12.5px;color:#A9B8B0;margin:0;" data-i18n="stillnessFading">正在用 6 秒缓缓淡出所有声波……</p>
+    <div id="stillness-clock" class="stillness-clock">00:00</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px;">
+      <button id="btn-stillness-wake" type="button" class="pill-btn" style="background:rgba(214,180,110,0.16);border-color:#D6B46E;color:#F6F1E7;padding:10px 20px;" data-i18n="stillnessWake">轻敲碰铃唤醒</button>
+      <button id="btn-stillness-close" type="button" class="pill-btn" style="background:transparent;border-color:rgba(246,241,231,0.3);color:#F6F1E7;padding:10px 20px;" data-i18n="stillnessExit">返回实验室</button>
+    </div>
+  </div>
+
+  <!-- ==================== HANDPAN FOCUS OVERLAY ==================== -->
+  <div id="handpan-focus-overlay" class="handpan-focus-overlay" aria-label="Handpan Focus Mode">
+    <div style="width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <h3 style="font-family:var(--font-serif);font-size:18px;color:var(--accent-pine);margin:0;" data-i18n="handpanTitle">手碟 · Handpan</h3>
+        <p id="handpan-focus-meta" style="font-size:12px;color:var(--text-muted);margin:2px 0 0;"></p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="btn-focus-keys" type="button" class="pill-btn" data-i18n="handpanKeyHints">显示键位</button>
+        <button id="btn-focus-close" type="button" class="pill-btn primary" data-i18n="handpanFocusClose">返回实验室</button>
+      </div>
+    </div>
+
+    <div id="handpan-focus-stage" class="circular-stage handpan-shell handpan-focus-stage"></div>
+
+    <p style="font-size:12px;color:var(--text-muted);text-align:center;max-width:460px;margin:0;" data-i18n="handpanTip">中心音色浑厚 · 边缘泛音清亮 · 空白处轻拍 Tak · 键盘 Space / A S D F J K L ; / B</p>
+  </div>
+
+  <!-- ==================== SOUND JOURNAL DRAWER ==================== -->
+  <div id="drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="journal-drawer" class="journal-drawer">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--border-hairline);display:flex;align-items:center;justify-content:space-between;background:var(--bg-subtle);">
+      <div>
+        <h2 style="font-family:var(--font-serif);font-size:15px;color:var(--accent-pine);margin:0;" data-i18n="journalTitle">声音实验手账 · Sound Journal</h2>
+        <p style="font-size:11px;color:var(--text-muted);margin:2px 0 0;" data-i18n="journalSub">不评判对错，只诚实记录此刻的身体体感</p>
+      </div>
+      <button id="btn-close-journal" type="button" class="pill-btn" style="padding:4px 10px;">✕</button>
+    </div>
+
+    <div style="flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:18px;font-size:12px;">
+      <div>
+        <label for="journal-intention" style="font-family:var(--font-serif);color:var(--accent-pine);display:block;margin-bottom:8px;" data-i18n="journalIntention">0. 今日意图 · My Intention</label>
+        <input id="journal-intention" type="text" style="width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border-hairline);background:var(--bg-subtle);color:var(--text-primary);font-family:inherit;font-size:12px;outline:none;" />
+      </div>
+
+      <div>
+        <p style="font-family:var(--font-serif);color:var(--accent-pine);margin:0 0 10px;" data-i18n="journalStep1">1. 体验前 / 体验后状态打分 (0–10)</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;border-radius:12px;background:var(--bg-subtle);border:1px solid var(--border-hairline);">
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:11px;color:var(--text-muted);font-weight:500;" data-i18n="beforeLabel">Before · 体验前</span>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span data-i18n="metricCalm">平静 Calm</span><strong id="v-cb">5</strong></div>
+              <input id="s-cb" type="range" min="0" max="10" value="5" style="width:100%;" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span data-i18n="metricEnergy">能量 Energy</span><strong id="v-eb">5</strong></div>
+              <input id="s-eb" type="range" min="0" max="10" value="5" style="width:100%;" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span data-i18n="metricFocus">专注 Focus</span><strong id="v-fb">5</strong></div>
+              <input id="s-fb" type="range" min="0" max="10" value="5" style="width:100%;" />
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;border-left:1px solid var(--border-hairline);padding-left:14px;">
+            <span style="font-size:11px;color:var(--accent-terracotta);font-weight:500;" data-i18n="afterLabel">After · 体验后</span>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span data-i18n="metricCalm">平静 Calm</span><strong id="v-ca" style="color:var(--accent-terracotta);">7</strong></div>
+              <input id="s-ca" type="range" min="0" max="10" value="7" style="width:100%;" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span data-i18n="metricEnergy">能量 Energy</span><strong id="v-ea" style="color:var(--accent-terracotta);">6</strong></div>
+              <input id="s-ea" type="range" min="0" max="10" value="6" style="width:100%;" />
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;"><span data-i18n="metricFocus">专注 Focus</span><strong id="v-fa" style="color:var(--accent-terracotta);">7</strong></div>
+              <input id="s-fa" type="range" min="0" max="10" value="7" style="width:100%;" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p style="font-family:var(--font-serif);color:var(--accent-pine);margin:0 0 10px;" data-i18n="journalStep2">2. 身体共鸣落点（可多选）</p>
+        <div id="body-chips" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+
+      <div>
+        <label for="journal-text" style="font-family:var(--font-serif);color:var(--accent-pine);display:block;margin-bottom:8px;" data-i18n="journalStep3">3. 一句诚实的体感记录</label>
+        <textarea id="journal-text" rows="4" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--border-hairline);background:var(--bg-subtle);color:var(--text-primary);font-family:inherit;font-size:12px;resize:none;outline:none;"></textarea>
+      </div>
+    </div>
+
+    <div style="padding:14px 20px;border-top:1px solid var(--border-hairline);background:var(--bg-subtle);">
+      <button id="btn-copy-journal" type="button" class="pill-btn primary" style="width:100%;justify-content:center;padding:10px;" data-i18n="copyJournal">一键复制手账记录</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+       * 1. GLOBAL MUSIC THEORY & DYNAMIC TRANSPOSITION MATH
+       * ------------------------------------------------------------------ */
+      const NOTE_NAMES = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
+
+      // Scale semitone intervals from root
+      const SCALES = {
+        minor:      [0, 2, 3, 5, 7, 8, 10, 12], // Natural Minor / Kurd
+        major:      [0, 2, 4, 5, 7, 9, 11, 12], // Warm Major
+        pentatonic: [0, 2, 3, 5, 7, 10, 12, 14] // Minor Pentatonic (zero dissonance)
+      };
+
+      // Convert MIDI note number to Hz using active concert pitch (432 or 440)
+      function midiToHz(midi, concertA4 = state.concertPitch) {
+        return concertA4 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      function midiToName(midi) {
+        const note = NOTE_NAMES[((midi % 12) + 12) % 12];
+        const oct = Math.floor(midi / 12) - 1;
+        return `${note}${oct}`;
+      }
+
+      // Root MIDI at octave 3 (e.g. C3 = 48, D3 = 50)
+      function getRootMidi(octave = 3) {
+        return (octave + 1) * 12 + state.rootIndex;
+      }
+
+      // Get Chakra MIDI notes (7 chakras ascending from Master Root Key)
+      function getChakraMidi(chakraIdx) {
+        const intervals = SCALES[state.scaleMode];
+        const baseOct = state.octave === 'low' ? 3 : 4;
+        return getRootMidi(baseOct) + intervals[chakraIdx];
+      }
+
+      // Handpan 9 notes: Ding = R3, outer 8 = +7, +8/9, +10, +12, +14, +15/16, +17, +19
+      function getHandpanMidis() {
+        const r3 = getRootMidi(3);
+        if (state.scaleMode === 'major') {
+          return [r3, r3 + 7, r3 + 9, r3 + 11, r3 + 12, r3 + 14, r3 + 16, r3 + 17, r3 + 19];
+        } else if (state.scaleMode === 'pentatonic') {
+          return [r3, r3 + 7, r3 + 10, r3 + 12, r3 + 14, r3 + 15, r3 + 17, r3 + 19, r3 + 22];
+        }
+        // Classic Kurd Minor: Ding(D3), A3, Bb3, C4, D4, E4, F4, G4, A4
+        return [r3, r3 + 7, r3 + 8, r3 + 10, r3 + 12, r3 + 14, r3 + 15, r3 + 17, r3 + 19];
+      }
+
+      // Tongue Drum 8 notes: Pentatonic in Master Key
+      function getTongueMidis() {
+        const r4 = getRootMidi(4);
+        const offsets = state.scaleMode === 'major'
+          ? [0, 2, 4, 7, 9, 12, 14, 16]
+          : [0, 3, 5, 7, 10, 12, 15, 17];
+        return offsets.map(o => r4 + o);
+      }
+
+      // Healing Flute 7 notes: Pentatonic in Master Key
+      function getFluteMidis() {
+        const r4 = getRootMidi(4);
+        const offsets = state.scaleMode === 'major'
+          ? [0, 2, 4, 7, 9, 12, 14]
+          : [0, 3, 5, 7, 10, 12, 15];
+        return offsets.map(o => r4 + o);
+      }
+
+      // Koshi 4 Elements: consonant 4-note voicings harmonized around Master Root Key R5
+      function getKoshiElementMidis(el) {
+        const r5 = getRootMidi(5);
+        const map = {
+          terra: [r5, r5 + 7, r5 + 12, r5 + 14], // Grounded 5th & 9th
+          aqua:  [r5, r5 + 3, r5 + 7, r5 + 10],  // Fluid minor 7th
+          aria:  [r5 + 2, r5 + 7, r5 + 12, r5 + 19], // Airy open fifths
+          ignis: [r5, r5 + 4, r5 + 7, r5 + 12]   // Warm radiant triad
+        };
+        return map[el] || map.terra;
+      }
+
+      // Shruti Box 8 Reeds (Sa..Sa' in Master Key & Scale)
+      function getShrutiReedMidi(idx) {
+        const intervals = SCALES[state.scaleMode];
+        return getRootMidi(3) + intervals[idx];
+      }
+
+      // Shamanic Drum low octave (~65-100 Hz)
+      function getDrumHz() {
+        let hz = midiToHz(getRootMidi(2));
+        while (hz > 98) hz /= 2;
+        while (hz < 58) hz *= 2;
+        return hz;
+      }
+
+      // Binaural Carrier locked to Master Root Key (130-250 Hz)
+      function getBinauralCarrierHz() {
+        let hz = midiToHz(getRootMidi(3));
+        while (hz < 130) hz *= 2;
+        while (hz > 255) hz /= 2;
+        return hz;
+      }
+
+      /* ------------------------------------------------------------------
+       * 2. BILINGUAL DICTIONARY (ZH / EN)
+       * ------------------------------------------------------------------ */
+      const I18N = {
+        zh: {
+          brandSub: '线上音声疗愈实验室 · Online Sound Healing Studio',
+          deepWater: '深墨水面',
+          ricePaper: '宣纸暖米',
+          blindMode: '盲测模式',
+          blindActive: '盲测中',
+          stopAll: '全部停止',
+          returnStillness: '回归寂静',
+          masterVol: '总音量',
+          journalBtn: '实验手账',
+          masterKeyLabel: '全局主调：',
+          semiDown: '−半音',
+          semiUp: '+半音',
+          scaleLabel: '音阶：',
+          scaleMinor: '冥想小调',
+          scaleMajor: '温暖大调',
+          scalePent: '五声和谐',
+          pitchLabel: '基准：',
+          poolTitle: '水波共鸣池',
+          iosHint: 'iOS 请关闭侧边静音键或佩戴耳机',
+          revealSound: '揭晓当前声音',
+          readoutDefault: '轻触下方任意乐器或水面，感受声波荡开',
+          blindReadout: '盲测进行中 · 闭上眼睛，感受声音落在身体的哪里',
+          activeLayers: '当前共鸣层：',
+          noLayers: '暂无持续声层（可跨标签自由叠加混音）',
+          recipeTag: '一键声浴',
+          playingTag: '持续共鸣中',
+          preset1Title: '深海松弛',
+          preset1Desc: '海浪呼吸潮汐 + 海底/心轮磨钵 + 舒鲁蒂盒 + Theta + 缓慢泛音',
+          preset2Title: '林间细雨',
+          preset2Desc: '持续细雨 + 科希微风 + 坦布拉底音 + 手碟与疗愈笛子慢速即兴',
+          preset3Title: '心喉共振',
+          preset3Desc: '心轮/喉轮磨钵 + 舒鲁蒂温暖三和弦 + 舒曼 7.83Hz + 空灵鼓泛音',
+          preset4Title: '大地归零',
+          preset4Desc: '萨满帧鼓 56 BPM + 低沉海底轮磨钵 + 坦布拉 + 偶尔果壳铃与碰铃',
+          tab1: '一 · 脉轮钵与音叉',
+          tab2: '二 · 旋律乐器',
+          tab3: '三 · 自然与敲击',
+          tab4: '四 · 底音与脑波',
+          timbreLabel: '乐器音色：',
+          timbreTibetan: '手工古铜颂钵',
+          timbreCrystal: '纯净水晶钵',
+          timbreFork: '精准音叉',
+          octaveLabel: '音域：',
+          octaveLow: '低沉厚重',
+          octaveMid: '清透中频',
+          rimSustain: '磨钵持续',
+          rimStop: '停止持续',
+          tapFeel: '轻敲感受',
+          handpanTitle: '手碟 · Handpan',
+          handpanSub: '中央 Ding 跟随全局主调，支持多点触控、滑屏划奏与空白碟面 Tak 拍击',
+          handpanKeyHints: '显示键位',
+          handpanFocus: '放大独奏',
+          handpanFocusClose: '返回实验室',
+          handpanTip: '中心音色浑厚 · 边缘泛音清亮 · 空白处轻拍 Tak · 键盘 Space / A S D F J K L ; / B',
+          handpanTakName: '手碟 · Tak 金属拍击',
+          handpanTakCue: '干脆轻柔的碟面节奏拍点',
+          tongueTitle: '空灵鼓 · Steel Tongue Drum',
+          tongueSub: '8 片莲花音舌锁定主调五声音阶，温润空灵、怎么敲都和谐',
+          fluteTitle: '疗愈笛子 · Healing Flute',
+          fluteSub: '轻点或长按音键持续送气（含自然竹笛气声与温柔颤音）',
+          fluteAuto: '自动微风即兴',
+          rainTitle: '雨棍 · Rainstick',
+          rainSub: '模拟沙粒缓缓滑落竹筒的细雨声',
+          rainPour: '倾倒一次 (8秒)',
+          rainLoop: '持续细雨',
+          rainSoft: '轻雾细雨',
+          rainHeavy: '林间丰雨',
+          shakerTitle: '果壳铃 · Seed Shell Shaker',
+          shakerSub: '在下方区域滑动或轻点，模拟干果壳清脆沙沙的森林触感',
+          shakerPrompt: '滑动或轻点摇响果壳',
+          shakerTip: '快速移动更清脆 · 缓慢移动更轻柔',
+          shakerLoop: '轻柔摇曳',
+          koshiTitle: '科希风铃 · Koshi Chimes',
+          koshiSub: '四种元素自动围绕全局主调和谐定音，轻拂风铃管或开启独立微风',
+          koshiTerra: '地 Terra',
+          koshiAqua: '水 Aqua',
+          koshiAria: '风 Aria',
+          koshiIgnis: '火 Ignis',
+          koshiBreeze: '自动微风',
+          oceanTitle: '海浪鼓 · Ocean Drum',
+          oceanSub: '左右缓慢倾斜滑块，或开启 4 秒吸 / 6 秒呼呼吸潮汐',
+          oceanLeft: '← 潮退',
+          oceanRight: '潮起 →',
+          oceanStill: '静止水面',
+          oceanInhale: '吸气 · 潮汐缓缓涌来 (4s)',
+          oceanExhale: '呼气 · 浪花温柔退去 (6s)',
+          oceanAuto: '呼吸潮汐 (4s吸 / 6s呼)',
+          drumTap: '轻击鼓面',
+          drumTitle: '萨满帧鼓 · Shamanic Drum',
+          drumSub: '低频自动对齐主调低八度，将注意力拉回心跳',
+          drumPulse: '心跳节律',
+          tingshaTap: '藏式碰铃',
+          tingshaTitle: '藏式碰铃 · Tingsha',
+          tingshaSub: '高频晶莹泛音，用于开启声浴或寂静尾声唤醒（快捷键 Space）',
+          shrutiTitle: '印度舒鲁蒂盒 · Shruti Box',
+          shrutiSub: '8 枚铜片簧键自动随全局主调转调，风箱呼吸感极适合人声唱诵',
+          shrutiOff: '开启风箱',
+          shrutiOn: '关闭风箱',
+          chordFifth: 'Sa + Pa 五度纯净',
+          chordTriad: 'Sa + Ga + Pa 温暖三和弦',
+          chordClear: '全部关闭',
+          bellowsSpeed: '风箱呼吸',
+          tanpuraTitle: '坦布拉底音 · Tanpura Drone',
+          tanpuraSub: '四弦循环泛音底床，自动锁定当前全局主调',
+          tanpuraVoicing: '定弦：',
+          binauralTitle: '双耳节拍同频 · Binaural Beats',
+          binauralSub: '建议佩戴耳机 · 载波频率自动锁定当前全局主调',
+          binAlpha: 'Alpha 放松专注',
+          binSchumann: '舒曼大地共振',
+          binTheta: 'Theta 深度冥想',
+          binDelta: 'Delta 深度睡眠',
+          turnOn: '开启',
+          turnOff: '关闭',
+          vol: '音量',
+          footerShortcuts: '快捷键：<kbd>1</kbd>–<kbd>7</kbd> 脉轮颂钵 · <kbd>Space</kbd> 藏式碰铃 · <kbd>Esc</kbd> 回归寂静',
+          stillnessHeadline: '声音散去了，留意身体里剩下的那片安静',
+          stillnessFading: '正在用 6 秒缓缓淡出所有声波……',
+          stillnessDone: '此刻已归于无声寂静 · 只需安住于呼吸',
+          stillnessWake: '轻敲碰铃唤醒',
+          stillnessExit: '返回实验室',
+          journalTitle: '声音实验手账 · Sound Journal',
+          journalSub: '不评判对错，只诚实记录此刻的身体体感',
+          journalIntention: '0. 今日意图 · My Intention',
+          journalIntentionPlaceholder: '此刻我想借由声音送给自己的一份意图……',
+          journalStep1: '1. 体验前 / 体验后状态打分 (0–10)',
+          beforeLabel: 'Before · 体验前',
+          afterLabel: 'After · 体验后',
+          metricCalm: '平静 Calm',
+          metricEnergy: '能量 Energy',
+          metricFocus: '专注 Focus',
+          journalStep2: '2. 身体共鸣落点（可多选）',
+          journalStep3: '3. 一句诚实的体感记录',
+          journalPlaceholder: '这一刻，声音停下后的身体感受……',
+          copyJournal: '一键复制手账记录',
+          copiedToast: '手账记录已复制，可直接粘贴到微信或笔记',
+          waterDropName: '水滴泛音',
+          waterDropCue: '一圈细微涟漪在水面荡开',
+          mobileAudioBanner: '手机端请先轻点「开启声音」（iPhone 若无声请关闭左侧静音开关或佩戴耳机）',
+          mobileUnlockBtn: '开启声音',
+          audioReadyToast: '声音引擎已就绪，轻触任意乐器即可体验'
+        },
+        en: {
+          brandSub: 'Online Sound Healing Studio · Moksha Lab',
+          deepWater: 'Deep Water',
+          ricePaper: 'Rice Paper',
+          blindMode: 'Blind Test',
+          blindActive: 'Blind On',
+          stopAll: 'Stop All',
+          returnStillness: 'Stillness',
+          masterVol: 'Master',
+          journalBtn: 'Journal',
+          masterKeyLabel: 'Master Key:',
+          semiDown: '-1',
+          semiUp: '+1',
+          scaleLabel: 'Scale:',
+          scaleMinor: 'Minor (Kurd)',
+          scaleMajor: 'Major',
+          scalePent: 'Pentatonic',
+          pitchLabel: 'Pitch:',
+          poolTitle: 'Water Resonance Pool',
+          iosHint: 'iOS: switch off silent mode or use headphones',
+          revealSound: 'Reveal Sound',
+          readoutDefault: 'Touch any instrument or the water pool to feel resonance',
+          blindReadout: 'Blind Test Active · Close your eyes and notice where it lands',
+          activeLayers: 'Active Layers:',
+          noLayers: 'No continuous layers yet (mix freely across all tabs)',
+          recipeTag: '1-Click Bath',
+          playingTag: 'Playing',
+          preset1Title: 'Deep Ocean Calm',
+          preset1Desc: 'Ocean Breath Tide + Root/Heart Bowls + Shruti Sa+Pa + Theta + Ambient',
+          preset2Title: 'Forest Rain Sanctuary',
+          preset2Desc: 'Continuous Rainstick + Koshi Breeze + Tanpura + Handpan & Flute',
+          preset3Title: 'Heart & Throat Resonance',
+          preset3Desc: 'Heart/Throat Bowls + Shruti Triad + Schumann 7.83Hz + Tongue Drum',
+          preset4Title: 'Grounded Stillness',
+          preset4Desc: 'Shamanic Drum 56 BPM + Low Root Bowl + Tanpura + Shaker & Tingsha',
+          tab1: '1 · Bowls & Forks',
+          tab2: '2 · Melodic',
+          tab3: '3 · Nature & Percussion',
+          tab4: '4 · Drones & Brainwaves',
+          timbreLabel: 'Timbre:',
+          timbreTibetan: 'Tibetan Bowl',
+          timbreCrystal: 'Crystal Bowl',
+          timbreFork: 'Tuning Fork',
+          octaveLabel: 'Register:',
+          octaveLow: 'Low',
+          octaveMid: 'Mid',
+          rimSustain: 'Sustain',
+          rimStop: 'Stop',
+          tapFeel: 'Tap & Feel',
+          handpanTitle: 'Handpan',
+          handpanSub: 'Center Ding locks to Master Key · Multi-touch, Swipe Glissando & Shell Tak',
+          handpanKeyHints: 'Key Hints',
+          handpanFocus: 'Focus Mode',
+          handpanFocusClose: 'Back to Studio',
+          handpanTip: 'Center = warm · Edge = bright · Blank shell = Tak · Keys: Space / A S D F J K L ; / B',
+          handpanTakName: 'Handpan · Shell Tak',
+          handpanTakCue: 'Crisp percussive metallic ghost-note',
+          tongueTitle: 'Steel Tongue Drum',
+          tongueSub: '8 lotus-petal tongues in Master Key Pentatonic — always harmonious',
+          fluteTitle: 'Healing Flute',
+          fluteSub: 'Click or press-and-hold for breathy Bansuri vibrato sustain',
+          fluteAuto: 'Auto Gentle Breeze',
+          rainTitle: 'Rainstick',
+          rainSub: 'Simulates beads cascading slowly through a bamboo rainstick',
+          rainPour: 'Pour Once (8s)',
+          rainLoop: 'Continuous Rain',
+          rainSoft: 'Soft Mist',
+          rainHeavy: 'Forest Rain',
+          shakerTitle: 'Seed Shell Shaker',
+          shakerSub: 'Swipe or tap across the pad for crisp organic woody-nut crackles',
+          shakerPrompt: 'Swipe or tap to rustle seeds',
+          shakerTip: 'Faster = crisper · Slower = softer',
+          shakerLoop: 'Gentle Breeze Loop',
+          koshiTitle: 'Koshi Chimes',
+          koshiSub: '4 elements harmonized to Master Key — swipe rods or toggle Auto Breeze',
+          koshiTerra: 'Terra',
+          koshiAqua: 'Aqua',
+          koshiAria: 'Aria',
+          koshiIgnis: 'Ignis',
+          koshiBreeze: 'Auto Breeze',
+          oceanTitle: 'Ocean Drum',
+          oceanSub: 'Tilt slowly left & right, or enable 4s inhale / 6s exhale breath tide',
+          oceanLeft: '← Ebb',
+          oceanRight: 'Flow →',
+          oceanStill: 'Still Water',
+          oceanInhale: 'Inhale · Tide Rising (4s)',
+          oceanExhale: 'Exhale · Tide Receding (6s)',
+          oceanAuto: 'Breath Tide (4s In / 6s Out)',
+          drumTap: 'Tap Drum',
+          drumTitle: 'Shamanic Frame Drum',
+          drumSub: 'Low octave subtly tuned to Master Key for heartbeat grounding',
+          drumPulse: 'Heartbeat Pulse',
+          tingshaTap: 'Tingsha',
+          tingshaTitle: 'Tibetan Tingsha',
+          tingshaSub: 'Crystalline paired overtones to open or wake from stillness (Space)',
+          shrutiTitle: 'Shruti Box',
+          shrutiSub: '8 brass reeds dynamically tuned to Master Key with bellows breath',
+          shrutiOff: 'Start Bellows',
+          shrutiOn: 'Stop Bellows',
+          chordFifth: 'Sa + Pa Pure 5th',
+          chordTriad: 'Sa + Ga + Pa Warm Triad',
+          chordClear: 'All Off',
+          bellowsSpeed: 'Bellows',
+          tanpuraTitle: 'Tanpura Drone',
+          tanpuraSub: '4-string cycling Indian drone locked to Master Key',
+          tanpuraVoicing: 'Voicing:',
+          binauralTitle: 'Binaural Beats',
+          binauralSub: 'Headphones recommended · Carrier locked to Master Key',
+          binAlpha: 'Alpha Calm Focus',
+          binSchumann: 'Schumann Grounding',
+          binTheta: 'Theta Deep Meditation',
+          binDelta: 'Delta Deep Sleep',
+          turnOn: 'Start',
+          turnOff: 'Stop',
+          vol: 'Vol',
+          footerShortcuts: 'Shortcuts: <kbd>1</kbd>–<kbd>7</kbd> Chakra Bowls · <kbd>Space</kbd> Tingsha · <kbd>Esc</kbd> Stillness',
+          stillnessHeadline: 'Sound has faded. Rest in the quietness that remains.',
+          stillnessFading: 'Gently fading all sound layers over 6 seconds…',
+          stillnessDone: 'Resting in Anahata stillness · simply notice your breath',
+          stillnessWake: 'Wake with Tingsha',
+          stillnessExit: 'Return to Studio',
+          journalTitle: 'Sound Journal',
+          journalSub: 'Observe without judgment — record your honest somatic state',
+          journalIntention: '0. My Intention',
+          journalIntentionPlaceholder: 'A gentle intention for this sound session…',
+          journalStep1: '1. Before & After Check-in (0–10)',
+          beforeLabel: 'Before',
+          afterLabel: 'After',
+          metricCalm: 'Calm',
+          metricEnergy: 'Energy',
+          metricFocus: 'Focus',
+          journalStep2: '2. Body Resonance Map',
+          journalStep3: '3. Honest Somatic Reflection',
+          journalPlaceholder: 'What shifted in your body when the sound faded into stillness…',
+          copyJournal: 'Copy Journal Entry',
+          copiedToast: 'Journal entry copied to clipboard',
+          waterDropName: 'Water Drop Harmonic',
+          waterDropCue: 'A soft ripple expands across the water',
+          mobileAudioBanner: 'On mobile, tap "Enable Sound" first (iPhone: turn off silent switch or wear headphones)',
+          mobileUnlockBtn: 'Enable Sound',
+          audioReadyToast: 'Sound engine ready — tap any instrument to play'
+        }
+      };
+
+      const CHAKRAS = [
+        { id: 0, key: '1', zh: '海底轮', en: 'Root',      mantra: 'LAM', cueZh: '低频沉入骨盆与双脚',   cueEn: 'Grounded in pelvis & feet',      color: '#B86B4B' },
+        { id: 1, key: '2', zh: '生殖轮', en: 'Sacral',    mantra: 'VAM', cueZh: '下腹如水波般温润松开', cueEn: 'Fluid warmth in lower belly',    color: '#B86B4B' },
+        { id: 2, key: '3', zh: '脐轮',   en: 'Solar',     mantra: 'RAM', cueZh: '胃部与核心微微回暖',   cueEn: 'Gentle warmth at solar plexus',  color: '#C5A059' },
+        { id: 3, key: '4', zh: '心轮',   en: 'Heart',     mantra: 'YAM', cueZh: '胸口舒展，呼吸变宽',   cueEn: 'Spacious ease in the chest',     color: '#22382E' },
+        { id: 4, key: '5', zh: '喉轮',   en: 'Throat',    mantra: 'HAM', cueZh: '松开咬肌与喉咙紧绷',   cueEn: 'Softening jaw & throat tension', color: '#22382E' },
+        { id: 5, key: '6', zh: '眉心轮', en: 'Third Eye', mantra: 'AUM', cueZh: '眉心微亮，思绪清明',   cueEn: 'Quiet clarity behind the brow',  color: '#C5A059' },
+        { id: 6, key: '7', zh: '顶轮',   en: 'Crown',     mantra: 'OM',  cueZh: '声波向上散开融入空旷', cueEn: 'Dissolving upward into stillness', color: '#C5A059' }
+      ];
+
+      const SHRUTI_REED_LABELS = ['Sa', 'Re', 'Ga', 'Ma', 'Pa', 'Dha', 'Ni', "Sa'"];
+
+      const BINAURAL_MODES = {
+        alpha:    { diff: 10.0, zh: 'Alpha 10Hz',   en: 'Alpha 10Hz' },
+        schumann: { diff: 7.83, zh: '舒曼 7.83Hz',   en: 'Schumann 7.83Hz' },
+        theta:    { diff: 6.0,  zh: 'Theta 6Hz',    en: 'Theta 6Hz' },
+        delta:    { diff: 2.5,  zh: 'Delta 2.5Hz',  en: 'Delta 2.5Hz' }
+      };
+
+      const BODY_CHIPS = [
+        { id: 'brow',   zh: '眉心/头顶', en: 'Brow / Crown' },
+        { id: 'throat', zh: '喉咙/下颌', en: 'Throat / Jaw' },
+        { id: 'chest',  zh: '胸口/心轮', en: 'Chest / Heart' },
+        { id: 'belly',  zh: '腹部',      en: 'Belly' },
+        { id: 'whole',  zh: '全身/脚底', en: 'Whole Body / Feet' }
+      ];
+
+      /* ------------------------------------------------------------------
+       * 3. APPLICATION STATE
+       * ------------------------------------------------------------------ */
+      const state = {
+        lang: 'zh',
+        deepWater: false,
+        blindMode: false,
+        activeTab: 'bowls',
+        handpanKeyHints: false,
+        handpanFocusOpen: false,
+        rootIndex: 2, // Default = D
+        scaleMode: 'minor',
+        concertPitch: 432,
+        timbre: 'tibetan',
+        octave: 'mid',
+        sustainBowls: {},
+        activeFluteVoices: {},
+        fluteAuto: false,
+        fluteTimer: null,
+        rainPouring: false,
+        rainLoop: false,
+        rainTimer: null,
+        shakerLoop: false,
+        shakerTimer: null,
+        koshiBreeze: { terra: false, aqua: false, aria: false, ignis: false },
+        koshiTimers: {},
+        oceanAuto: false,
+        oceanFrame: null,
+        drumPulse: false,
+        drumBpm: 60,
+        drumTimer: null,
+        shrutiOn: false,
+        shrutiReeds: new Set([0, 4]),
+        tanpuraOn: false,
+        tanpuraVoicing: 'pa',
+        binauralOn: false,
+        binauralMode: 'alpha',
+        activePreset: null,
+        presetTimer: null,
+        stopCleanupTimer: null,
+        stillnessTimer: null,
+        stillnessSec: 0,
+        lastSound: null,
+        selectedBody: new Set(),
+        exploredInstruments: new Set()
+      };
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.zh[key] || key;
+      }
+
+      /* ------------------------------------------------------------------
+       * 4. WEB AUDIO ENGINE
+       * ------------------------------------------------------------------ */
+      const audio = {
+        ctx: null,
+        masterGain: null,
+        reverb: null,
+        reverbSend: null,
+        noiseBuffer: null,
+        oceanNodes: null,
+        shrutiNodes: null,
+        tanpuraNodes: null,
+        binauralNodes: null,
+
+        init() {
+          try {
+            // Allow audio playback even when iOS Safari silent switch is toggled on (iOS 17+)
+            if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+              navigator.audioSession.type = 'playback';
+            }
+          } catch (e) {}
+
+          if (!this.ctx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return;
+            this.ctx = new Ctx();
+
+            this.masterGain = this.ctx.createGain();
+            const volEl = document.getElementById('master-volume');
+            this.masterGain.gain.value = volEl ? parseFloat(volEl.value) : 0.78;
+            this.masterGain.connect(this.ctx.destination);
+
+            this.reverb = this.ctx.createConvolver();
+            this.reverb.buffer = this.buildReverbIR(2.6, 2.4);
+
+            this.reverbSend = this.ctx.createGain();
+            this.reverbSend.gain.value = 0.55;
+            this.reverbSend.connect(this.reverb);
+            this.reverb.connect(this.masterGain);
+
+            this.noiseBuffer = this.buildPinkNoise(2.5);
+          }
+
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+
+          // iOS Safari / WeChat WebView silent-buffer unlock
+          if (!this._iosUnlocked && this.ctx) {
+            try {
+              const silentBuf = this.ctx.createBuffer(1, 1, 22050);
+              const src = this.ctx.createBufferSource();
+              src.buffer = silentBuf;
+              src.connect(this.ctx.destination);
+              src.start(0);
+              this._iosUnlocked = true;
+            } catch (e) {}
+          }
+
+          const unlockBar = document.getElementById('mobile-unlock-bar');
+          if (unlockBar && !unlockBar.classList.contains('hidden')) {
+            unlockBar.classList.add('hidden');
+          }
+
+          if (state.stopCleanupTimer) {
+            clearTimeout(state.stopCleanupTimer);
+            state.stopCleanupTimer = null;
+          }
+
+          if (this.masterGain) {
+            const volEl = document.getElementById('master-volume');
+            const targetVol = volEl ? parseFloat(volEl.value) : 0.78;
+            const now = this.ctx.currentTime;
+            if (this.masterGain.gain.value < targetVol * 0.5 && targetVol > 0.01) {
+              this.masterGain.gain.cancelScheduledValues(now);
+              this.masterGain.gain.setTargetAtTime(targetVol, now, 0.05);
+            }
+          }
+        },
+
+        buildReverbIR(duration, decay) {
+          const rate = this.ctx.sampleRate;
+          const len = Math.floor(rate * duration);
+          const buf = this.ctx.createBuffer(2, len, rate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = buf.getChannelData(ch);
+            let lp = 0;
+            for (let i = 0; i < len; i++) {
+              const env = Math.pow(1 - i / len, decay);
+              const w = Math.random() * 2 - 1;
+              lp = (lp + 0.09 * w) / 1.09;
+              data[i] = lp * env * 2.1;
+            }
+          }
+          return buf;
+        },
+
+        buildPinkNoise(sec) {
+          const len = this.ctx.sampleRate * sec;
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const out = buf.getChannelData(0);
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            out[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.045;
+            b6 = w * 0.115926;
+          }
+          return buf;
+        },
+
+        route(node, revAmt = 0.45) {
+          node.connect(this.masterGain);
+          if (revAmt > 0) {
+            const s = this.ctx.createGain();
+            s.gain.value = revAmt;
+            node.connect(s);
+            s.connect(this.reverbSend);
+          }
+        }
+      };
+
+      /* ------------------------------------------------------------------
+       * 5. LIVE REAL-TIME RETUNING (Smooth 0.35s glide on Key/Scale/Pitch change)
+       * ------------------------------------------------------------------ */
+      function retuneAllActiveSounds() {
+        if (audio.ctx) {
+          const now = audio.ctx.currentTime;
+          const glide = 0.35;
+
+          // 1. Retune active Rim-Sustained Chakra Bowls
+          Object.values(state.sustainBowls).forEach(entry => {
+            const freq = midiToHz(getChakraMidi(entry.chakra.id));
+            entry.o1.frequency.cancelScheduledValues(now);
+            entry.o2.frequency.cancelScheduledValues(now);
+            entry.o1.frequency.setValueAtTime(entry.o1.frequency.value, now);
+            entry.o2.frequency.setValueAtTime(entry.o2.frequency.value, now);
+            entry.o1.frequency.linearRampToValueAtTime(freq, now + glide);
+            entry.o2.frequency.linearRampToValueAtTime(freq + 0.85, now + glide);
+          });
+
+          // 2. Retune active Shruti Box reeds
+          if (audio.shrutiNodes && audio.shrutiNodes.reedOscs) {
+            audio.shrutiNodes.reedOscs.forEach(({ idx, o1, o2 }) => {
+              const freq = midiToHz(getShrutiReedMidi(idx));
+              o1.frequency.cancelScheduledValues(now);
+              o2.frequency.cancelScheduledValues(now);
+              o1.frequency.setValueAtTime(o1.frequency.value, now);
+              o2.frequency.setValueAtTime(o2.frequency.value, now);
+              o1.frequency.linearRampToValueAtTime(freq, now + glide);
+              o2.frequency.linearRampToValueAtTime(freq * 1.003, now + glide);
+            });
+          }
+
+          // 3. Retune active Tanpura Drone
+          if (audio.tanpuraNodes && audio.tanpuraNodes.partials) {
+            const rootHz = midiToHz(getRootMidi(3));
+            const fifthMult = state.tanpuraVoicing === 'ma' ? Math.pow(2, 5 / 12) : 1.5;
+            const mults = [1.0, 1.002, fifthMult, 2.0];
+            audio.tanpuraNodes.partials.forEach((o, i) => {
+              o.frequency.cancelScheduledValues(now);
+              o.frequency.setValueAtTime(o.frequency.value, now);
+              o.frequency.linearRampToValueAtTime(rootHz * mults[i], now + glide);
+            });
+          }
+
+          // 4. Retune active Binaural Carrier
+          if (audio.binauralNodes) {
+            const carrier = getBinauralCarrierHz();
+            const diff = BINAURAL_MODES[state.binauralMode].diff;
+            const [oL, oR] = audio.binauralNodes.nodes;
+            oL.frequency.cancelScheduledValues(now);
+            oR.frequency.cancelScheduledValues(now);
+            oL.frequency.setValueAtTime(oL.frequency.value, now);
+            oR.frequency.setValueAtTime(oR.frequency.value, now);
+            oL.frequency.linearRampToValueAtTime(carrier, now + glide);
+            oR.frequency.linearRampToValueAtTime(carrier + diff, now + glide);
+          }
+        }
+
+        // Immediately update all UI note/Hz labels
+        renderMasterKeyPills();
+        renderChakraGrid();
+        renderHandpan();
+        renderTongueDrum();
+        renderFluteBar();
+        renderShrutiReeds();
+        updateDrumAndBinauralLabels();
+        refreshActiveUI();
+      }
+
+      /* ------------------------------------------------------------------
+       * 6. INSTRUMENT SYNTHESIZERS
+       * ------------------------------------------------------------------ */
+
+      function playWaterDrop(xNorm) {
+        audio.init();
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const midis = getFluteMidis();
+        const midi = midis[Math.min(midis.length - 1, Math.floor(xNorm * midis.length))] + 12;
+        const base = midiToHz(midi);
+
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base * 0.86, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.14, now + 0.09);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.16, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+
+        osc.connect(g);
+        audio.route(g, 0.72);
+        osc.start(now);
+        osc.stop(now + 1.5);
+        setReadout(t('waterDropName'), `${midiToName(midi)} · ${Math.round(base)} Hz`, t('waterDropCue'));
+      }
+
+      function strikeChakra(c, volScale = 1.0) {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '脉轮颂钵' : 'Chakra Bowls');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const midi = getChakraMidi(c.id);
+        const freq = midiToHz(midi);
+
+        const out = ctx.createGain();
+        out.gain.setValueAtTime(0.0001, now);
+        audio.route(out, 0.55);
+
+        if (state.timbre === 'tibetan') {
+          const parts = [
+            { m: 1.0, d: 0, a: 0.42, t: 9.5 },
+            { m: 1.0, d: 1.15, a: 0.28, t: 9.0 },
+            { m: 2.756, d: 0, a: 0.14, t: 6.0 },
+            { m: 5.404, d: 0.8, a: 0.05, t: 3.2 }
+          ];
+          out.gain.linearRampToValueAtTime(0.5 * volScale, now + 0.02);
+          out.gain.exponentialRampToValueAtTime(0.0001, now + 10.2);
+          parts.forEach(p => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq * p.m + p.d, now);
+            g.gain.setValueAtTime(p.a, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + p.t);
+            o.connect(g); g.connect(out);
+            o.start(now); o.stop(now + p.t + 0.1);
+          });
+        } else if (state.timbre === 'crystal') {
+          const parts = [
+            { m: 1.0, d: 0, a: 0.48, t: 10.0 },
+            { m: 1.0, d: 0.6, a: 0.30, t: 9.4 },
+            { m: 2.0, d: 0, a: 0.13, t: 7.0 }
+          ];
+          out.gain.linearRampToValueAtTime(0.45 * volScale, now + 0.04);
+          out.gain.exponentialRampToValueAtTime(0.0001, now + 10.5);
+          parts.forEach(p => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(freq * p.m + p.d, now);
+            g.gain.setValueAtTime(p.a, now);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + p.t);
+            o.connect(g); g.connect(out);
+            o.start(now); o.stop(now + p.t + 0.1);
+          });
+        } else {
+          out.gain.linearRampToValueAtTime(0.4 * volScale, now + 0.006);
+          out.gain.exponentialRampToValueAtTime(0.0001, now + 8.5);
+          const f1 = ctx.createOscillator();
+          f1.type = 'sine';
+          f1.frequency.setValueAtTime(freq, now);
+          f1.connect(out);
+          f1.start(now); f1.stop(now + 8.7);
+
+          const tap = ctx.createOscillator();
+          const tg = ctx.createGain();
+          tap.type = 'sine';
+          tap.frequency.setValueAtTime(freq * 6.24, now);
+          tg.gain.setValueAtTime(0.14, now);
+          tg.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+          tap.connect(tg); tg.connect(out);
+          tap.start(now); tap.stop(now + 0.22);
+        }
+
+        const cName = state.lang === 'zh' ? `${c.zh} · ${c.mantra}` : `${c.en} · ${c.mantra}`;
+        setReadout(cName, `${midiToName(midi)} · ${freq.toFixed(1)} Hz`, state.lang === 'zh' ? c.cueZh : c.cueEn);
+        spawnRipple(c.color, 0.95 * volScale);
+      }
+
+      function toggleBowlSustain(c, force) {
+        audio.init();
+        const want = typeof force === 'boolean' ? force : !Boolean(state.sustainBowls[c.id]);
+        if (!want) { stopBowlSustain(c.id); return; }
+        if (state.sustainBowls[c.id]) return;
+
+        state.exploredInstruments.add(state.lang === 'zh' ? '磨钵持续' : 'Rim-Sustain Bowl');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const freq = midiToHz(getChakraMidi(c.id));
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.setTargetAtTime(0.14, now, 0.75);
+        audio.route(g, 0.65);
+
+        const o1 = ctx.createOscillator();
+        const o2 = ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine';
+        o1.frequency.setValueAtTime(freq, now);
+        o2.frequency.setValueAtTime(freq + 0.85, now);
+
+        const lfo = ctx.createOscillator();
+        const lg = ctx.createGain();
+        lfo.frequency.value = 0.24 + c.id * 0.03;
+        lg.gain.value = 0.022;
+        lfo.connect(lg); lg.connect(g.gain);
+
+        o1.connect(g); o2.connect(g);
+        o1.start(now); o2.start(now); lfo.start(now);
+
+        state.sustainBowls[c.id] = { o1, o2, nodes: [o1, o2, lfo], gain: g, chakra: c };
+        spawnRipple(c.color, 0.85);
+        renderChakraGrid();
+        refreshActiveUI();
+      }
+
+      function stopBowlSustain(id) {
+        const entry = state.sustainBowls[id];
+        if (!entry) return;
+        const now = audio.ctx.currentTime;
+        entry.gain.gain.cancelScheduledValues(now);
+        entry.gain.gain.setTargetAtTime(0.0001, now, 0.22);
+        const nodes = entry.nodes;
+        setTimeout(() => {
+          nodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} });
+          try { entry.gain.disconnect(); } catch (e) {}
+        }, 1100);
+        delete state.sustainBowls[id];
+        renderChakraGrid();
+        refreshActiveUI();
+      }
+
+      function playHandpan(midi, volScale = 1.0, edgeRatio = 0.2) {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '手碟' : 'Handpan');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const hz = midiToHz(midi);
+        const edge = Math.max(0, Math.min(1, edgeRatio));
+
+        const out = ctx.createGain();
+        out.gain.setValueAtTime(0.0001, now);
+        out.gain.linearRampToValueAtTime(0.46 * volScale, now + (0.014 - edge * 0.006));
+        out.gain.exponentialRampToValueAtTime(0.0001, now + 3.8);
+        audio.route(out, 0.55);
+
+        // Center = deeper fundamental; Edge = brighter harmonic overtones
+        const fundAmp = 0.60 - edge * 0.16;
+        const octAmp  = 0.22 + edge * 0.16;
+        const fifthAmp = 0.08 + edge * 0.13;
+
+        [
+          { m: 1.0, a: fundAmp, d: 3.6 },
+          { m: 2.0, a: octAmp, d: 2.5 },
+          { m: 3.0, a: fifthAmp, d: 1.4 }
+        ].forEach(p => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(hz * p.m, now);
+          g.gain.setValueAtTime(p.a, now);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + p.d);
+          o.connect(g); g.connect(out);
+          o.start(now); o.stop(now + p.d + 0.1);
+        });
+
+        const nSrc = ctx.createBufferSource();
+        nSrc.buffer = audio.noiseBuffer;
+        const nf = ctx.createBiquadFilter();
+        nf.type = 'bandpass';
+        nf.frequency.value = hz * (2.0 + edge * 1.4);
+        nf.Q.value = 1.6;
+        const ng = ctx.createGain();
+        ng.gain.setValueAtTime((0.18 + edge * 0.14) * volScale, now);
+        ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
+        nSrc.connect(nf); nf.connect(ng); ng.connect(out);
+        nSrc.start(now); nSrc.stop(now + 0.08);
+
+        setReadout(state.lang === 'zh' ? `手碟 · ${midiToName(midi)}` : `Handpan · ${midiToName(midi)}`, `${hz.toFixed(1)} Hz`, state.lang === 'zh' ? '温暖金属泛音在胸腔荡开' : 'Warm metallic harmonic bloom');
+        spawnRipple('#C5A059', 0.8 * volScale);
+      }
+
+      // Dry, crisp metallic handpan "Tak" ghost-note slap for blank shell area
+      function playHandpanTak(volScale = 1.0) {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '手碟' : 'Handpan');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+
+        const out = ctx.createGain();
+        out.gain.setValueAtTime(0.0001, now);
+        out.gain.linearRampToValueAtTime(0.34 * volScale, now + 0.003);
+        out.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+        audio.route(out, 0.24);
+
+        const src = ctx.createBufferSource();
+        src.buffer = audio.noiseBuffer;
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1650 + Math.random() * 260;
+        bp.Q.value = 2.6;
+        src.connect(bp); bp.connect(out);
+        src.start(now); src.stop(now + 0.12);
+
+        const ping = ctx.createOscillator();
+        const pg = ctx.createGain();
+        ping.type = 'triangle';
+        ping.frequency.setValueAtTime(620 + Math.random() * 50, now);
+        ping.frequency.exponentialRampToValueAtTime(240, now + 0.055);
+        pg.gain.setValueAtTime(0.24 * volScale, now);
+        pg.gain.exponentialRampToValueAtTime(0.0001, now + 0.06);
+        ping.connect(pg); pg.connect(out);
+        ping.start(now); ping.stop(now + 0.07);
+
+        setReadout(t('handpanTakName'), 'Tak', t('handpanTakCue'));
+        spawnRipple('#B86B4B', 0.42 * volScale);
+      }
+
+      function playTongueDrum(midi, volScale = 1.0) {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '空灵鼓' : 'Tongue Drum');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const hz = midiToHz(midi);
+        const out = ctx.createGain();
+        out.gain.setValueAtTime(0.0001, now);
+        out.gain.linearRampToValueAtTime(0.42 * volScale, now + 0.01);
+        out.gain.exponentialRampToValueAtTime(0.0001, now + 3.2);
+        audio.route(out, 0.58);
+
+        const o1 = ctx.createOscillator();
+        const o2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
+        o1.type = 'sine'; o2.type = 'triangle';
+        o1.frequency.setValueAtTime(hz, now);
+        o2.frequency.setValueAtTime(hz * 2.0, now);
+        g2.gain.setValueAtTime(0.12, now);
+        g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+
+        o1.connect(out);
+        o2.connect(g2); g2.connect(out);
+        o1.start(now); o2.start(now);
+        o1.stop(now + 3.3); o2.stop(now + 0.9);
+
+        setReadout(state.lang === 'zh' ? `空灵鼓 · ${midiToName(midi)}` : `Tongue Drum · ${midiToName(midi)}`, `${hz.toFixed(1)} Hz`, state.lang === 'zh' ? '清甜温润的木钟回响' : 'Warm woody-bell resonance');
+        spawnRipple('#B86B4B', 0.72 * volScale);
+      }
+
+      function startFluteVoice(midi, autoDurationMs = null, volScale = 1.0) {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '疗愈笛子' : 'Healing Flute');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const hz = midiToHz(midi);
+
+        const out = ctx.createGain();
+        out.gain.setValueAtTime(0.0001, now);
+        out.gain.linearRampToValueAtTime(0.22 * volScale, now + 0.18);
+        audio.route(out, 0.65);
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = 'sine'; osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(hz, now);
+        osc2.frequency.setValueAtTime(hz * 2.0, now);
+
+        const g2 = ctx.createGain();
+        g2.gain.value = 0.08;
+
+        const vib = ctx.createOscillator();
+        const vibG = ctx.createGain();
+        vib.frequency.value = 4.5;
+        vibG.gain.setValueAtTime(0.0, now);
+        vibG.gain.linearRampToValueAtTime(hz * 0.009, now + 0.65);
+        vib.connect(vibG);
+        vibG.connect(osc1.frequency);
+        vibG.connect(osc2.frequency);
+
+        const air = ctx.createBufferSource();
+        air.buffer = audio.noiseBuffer;
+        air.loop = true;
+        const airF = ctx.createBiquadFilter();
+        airF.type = 'bandpass';
+        airF.frequency.value = hz * 1.8;
+        airF.Q.value = 2.5;
+        const airG = ctx.createGain();
+        airG.gain.value = 0.20;
+
+        osc1.connect(out);
+        osc2.connect(g2); g2.connect(out);
+        air.connect(airF); airF.connect(airG); airG.connect(out);
+
+        osc1.start(now); osc2.start(now); vib.start(now); air.start(now);
+        setReadout(state.lang === 'zh' ? `疗愈笛子 · ${midiToName(midi)}` : `Healing Flute · ${midiToName(midi)}`, `${hz.toFixed(1)} Hz`, state.lang === 'zh' ? '跟随悠长气息放缓呼吸' : 'Follow the airy breath of the flute');
+        spawnRipple('#5B8A8E', 0.68 * volScale);
+
+        const voice = { out, nodes: [osc1, osc2, vib, air] };
+        if (autoDurationMs) setTimeout(() => stopFluteVoiceObj(voice), autoDurationMs);
+        return voice;
+      }
+
+      function stopFluteVoiceObj(voice) {
+        if (!voice) return;
+        const now = audio.ctx.currentTime;
+        voice.out.gain.cancelScheduledValues(now);
+        voice.out.gain.setTargetAtTime(0.0001, now, 0.18);
+        setTimeout(() => {
+          voice.nodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} });
+          try { voice.out.disconnect(); } catch (e) {}
+        }, 900);
+      }
+
+      function toggleFluteAuto(force) {
+        audio.init();
+        state.fluteAuto = typeof force === 'boolean' ? force : !state.fluteAuto;
+        clearTimeout(state.fluteTimer);
+        document.getElementById('flute-auto-dot').classList.toggle('on', state.fluteAuto);
+        document.getElementById('btn-flute-auto').classList.toggle('active', state.fluteAuto);
+
+        if (state.fluteAuto) {
+          const playNext = () => {
+            if (!state.fluteAuto) return;
+            const midis = getFluteMidis();
+            const midi = midis[Math.floor(Math.random() * midis.length)];
+            const dur = 1800 + Math.random() * 1400;
+            startFluteVoice(midi, dur, 0.8);
+            state.fluteTimer = setTimeout(playNext, dur + 2000 + Math.random() * 2400);
+          };
+          playNext();
+        }
+        refreshActiveUI();
+      }
+
+      /* ------------------------------------------------------------------
+       * 7. REDESIGNED RAINSTICK (Visual Bamboo Tube + Pour 8s + Continuous)
+       * ------------------------------------------------------------------ */
+      const rainParticles = [];
+      const rainCanvas = document.getElementById('rainstick-canvas');
+      const rainCtx = rainCanvas.getContext('2d');
+
+      function resizeRainCanvas() {
+        const wrap = rainCanvas.parentElement;
+        if (!wrap) return;
+        const dpr = window.devicePixelRatio || 1;
+        rainCanvas.width = wrap.clientWidth * dpr;
+        rainCanvas.height = wrap.clientHeight * dpr;
+        rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnRainBead(intensity) {
+        const w = rainCanvas.parentElement.clientWidth || 300;
+        const h = rainCanvas.parentElement.clientHeight || 54;
+        rainParticles.push({
+          x: Math.random() * w * 0.2,
+          y: 8 + Math.random() * (h - 16),
+          vx: 1.6 + Math.random() * 2.2 + intensity * 0.18,
+          vy: (Math.random() - 0.5) * 0.4,
+          r: 1.4 + Math.random() * 1.4,
+          alpha: 0.55 + Math.random() * 0.4
+        });
+      }
+
+      function animateRainTube() {
+        const wrap = rainCanvas.parentElement;
+        if (wrap && wrap.clientWidth > 0) {
+          const w = wrap.clientWidth;
+          const h = wrap.clientHeight;
+          rainCtx.clearRect(0, 0, w, h);
+
+          // Subtle bamboo node lines
+          rainCtx.strokeStyle = state.deepWater ? 'rgba(214,180,110,0.16)' : 'rgba(184,107,75,0.18)';
+          rainCtx.lineWidth = 1;
+          for (let x = w * 0.25; x < w; x += w * 0.25) {
+            rainCtx.beginPath();
+            rainCtx.moveTo(x, 4);
+            rainCtx.lineTo(x, h - 4);
+            rainCtx.stroke();
+          }
+
+          for (let i = rainParticles.length - 1; i >= 0; i--) {
+            const p = rainParticles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < 6 || p.y > h - 6) p.vy *= -1;
+            rainCtx.fillStyle = state.deepWater
+              ? `rgba(214,180,110,${p.alpha})`
+              : `rgba(184,107,75,${p.alpha})`;
+            rainCtx.beginPath();
+            rainCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            rainCtx.fill();
+            if (p.x > w + 10) rainParticles.splice(i, 1);
+          }
+        }
+        requestAnimationFrame(animateRainTube);
+      }
+
+      function triggerRainDroplet(volScale, intensity) {
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const src = ctx.createBufferSource();
+        src.buffer = audio.noiseBuffer;
+
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1000 + Math.random() * 2400 + intensity * 160;
+        bp.Q.value = 3.0;
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.16 * volScale, now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.045 + Math.random() * 0.03);
+
+        src.connect(bp); bp.connect(g);
+        audio.route(g, 0.42);
+        src.start(now);
+        src.stop(now + 0.09);
+        spawnRainBead(intensity);
+      }
+
+      function pourRainstickOnce() {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '雨棍' : 'Rainstick');
+        const fill = document.getElementById('rain-progress-fill');
+        const start = performance.now();
+        const duration = 8000;
+        state.rainPouring = true;
+
+        setReadout(state.lang === 'zh' ? '雨棍 · 倾倒一次 (8秒)' : 'Rainstick · Pour Once (8s)', 'Water / Earth', state.lang === 'zh' ? '沙粒缓缓滑落竹筒的细雨声' : 'Beads cascading slowly through bamboo');
+        spawnRipple('#5B8A8E', 0.85);
+
+        const step = () => {
+          const elapsed = performance.now() - start;
+          if (elapsed > duration) {
+            fill.style.width = '0%';
+            state.rainPouring = false;
+            return;
+          }
+          const p = elapsed / duration;
+          fill.style.width = `${Math.round(p * 100)}%`;
+          const env = Math.sin(p * Math.PI);
+          const vol = parseFloat(document.getElementById('rain-vol').value);
+          const intensity = parseInt(document.getElementById('rain-intensity').value, 10);
+          const drops = Math.max(1, Math.round(env * (1 + intensity * 0.45)));
+          for (let i = 0; i < drops; i++) {
+            triggerRainDroplet(vol * (0.35 + env * 0.75), intensity);
+          }
+          if (Math.random() < 0.14) spawnRipple('#5B8A8E', 0.35 * env + 0.2);
+          setTimeout(step, 55 + Math.random() * 50);
+        };
+        step();
+      }
+
+      function toggleRainLoop(force) {
+        audio.init();
+        state.rainLoop = typeof force === 'boolean' ? force : !state.rainLoop;
+        clearTimeout(state.rainTimer);
+        document.getElementById('rain-loop-dot').classList.toggle('on', state.rainLoop);
+        document.getElementById('btn-rain-loop').classList.toggle('active', state.rainLoop);
+
+        if (state.rainLoop) {
+          state.exploredInstruments.add(state.lang === 'zh' ? '雨棍' : 'Rainstick');
+          const tick = () => {
+            if (!state.rainLoop) return;
+            const vol = parseFloat(document.getElementById('rain-vol').value);
+            const intensity = parseInt(document.getElementById('rain-intensity').value, 10);
+            triggerRainDroplet(vol * 0.72, intensity);
+            state.rainTimer = setTimeout(tick, Math.max(32, 155 - intensity * 12 + Math.random() * 55));
+          };
+          tick();
+        }
+        refreshActiveUI();
+      }
+
+      /* ------------------------------------------------------------------
+       * 8. SEED SHAKER, KOSHI CHIMES, OCEAN DRUM, SHAMANIC DRUM, TINGSHA
+       * ------------------------------------------------------------------ */
+      function triggerSeedBurst(intensity = 0.7) {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '果壳铃' : 'Seed Shaker');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const vol = parseFloat(document.getElementById('shaker-vol').value);
+        const count = Math.max(2, Math.round(3 + intensity * 5));
+
+        for (let i = 0; i < count; i++) {
+          const offset = Math.random() * 0.08;
+          const src = ctx.createBufferSource();
+          src.buffer = audio.noiseBuffer;
+
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.value = 1800 + Math.random() * 3600;
+          bp.Q.value = 5.5 + Math.random() * 4;
+
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.0001, now + offset);
+          g.gain.linearRampToValueAtTime(0.30 * vol * intensity, now + offset + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.028 + Math.random() * 0.02);
+
+          src.connect(bp); bp.connect(g);
+          audio.route(g, 0.3);
+          src.start(now + offset);
+          src.stop(now + offset + 0.06);
+        }
+        if (Math.random() < 0.35) spawnRipple('#C5A059', 0.45);
+      }
+
+      function toggleShakerLoop(force) {
+        audio.init();
+        state.shakerLoop = typeof force === 'boolean' ? force : !state.shakerLoop;
+        clearTimeout(state.shakerTimer);
+        document.getElementById('shaker-loop-dot').classList.toggle('on', state.shakerLoop);
+        document.getElementById('btn-shaker-loop').classList.toggle('active', state.shakerLoop);
+
+        if (state.shakerLoop) {
+          const step = () => {
+            if (!state.shakerLoop) return;
+            triggerSeedBurst(0.42 + Math.random() * 0.25);
+            state.shakerTimer = setTimeout(step, 540 + Math.random() * 420);
+          };
+          step();
+        }
+        refreshActiveUI();
+      }
+
+      function pluckKoshi(el, rodIdx) {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '科希风铃' : 'Koshi Chimes');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const midis = getKoshiElementMidis(el);
+        const midi = midis[rodIdx % midis.length];
+        const freq = midiToHz(midi);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.18, now + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 4.0);
+        audio.route(g, 0.72);
+
+        const o1 = ctx.createOscillator();
+        const o2 = ctx.createOscillator();
+        o1.type = 'sine'; o2.type = 'sine';
+        o1.frequency.setValueAtTime(freq, now);
+        o2.frequency.setValueAtTime(freq * 2.002, now);
+        const g2 = ctx.createGain();
+        g2.gain.setValueAtTime(0.2, now);
+        g2.gain.exponentialRampToValueAtTime(0.0001, now + 1.3);
+
+        o1.connect(g); o2.connect(g2); g2.connect(g);
+        o1.start(now); o2.start(now);
+        o1.stop(now + 4.1); o2.stop(now + 1.4);
+
+        const rod = document.querySelector(`[data-koshi-el="${el}"][data-rod="${rodIdx}"]`);
+        if (rod) {
+          rod.classList.add('lit');
+          setTimeout(() => rod.classList.remove('lit'), 300);
+        }
+        setReadout(`Koshi · ${el.toUpperCase()}`, `${midiToName(midi)} · ${Math.round(freq)} Hz`, state.lang === 'zh' ? '清透泛音轻拂耳畔' : 'Airy crystalline overtones');
+        spawnRipple('#C5A059', 0.52);
+      }
+
+      function toggleKoshiBreeze(el, force) {
+        audio.init();
+        const nextVal = typeof force === 'boolean' ? force : !state.koshiBreeze[el];
+        state.koshiBreeze[el] = nextVal;
+        clearTimeout(state.koshiTimers[el]);
+
+        if (nextVal) {
+          const loop = () => {
+            if (!state.koshiBreeze[el]) return;
+            pluckKoshi(el, Math.floor(Math.random() * 4));
+            state.koshiTimers[el] = setTimeout(loop, 1100 + Math.random() * 1700);
+          };
+          loop();
+        }
+        renderKoshiGrid();
+        refreshActiveUI();
+      }
+
+      function ensureOcean() {
+        audio.init();
+        if (audio.oceanNodes) return;
+        const ctx = audio.ctx;
+        const src = ctx.createBufferSource();
+        src.buffer = audio.noiseBuffer;
+        src.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 300;
+        filter.Q.value = 0.85;
+
+        const gain = ctx.createGain();
+        gain.gain.value = 0.0001;
+
+        src.connect(filter); filter.connect(gain);
+        audio.route(gain, 0.45);
+        src.start();
+        audio.oceanNodes = { src, filter, gain };
+      }
+
+      function toggleOceanAuto(force) {
+        audio.init();
+        state.oceanAuto = typeof force === 'boolean' ? force : !state.oceanAuto;
+        document.getElementById('ocean-auto-dot').classList.toggle('on', state.oceanAuto);
+        document.getElementById('btn-ocean-auto').classList.toggle('active', state.oceanAuto);
+        const bar = document.getElementById('ocean-bar');
+        const phaseEl = document.getElementById('ocean-phase');
+
+        if (state.oceanAuto) {
+          state.exploredInstruments.add(state.lang === 'zh' ? '海浪鼓' : 'Ocean Drum');
+          ensureOcean();
+          const start = performance.now();
+          const loop = (nowMs) => {
+            if (!state.oceanAuto) return;
+            const sec = ((nowMs - start) / 1000) % 10;
+            let p = 0;
+            if (sec < 4) {
+              p = 0.5 - 0.5 * Math.cos((sec / 4) * Math.PI);
+              phaseEl.textContent = t('oceanInhale');
+            } else {
+              p = 0.5 + 0.5 * Math.cos(((sec - 4) / 6) * Math.PI);
+              phaseEl.textContent = t('oceanExhale');
+            }
+            const vol = parseFloat(document.getElementById('ocean-vol').value);
+            const now = audio.ctx.currentTime;
+            audio.oceanNodes.filter.frequency.setTargetAtTime(190 + p * 560, now, 0.12);
+            audio.oceanNodes.gain.gain.setTargetAtTime((0.03 + p * 0.28) * vol, now, 0.12);
+            bar.style.width = `${Math.round(p * 100)}%`;
+            state.oceanFrame = requestAnimationFrame(loop);
+          };
+          state.oceanFrame = requestAnimationFrame(loop);
+        } else {
+          cancelAnimationFrame(state.oceanFrame);
+          bar.style.width = '0%';
+          phaseEl.textContent = t('oceanStill');
+          if (audio.oceanNodes) audio.oceanNodes.gain.gain.setTargetAtTime(0.0001, audio.ctx.currentTime, 0.3);
+        }
+        refreshActiveUI();
+      }
+
+      function strikeDrum() {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '萨满帧鼓' : 'Shamanic Drum');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const targetHz = getDrumHz();
+
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(targetHz * 1.65, now);
+        o.frequency.exponentialRampToValueAtTime(targetHz, now + 0.08);
+        o.frequency.exponentialRampToValueAtTime(targetHz * 0.82, now + 0.65);
+
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.56, now + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+        o.connect(g);
+        audio.route(g, 0.35);
+        o.start(now); o.stop(now + 0.9);
+
+        setReadout(state.lang === 'zh' ? '萨满帧鼓' : 'Shamanic Drum', `${Math.round(targetHz)} Hz`, state.lang === 'zh' ? '稳定的心跳接地感' : 'Steady heartbeat grounding');
+        spawnRipple('#B86B4B', 0.88);
+      }
+
+      function toggleDrumPulse(force) {
+        audio.init();
+        state.drumPulse = typeof force === 'boolean' ? force : !state.drumPulse;
+        clearInterval(state.drumTimer);
+        document.getElementById('drum-pulse-dot').classList.toggle('on', state.drumPulse);
+        document.getElementById('btn-drum-pulse').classList.toggle('active', state.drumPulse);
+        if (state.drumPulse) {
+          strikeDrum();
+          state.drumTimer = setInterval(strikeDrum, Math.round(60000 / state.drumBpm));
+        }
+        refreshActiveUI();
+      }
+
+      function strikeTingsha() {
+        audio.init();
+        state.exploredInstruments.add(state.lang === 'zh' ? '藏式碰铃' : 'Tingsha');
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.18, now + 0.004);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 7.0);
+        audio.route(g, 0.68);
+
+        [2640, 2648.5, 5286].forEach((f, i) => {
+          const o = ctx.createOscillator();
+          const og = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now);
+          og.gain.value = [0.45, 0.42, 0.12][i];
+          o.connect(og); og.connect(g);
+          o.start(now); o.stop(now + 7.4);
+        });
+
+        setReadout(state.lang === 'zh' ? '藏式碰铃 · Tingsha' : 'Tibetan Tingsha', '2640 Hz', state.lang === 'zh' ? '听余音在空气里拉成细线' : 'Listen as the crystalline tail dissolves');
+        spawnRipple('#C5A059', 1.05);
+      }
+
+      /* ------------------------------------------------------------------
+       * 9. SHRUTI BOX, TANPURA, BINAURAL BEATS
+       * ------------------------------------------------------------------ */
+      function toggleShruti(force) {
+        audio.init();
+        state.shrutiOn = typeof force === 'boolean' ? force : !state.shrutiOn;
+        document.getElementById('shruti-dot').classList.toggle('on', state.shrutiOn);
+        document.getElementById('btn-shruti-power').classList.toggle('active', state.shrutiOn);
+        document.getElementById('shruti-power-label').textContent = state.shrutiOn ? t('shrutiOn') : t('shrutiOff');
+
+        if (state.shrutiOn) {
+          state.exploredInstruments.add(state.lang === 'zh' ? '舒鲁蒂盒' : 'Shruti Box');
+          rebuildShrutiAudio();
+        } else {
+          stopShrutiAudio();
+        }
+        refreshActiveUI();
+      }
+
+      function rebuildShrutiAudio() {
+        stopShrutiAudio();
+        if (!state.shrutiOn || state.shrutiReeds.size === 0) return;
+
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const vol = parseFloat(document.getElementById('shruti-vol').value);
+        const breathHz = parseFloat(document.getElementById('shruti-breath').value);
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.setTargetAtTime(vol * 0.26, now, 0.65);
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 540;
+        filter.Q.value = 1.1;
+
+        const lfo = ctx.createOscillator();
+        const lfoFilterG = ctx.createGain();
+        const lfoAmpG = ctx.createGain();
+        lfo.frequency.value = breathHz;
+        lfoFilterG.gain.value = 150;
+        lfoAmpG.gain.value = 0.03;
+        lfo.connect(lfoFilterG); lfoFilterG.connect(filter.frequency);
+        lfo.connect(lfoAmpG); lfoAmpG.connect(master.gain);
+
+        filter.connect(master);
+        audio.route(master, 0.55);
+
+        const nodes = [lfo];
+        const reedOscs = [];
+        const perReedAmp = 0.45 / Math.sqrt(state.shrutiReeds.size);
+
+        state.shrutiReeds.forEach(idx => {
+          const hz = midiToHz(getShrutiReedMidi(idx));
+          const o1 = ctx.createOscillator();
+          const o2 = ctx.createOscillator();
+          o1.type = 'sawtooth'; o2.type = 'sawtooth';
+          o1.frequency.setValueAtTime(hz, now);
+          o2.frequency.setValueAtTime(hz * 1.003, now);
+
+          const rg = ctx.createGain();
+          rg.gain.value = perReedAmp;
+          o1.connect(rg); o2.connect(rg); rg.connect(filter);
+          o1.start(now); o2.start(now);
+          nodes.push(o1, o2);
+          reedOscs.push({ idx, o1, o2 });
+        });
+        lfo.start(now);
+        audio.shrutiNodes = { master, lfo, nodes, reedOscs };
+      }
+
+      function stopShrutiAudio() {
+        if (!audio.shrutiNodes) return;
+        const { master, nodes } = audio.shrutiNodes;
+        const now = audio.ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setTargetAtTime(0.0001, now, 0.25);
+        setTimeout(() => {
+          nodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} });
+          try { master.disconnect(); } catch (e) {}
+        }, 1200);
+        audio.shrutiNodes = null;
+      }
+
+      function toggleTanpura(force) {
+        audio.init();
+        state.tanpuraOn = typeof force === 'boolean' ? force : !state.tanpuraOn;
+        document.getElementById('tanpura-dot').classList.toggle('on', state.tanpuraOn);
+        document.getElementById('btn-tanpura').classList.toggle('active', state.tanpuraOn);
+        document.getElementById('tanpura-label').textContent = state.tanpuraOn ? t('turnOff') : t('turnOn');
+
+        if (state.tanpuraOn) {
+          state.exploredInstruments.add(state.lang === 'zh' ? '坦布拉底音' : 'Tanpura Drone');
+          startTanpura();
+        } else {
+          stopTanpura();
+        }
+        refreshActiveUI();
+      }
+
+      function startTanpura() {
+        stopTanpura();
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const rootHz = midiToHz(getRootMidi(3));
+        const vol = parseFloat(document.getElementById('tanpura-vol').value);
+        const fifthMult = state.tanpuraVoicing === 'ma' ? Math.pow(2, 5 / 12) : 1.5;
+
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, now);
+        master.gain.setTargetAtTime(vol * 0.38, now, 0.8);
+
+        const lp = ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 640;
+
+        const lfo = ctx.createOscillator();
+        const lg = ctx.createGain();
+        lfo.frequency.value = 0.16;
+        lg.gain.value = 170;
+        lfo.connect(lg); lg.connect(lp.frequency);
+
+        lp.connect(master);
+        audio.route(master, 0.6);
+
+        const nodes = [lfo];
+        const partials = [];
+        [
+          { r: 1.0, type: 'triangle', a: 0.40 },
+          { r: 1.002, type: 'sine', a: 0.30 },
+          { r: fifthMult, type: 'triangle', a: 0.22 },
+          { r: 2.0, type: 'sine', a: 0.18 }
+        ].forEach(p => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = p.type;
+          o.frequency.setValueAtTime(rootHz * p.r, now);
+          g.gain.value = p.a;
+          o.connect(g); g.connect(lp);
+          o.start(now);
+          nodes.push(o);
+          partials.push(o);
+        });
+        lfo.start(now);
+        audio.tanpuraNodes = { master, nodes, partials };
+      }
+
+      function stopTanpura() {
+        if (!audio.tanpuraNodes) return;
+        const { master, nodes } = audio.tanpuraNodes;
+        const now = audio.ctx.currentTime;
+        master.gain.cancelScheduledValues(now);
+        master.gain.setTargetAtTime(0.0001, now, 0.25);
+        setTimeout(() => {
+          nodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} });
+          try { master.disconnect(); } catch (e) {}
+        }, 1200);
+        audio.tanpuraNodes = null;
+      }
+
+      function toggleBinaural(force) {
+        audio.init();
+        state.binauralOn = typeof force === 'boolean' ? force : !state.binauralOn;
+        document.getElementById('binaural-dot').classList.toggle('on', state.binauralOn);
+        document.getElementById('btn-binaural').classList.toggle('active', state.binauralOn);
+        document.getElementById('binaural-label').textContent = state.binauralOn ? t('turnOff') : t('turnOn');
+
+        if (state.binauralOn) {
+          state.exploredInstruments.add(state.lang === 'zh' ? '双耳节拍' : 'Binaural Beats');
+          startBinaural();
+        } else {
+          stopBinaural();
+        }
+        refreshActiveUI();
+      }
+
+      function startBinaural() {
+        stopBinaural();
+        const ctx = audio.ctx;
+        const now = ctx.currentTime;
+        const carrier = getBinauralCarrierHz();
+        const diff = BINAURAL_MODES[state.binauralMode].diff;
+        const vol = parseFloat(document.getElementById('binaural-vol').value);
+
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.setTargetAtTime(vol * 0.55, now, 0.7);
+        g.connect(audio.masterGain);
+
+        const oL = ctx.createOscillator();
+        const oR = ctx.createOscillator();
+        oL.type = 'sine'; oR.type = 'sine';
+        oL.frequency.setValueAtTime(carrier, now);
+        oR.frequency.setValueAtTime(carrier + diff, now);
+
+        if (ctx.createStereoPanner) {
+          const pL = ctx.createStereoPanner();
+          const pR = ctx.createStereoPanner();
+          pL.pan.value = -1; pR.pan.value = 1;
+          oL.connect(pL); pL.connect(g);
+          oR.connect(pR); pR.connect(g);
+        } else {
+          oL.connect(g); oR.connect(g);
+        }
+        oL.start(now); oR.start(now);
+        audio.binauralNodes = { g, nodes: [oL, oR] };
+      }
+
+      function stopBinaural() {
+        if (!audio.binauralNodes) return;
+        const { g, nodes } = audio.binauralNodes;
+        const now = audio.ctx.currentTime;
+        g.gain.cancelScheduledValues(now);
+        g.gain.setTargetAtTime(0.0001, now, 0.25);
+        setTimeout(() => {
+          nodes.forEach(n => { try { n.stop(); n.disconnect(); } catch (e) {} });
+          try { g.disconnect(); } catch (e) {}
+        }, 1200);
+        audio.binauralNodes = null;
+      }
+
+      /* ------------------------------------------------------------------
+       * 10. 4 CONTINUOUS EVOLVING SOUND BATH PRESETS + STOP ALL + STILLNESS
+       * ------------------------------------------------------------------ */
+      function clearPresetTimer() {
+        clearTimeout(state.presetTimer);
+        state.presetTimer = null;
+      }
+
+      function stopAllLayers(fadeSec = 1.2) {
+        clearPresetTimer();
+        clearTimeout(state.stopCleanupTimer);
+        state.stopCleanupTimer = null;
+        state.activePreset = null;
+        updatePresetButtons();
+
+        if (audio.ctx && audio.masterGain && fadeSec > 0) {
+          const now = audio.ctx.currentTime;
+          audio.masterGain.gain.cancelScheduledValues(now);
+          audio.masterGain.gain.setValueAtTime(audio.masterGain.gain.value, now);
+          audio.masterGain.gain.linearRampToValueAtTime(0.0001, now + fadeSec);
+        }
+
+        const cleanup = () => {
+          state.stopCleanupTimer = null;
+          Object.keys(state.sustainBowls).forEach(id => stopBowlSustain(id));
+          if (state.fluteAuto) toggleFluteAuto(false);
+          if (state.shakerLoop) toggleShakerLoop(false);
+          if (state.rainLoop) toggleRainLoop(false);
+          ['terra', 'aqua', 'aria', 'ignis'].forEach(el => {
+            if (state.koshiBreeze[el]) toggleKoshiBreeze(el, false);
+          });
+          if (state.oceanAuto) toggleOceanAuto(false);
+          if (state.drumPulse) toggleDrumPulse(false);
+          if (state.shrutiOn) toggleShruti(false);
+          if (state.tanpuraOn) toggleTanpura(false);
+          if (state.binauralOn) toggleBinaural(false);
+          if (audio.ctx && audio.masterGain && fadeSec > 0) {
+            const volEl = document.getElementById('master-volume');
+            const targetVol = volEl ? parseFloat(volEl.value) : 0.78;
+            setTimeout(() => {
+              if (audio.ctx && audio.masterGain) {
+                audio.masterGain.gain.setTargetAtTime(targetVol, audio.ctx.currentTime, 0.08);
+              }
+            }, 350);
+          }
+          refreshActiveUI();
+        };
+
+        if (fadeSec > 0) state.stopCleanupTimer = setTimeout(cleanup, Math.round(fadeSec * 1000));
+        else cleanup();
+      }
+
+      function togglePreset(presetId) {
+        audio.init();
+        if (state.activePreset === presetId) {
+          stopAllLayers(1.0);
+          return;
+        }
+        stopAllLayers(0);
+        state.activePreset = presetId;
+        updatePresetButtons();
+
+        if (presetId === 'ocean') {
+          // Deep Ocean Calm: Ocean Breath Tide + Root & Heart Rim Bowls + Shruti Sa+Pa + Theta + gentle bowls/chimes
+          toggleOceanAuto(true);
+          toggleBowlSustain(CHAKRAS[0], true);
+          toggleBowlSustain(CHAKRAS[3], true);
+          state.shrutiReeds = new Set([0, 4]);
+          renderShrutiReeds();
+          toggleShruti(true);
+          state.binauralMode = 'theta';
+          updateBinauralBtns();
+          toggleBinaural(true);
+
+          const ambient = () => {
+            if (state.activePreset !== 'ocean') return;
+            if (Math.random() < 0.6) {
+              const pick = [0, 3, 4][Math.floor(Math.random() * 3)];
+              strikeChakra(CHAKRAS[pick], 0.55);
+            } else {
+              pluckKoshi('aqua', Math.floor(Math.random() * 4));
+            }
+            state.presetTimer = setTimeout(ambient, 6000 + Math.random() * 4000);
+          };
+          state.presetTimer = setTimeout(ambient, 2500);
+        } else if (presetId === 'forest') {
+          // Forest Rain Sanctuary: Continuous Rainstick + Koshi Breeze + Tanpura + generative Handpan & Flute
+          toggleRainLoop(true);
+          toggleKoshiBreeze('terra', true);
+          toggleTanpura(true);
+
+          const ambient = () => {
+            if (state.activePreset !== 'forest') return;
+            if (Math.random() < 0.65) {
+              const midis = getHandpanMidis();
+              playHandpan(midis[Math.floor(Math.random() * midis.length)], 0.65);
+            } else {
+              const midis = getFluteMidis();
+              startFluteVoice(midis[Math.floor(Math.random() * midis.length)], 2200, 0.72);
+            }
+            state.presetTimer = setTimeout(ambient, 4200 + Math.random() * 3800);
+          };
+          state.presetTimer = setTimeout(ambient, 1800);
+        } else if (presetId === 'heart') {
+          // Heart & Throat Resonance: Heart & Throat Rim Bowls + Shruti Triad + Schumann + periodic Tongue Drum
+          toggleBowlSustain(CHAKRAS[3], true);
+          toggleBowlSustain(CHAKRAS[4], true);
+          state.shrutiReeds = new Set([0, 2, 4]);
+          renderShrutiReeds();
+          toggleShruti(true);
+          state.binauralMode = 'schumann';
+          updateBinauralBtns();
+          toggleBinaural(true);
+
+          const ambient = () => {
+            if (state.activePreset !== 'heart') return;
+            const midis = getTongueMidis();
+            playTongueDrum(midis[Math.floor(Math.random() * midis.length)], 0.62);
+            state.presetTimer = setTimeout(ambient, 5000 + Math.random() * 4000);
+          };
+          state.presetTimer = setTimeout(ambient, 2200);
+        } else if (presetId === 'grounded') {
+          // Grounded Stillness: Shamanic Drum 56 BPM + Low Root Bowl + Tanpura + occasional Shaker & Tingsha
+          state.drumBpm = 56;
+          document.getElementById('drum-bpm').value = 56;
+          document.getElementById('drum-bpm-val').textContent = '56 BPM';
+          toggleDrumPulse(true);
+          toggleBowlSustain(CHAKRAS[0], true);
+          toggleTanpura(true);
+
+          const ambient = () => {
+            if (state.activePreset !== 'grounded') return;
+            if (Math.random() < 0.7) triggerSeedBurst(0.5);
+            else strikeTingsha();
+            state.presetTimer = setTimeout(ambient, 7000 + Math.random() * 5000);
+          };
+          state.presetTimer = setTimeout(ambient, 4000);
+        }
+        refreshActiveUI();
+      }
+
+      function updatePresetButtons() {
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          const isAct = btn.dataset.preset === state.activePreset;
+          btn.classList.toggle('active', isAct);
+          const lbl = btn.querySelector('.preset-badge-text');
+          if (lbl) lbl.textContent = isAct ? t('playingTag') : t('recipeTag');
+        });
+      }
+
+      function openStillnessMode() {
+        audio.init();
+        stopAllLayers(6.0);
+        const overlay = document.getElementById('stillness-overlay');
+        const sub = document.getElementById('stillness-sub');
+        const clock = document.getElementById('stillness-clock');
+        overlay.classList.add('open');
+        sub.textContent = t('stillnessFading');
+        clock.textContent = '00:00';
+
+        clearInterval(state.stillnessTimer);
+        state.stillnessSec = 0;
+        state.stillnessTimer = setInterval(() => {
+          state.stillnessSec++;
+          const m = String(Math.floor(state.stillnessSec / 60)).padStart(2, '0');
+          const s = String(state.stillnessSec % 60).padStart(2, '0');
+          clock.textContent = `${m}:${s}`;
+          if (state.stillnessSec === 6) sub.textContent = t('stillnessDone');
+        }, 1000);
+      }
+
+      /* ------------------------------------------------------------------
+       * 11. HERO WATER RESONANCE CANVAS
+       * ------------------------------------------------------------------ */
+      const canvas = document.getElementById('ripple-canvas');
+      const ctx2d = canvas.getContext('2d');
+      const ripples = [];
+
+      function resizeCanvas() {
+        const wrap = document.getElementById('canvas-wrap');
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = wrap.clientWidth * dpr;
+        canvas.height = wrap.clientHeight * dpr;
+        ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+        resizeRainCanvas();
+      }
+
+      function spawnRipple(colorHex, intensity = 1.0, customX = null, customY = null) {
+        const wrap = document.getElementById('canvas-wrap');
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+        const x = customX !== null ? customX : w * 0.5 + (Math.random() - 0.5) * Math.min(w * 0.22, 110);
+        const y = customY !== null ? customY : h * 0.46 + (Math.random() - 0.5) * Math.min(h * 0.16, 36);
+        ripples.push({
+          x, y, r: 8,
+          maxR: Math.max(w, h) * (0.32 + intensity * 0.16),
+          alpha: 0.55 * intensity,
+          speed: 0.72 + intensity * 0.32,
+          color: colorHex || '#C5A059'
+        });
+      }
+
+      function anyContinuousActive() {
+        return (
+          Object.keys(state.sustainBowls).length > 0 ||
+          state.fluteAuto || state.shakerLoop || state.rainLoop ||
+          Object.values(state.koshiBreeze).some(Boolean) ||
+          state.oceanAuto || state.drumPulse ||
+          state.shrutiOn || state.tanpuraOn || state.binauralOn
+        );
+      }
+
+      function animateCanvas(ts) {
+        const wrap = document.getElementById('canvas-wrap');
+        const w = wrap.clientWidth;
+        const h = wrap.clientHeight;
+
+        ctx2d.fillStyle = state.deepWater ? '#1A2B24' : '#FAF7F1';
+        ctx2d.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.46;
+        const baseR = Math.min(w, h) * 0.36;
+
+        ctx2d.strokeStyle = state.deepWater ? 'rgba(214,180,110,0.14)' : 'rgba(197,160,89,0.20)';
+        ctx2d.lineWidth = 1;
+        ctx2d.beginPath();
+        ctx2d.arc(cx, cy, baseR, 0, Math.PI * 2);
+        ctx2d.stroke();
+
+        if (anyContinuousActive()) {
+          const breath = 0.5 + 0.5 * Math.sin(ts * 0.0014);
+          for (let i = 0; i < 3; i++) {
+            const r = baseR * (0.42 + i * 0.24) + breath * 14;
+            ctx2d.strokeStyle = state.deepWater
+              ? `rgba(246,241,231,${0.05 + breath * 0.06})`
+              : `rgba(34,56,46,${0.05 + breath * 0.05})`;
+            ctx2d.lineWidth = 1.2;
+            ctx2d.beginPath();
+            ctx2d.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx2d.stroke();
+          }
+        }
+
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const rp = ripples[i];
+          rp.r += rp.speed;
+          const prog = rp.r / rp.maxR;
+          const a = Math.max(0, rp.alpha * (1 - prog));
+          const col = (state.deepWater && rp.color === '#22382E') ? '#D6B46E' : rp.color;
+          ctx2d.strokeStyle = hexToRgba(col, a);
+          ctx2d.lineWidth = 1.6 * (1 - prog * 0.5);
+          ctx2d.beginPath();
+          ctx2d.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          ctx2d.stroke();
+
+          if (rp.r > 22) {
+            ctx2d.strokeStyle = hexToRgba(col, a * 0.4);
+            ctx2d.lineWidth = 1;
+            ctx2d.beginPath();
+            ctx2d.arc(rp.x, rp.y, rp.r - 14, 0, Math.PI * 2);
+            ctx2d.stroke();
+          }
+          if (prog >= 1) ripples.splice(i, 1);
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+
+      function hexToRgba(hex, a) {
+        const c = hex.replace('#', '');
+        return `rgba(${parseInt(c.slice(0, 2), 16)},${parseInt(c.slice(2, 4), 16)},${parseInt(c.slice(4, 6), 16)},${a.toFixed(3)})`;
+      }
+
+      /* ------------------------------------------------------------------
+       * 12. UI RENDERERS
+       * ------------------------------------------------------------------ */
+      function setReadout(name, freq, cue) {
+        state.lastSound = { name, freq, cue };
+        renderReadout();
+      }
+
+      function renderReadout() {
+        const nEl = document.getElementById('readout-name');
+        const sEl = document.getElementById('readout-sep');
+        const fEl = document.getElementById('readout-freq');
+        const cEl = document.getElementById('readout-cue');
+        const revBtn = document.getElementById('btn-reveal');
+
+        if (state.blindMode) {
+          nEl.textContent = t('blindReadout');
+          sEl.style.display = 'none';
+          fEl.style.display = 'none';
+          cEl.style.display = 'none';
+          revBtn.style.display = 'inline-flex';
+          return;
+        }
+        revBtn.style.display = 'none';
+        if (!state.lastSound) {
+          nEl.textContent = t('readoutDefault');
+          return;
+        }
+        nEl.textContent = state.lastSound.name;
+        fEl.textContent = state.lastSound.freq;
+        cEl.textContent = state.lastSound.cue;
+        sEl.style.display = 'inline';
+        fEl.style.display = 'inline';
+        cEl.style.display = 'inline';
+      }
+
+      function renderMasterKeyPills() {
+        const box = document.getElementById('master-key-pills');
+        box.innerHTML = '';
+        NOTE_NAMES.forEach((name, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `note-pill ${idx === state.rootIndex ? 'active' : ''}`;
+          btn.textContent = name;
+          btn.addEventListener('click', () => {
+            state.rootIndex = idx;
+            retuneAllActiveSounds();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function renderChakraGrid() {
+        const grid = document.getElementById('chakra-grid');
+        grid.innerHTML = '';
+        CHAKRAS.forEach(c => {
+          const isSus = Boolean(state.sustainBowls[c.id]);
+          const midi = getChakraMidi(c.id);
+          const hz = midiToHz(midi);
+          const card = document.createElement('div');
+          card.className = 'chakra-card';
+
+          const pad = document.createElement('button');
+          pad.type = 'button';
+          pad.className = `bowl-pad ${isSus ? 'bowl-sustaining' : ''}`;
+          pad.innerHTML = state.blindMode
+            ? `<span style="font-family:var(--font-brand);font-size:20px;color:var(--accent-pine);">${c.key}</span><span style="font-size:10px;color:var(--text-muted);">${t('tapFeel')}</span>`
+            : `<span style="font-family:var(--font-brand);font-size:16px;font-weight:600;color:var(--accent-pine);">${c.mantra}</span>
+               <span style="font-family:var(--font-serif);font-size:11px;">${state.lang === 'zh' ? c.zh : c.en}</span>
+               <span style="font-size:9.5px;color:var(--text-muted);">${midiToName(midi)} · ${Math.round(hz)}Hz</span>`;
+
+          pad.addEventListener('click', () => {
+            strikeChakra(c);
+            pad.classList.remove('bowl-struck');
+            void pad.offsetWidth;
+            pad.classList.add('bowl-struck');
+          });
+
+          const sBtn = document.createElement('button');
+          sBtn.type = 'button';
+          sBtn.className = `sustain-btn ${isSus ? 'active' : ''}`;
+          sBtn.textContent = isSus ? t('rimStop') : t('rimSustain');
+          sBtn.addEventListener('click', () => toggleBowlSustain(c));
+
+          card.appendChild(pad);
+          card.appendChild(sBtn);
+          grid.appendChild(card);
+        });
+      }
+
+      const HANDPAN_KEY_LABELS = ['Space', 'A', 'S', 'D', 'F', 'J', 'K', 'L', ';'];
+
+      function spawnHandpanRing(stage, x, y, isTak = false) {
+        const ring = document.createElement('span');
+        ring.className = `handpan-hit-ring ${isTak ? 'tak' : ''}`;
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        stage.appendChild(ring);
+        setTimeout(() => ring.remove(), isTak ? 420 : 680);
+      }
+
+      function buildHandpanStage(stage) {
+        if (!stage) return;
+        stage.innerHTML = '';
+        const midis = getHandpanMidis();
+        const size = stage.clientWidth || (stage.classList.contains('handpan-focus-stage') ? 380 : 300);
+        const cx = size / 2;
+        const cy = size / 2;
+        const ringR = size * 0.335;
+        const padCoords = [];
+
+        midis.forEach((midi, idx) => {
+          const isDing = idx === 0;
+          let px = cx, py = cy;
+          if (!isDing) {
+            const angle = ((idx - 1) / 8) * Math.PI * 2 - Math.PI / 2;
+            px = cx + Math.cos(angle) * ringR;
+            py = cy + Math.sin(angle) * ringR;
+          }
+
+          const btn = document.createElement('div');
+          btn.className = `handpan-pad ${isDing ? 'ding' : ''}`;
+          btn.dataset.hpIdx = idx;
+          btn.style.left = `${px}px`;
+          btn.style.top = `${py}px`;
+
+          const noteHtml = state.blindMode
+            ? `<span>•</span>`
+            : `<span style="font-family:var(--font-brand);font-size:14.5px;font-weight:600;">${midiToName(midi)}</span>`;
+          const keyHtml = state.handpanKeyHints
+            ? `<span class="keycap-hint">${HANDPAN_KEY_LABELS[idx]}</span>`
+            : '';
+
+          btn.innerHTML = noteHtml + keyHtml;
+          stage.appendChild(btn);
+
+          const hitR = (isDing ? (size > 340 ? 55 : 44) : (size > 340 ? 44 : 35));
+          padCoords.push({ idx, midi, x: px, y: py, r: hitR, el: btn });
+        });
+
+        stage._hpPads = padCoords;
+        if (!stage._hpBound) {
+          stage._hpBound = true;
+          const activePointers = new Map();
+
+          const hitTest = (clientX, clientY) => {
+            const rect = stage.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            const pads = stage._hpPads || [];
+            let best = null;
+            for (const p of pads) {
+              const dist = Math.hypot(x - p.x, y - p.y);
+              if (dist <= p.r && (!best || dist < best.dist)) {
+                best = { pad: p, dist, edgeRatio: Math.min(1, dist / p.r) };
+              }
+            }
+            return { x, y, hit: best };
+          };
+
+          const triggerPad = (pad, edgeRatio, x, y) => {
+            playHandpan(pad.midi, 1.0, edgeRatio);
+            pad.el.classList.add('lit');
+            clearTimeout(pad.el._litT);
+            pad.el._litT = setTimeout(() => pad.el.classList.remove('lit'), 220);
+            spawnHandpanRing(stage, x, y, false);
+          };
+
+          stage.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            const { x, y, hit } = hitTest(e.clientX, e.clientY);
+            if (hit) {
+              activePointers.set(e.pointerId, hit.pad.idx);
+              triggerPad(hit.pad, hit.edgeRatio, x, y);
+            } else {
+              activePointers.set(e.pointerId, -1);
+              playHandpanTak(1.0);
+              spawnHandpanRing(stage, x, y, true);
+            }
+          });
+
+          stage.addEventListener('pointermove', (e) => {
+            if (!activePointers.has(e.pointerId)) return;
+            e.preventDefault();
+            const { x, y, hit } = hitTest(e.clientX, e.clientY);
+            const prevIdx = activePointers.get(e.pointerId);
+            if (hit && hit.pad.idx !== prevIdx) {
+              activePointers.set(e.pointerId, hit.pad.idx);
+              triggerPad(hit.pad, hit.edgeRatio, x, y);
+            } else if (!hit) {
+              activePointers.set(e.pointerId, -1);
+            }
+          });
+
+          const endPointer = (e) => { activePointers.delete(e.pointerId); };
+          stage.addEventListener('pointerup', endPointer);
+          stage.addEventListener('pointercancel', endPointer);
+          stage.addEventListener('pointerleave', endPointer);
+        }
+      }
+
+      function triggerHandpanByIndex(idx) {
+        const midis = getHandpanMidis();
+        if (idx < 0 || idx >= midis.length) return;
+        playHandpan(midis[idx], 1.0, 0.15);
+        [document.getElementById('handpan-stage'), document.getElementById('handpan-focus-stage')].forEach(stage => {
+          if (!stage || !stage._hpPads) return;
+          const pad = stage._hpPads[idx];
+          if (!pad) return;
+          pad.el.classList.add('lit');
+          clearTimeout(pad.el._litT);
+          pad.el._litT = setTimeout(() => pad.el.classList.remove('lit'), 220);
+          spawnHandpanRing(stage, pad.x, pad.y, false);
+        });
+      }
+
+      function renderHandpan() {
+        buildHandpanStage(document.getElementById('handpan-stage'));
+        if (state.handpanFocusOpen) {
+          buildHandpanStage(document.getElementById('handpan-focus-stage'));
+          const meta = document.getElementById('handpan-focus-meta');
+          if (meta) meta.textContent = `${NOTE_NAMES[state.rootIndex]} · ${state.concertPitch} Hz`;
+        }
+      }
+
+      function renderTongueDrum() {
+        const stage = document.getElementById('tongue-stage');
+        if (!stage) return;
+        stage.innerHTML = '';
+        const midis = getTongueMidis();
+        const size = stage.clientWidth || 260;
+        const cx = size / 2;
+        const cy = size / 2;
+        const radius = size * 0.32;
+
+        midis.forEach((midi, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tongue-pad';
+          const angle = (idx / 8) * Math.PI * 2 - Math.PI / 2;
+          btn.style.left = `${cx + Math.cos(angle) * radius}px`;
+          btn.style.top = `${cy + Math.sin(angle) * radius}px`;
+          btn.innerHTML = state.blindMode
+            ? `<span>•</span>`
+            : `<span style="font-family:var(--font-brand);font-size:13.5px;font-weight:600;">${midiToName(midi)}</span>`;
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            playTongueDrum(midi);
+            btn.classList.add('lit');
+            setTimeout(() => btn.classList.remove('lit'), 260);
+          });
+          stage.appendChild(btn);
+        });
+      }
+
+      function renderFluteBar() {
+        const bar = document.getElementById('flute-bar');
+        bar.innerHTML = '';
+        const midis = getFluteMidis();
+        midis.forEach((midi, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'flute-key';
+          btn.innerHTML = state.blindMode
+            ? `<span style="font-family:var(--font-brand);font-size:16px;">${idx + 1}</span>`
+            : `<span style="font-family:var(--font-brand);font-size:15.5px;font-weight:600;">${midiToName(midi)}</span><span style="font-size:10px;opacity:0.7;">${Math.round(midiToHz(midi))}Hz</span>`;
+
+          const onDown = (e) => {
+            e.preventDefault();
+            if (state.activeFluteVoices[idx]) return;
+            btn.classList.add('active');
+            state.activeFluteVoices[idx] = startFluteVoice(midi);
+          };
+          const onUp = () => {
+            btn.classList.remove('active');
+            if (state.activeFluteVoices[idx]) {
+              stopFluteVoiceObj(state.activeFluteVoices[idx]);
+              delete state.activeFluteVoices[idx];
+            }
+          };
+
+          btn.addEventListener('pointerdown', onDown);
+          btn.addEventListener('pointerup', onUp);
+          btn.addEventListener('pointerleave', onUp);
+          btn.addEventListener('pointercancel', onUp);
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderKoshiGrid() {
+        const grid = document.getElementById('koshi-grid');
+        grid.innerHTML = '';
+        const els = [
+          { id: 'terra', key: 'koshiTerra' },
+          { id: 'aqua',  key: 'koshiAqua' },
+          { id: 'aria',  key: 'koshiAria' },
+          { id: 'ignis', key: 'koshiIgnis' }
+        ];
+        const heights = [58, 48, 38, 30];
+
+        els.forEach(el => {
+          const card = document.createElement('div');
+          card.className = 'koshi-el-card';
+
+          const head = document.createElement('div');
+          head.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:6px;';
+          head.innerHTML = `<span style="font-family:var(--font-serif);font-size:12.5px;color:var(--accent-pine);">${t(el.key)}</span>`;
+
+          const bBtn = document.createElement('button');
+          bBtn.type = 'button';
+          bBtn.className = `pill-btn ${state.koshiBreeze[el.id] ? 'active' : ''}`;
+          bBtn.style.cssText = 'padding:3px 9px;font-size:10.5px;';
+          bBtn.innerHTML = `<span class="status-dot ${state.koshiBreeze[el.id] ? 'on' : ''}"></span><span>${t('koshiBreeze')}</span>`;
+          bBtn.addEventListener('click', () => toggleKoshiBreeze(el.id));
+          head.appendChild(bBtn);
+
+          const rods = document.createElement('div');
+          rods.className = 'koshi-rods';
+          let lastSwipedRod = -1;
+          for (let i = 0; i < 4; i++) {
+            const rw = document.createElement('div');
+            rw.className = 'koshi-rod-wrap';
+            rw.dataset.rodWrap = i;
+            const r = document.createElement('div');
+            r.className = 'koshi-rod';
+            r.dataset.koshiEl = el.id;
+            r.dataset.rod = i;
+            r.style.height = `${heights[i]}px`;
+            rw.appendChild(r);
+            rw.addEventListener('mouseenter', () => pluckKoshi(el.id, i));
+            rw.addEventListener('pointerdown', (e) => {
+              e.preventDefault();
+              lastSwipedRod = i;
+              pluckKoshi(el.id, i);
+            });
+            rods.appendChild(rw);
+          }
+
+          // Enable smooth finger-gliding across Koshi chime rods on mobile
+          rods.addEventListener('pointermove', (e) => {
+            if (e.buttons === 0 && e.pointerType === 'mouse') return;
+            const target = document.elementFromPoint(e.clientX, e.clientY);
+            const wrap = target && target.closest ? target.closest('[data-rod-wrap]') : null;
+            if (wrap && rods.contains(wrap)) {
+              const rIdx = Number(wrap.dataset.rodWrap);
+              if (rIdx !== lastSwipedRod) {
+                lastSwipedRod = rIdx;
+                pluckKoshi(el.id, rIdx);
+              }
+            }
+          });
+          const resetSwipe = () => { lastSwipedRod = -1; };
+          rods.addEventListener('pointerup', resetSwipe);
+          rods.addEventListener('pointercancel', resetSwipe);
+
+          card.appendChild(head);
+          card.appendChild(rods);
+          grid.appendChild(card);
+        });
+      }
+
+      function renderShrutiReeds() {
+        const grid = document.getElementById('reed-grid');
+        grid.innerHTML = '';
+        SHRUTI_REED_LABELS.forEach((label, idx) => {
+          const isOn = state.shrutiReeds.has(idx);
+          const midi = getShrutiReedMidi(idx);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `reed-switch ${isOn ? 'on' : ''}`;
+          btn.innerHTML = `
+            <span class="reed-knob"></span>
+            <span style="font-family:var(--font-brand);font-size:14px;font-weight:600;color:var(--accent-pine);">${label}</span>
+            <span style="font-size:10px;color:var(--text-muted);">${state.blindMode ? '•' : midiToName(midi)}</span>
+          `;
+          btn.addEventListener('click', () => {
+            if (state.shrutiReeds.has(idx)) state.shrutiReeds.delete(idx);
+            else state.shrutiReeds.add(idx);
+            renderShrutiReeds();
+            if (state.shrutiOn) rebuildShrutiAudio();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function updateDrumAndBinauralLabels() {
+        const drumHz = Math.round(getDrumHz());
+        document.getElementById('drum-hz-label').textContent = state.blindMode ? '•' : `${drumHz} Hz`;
+        const carrierHz = Math.round(getBinauralCarrierHz());
+        const keyName = NOTE_NAMES[state.rootIndex];
+        document.getElementById('binaural-carrier-info').textContent = state.blindMode
+          ? ''
+          : (state.lang === 'zh' ? `载波锁定主调：${keyName} (${carrierHz} Hz)` : `Carrier locked to ${keyName} (${carrierHz} Hz)`);
+      }
+
+      function renderBodyChips() {
+        const box = document.getElementById('body-chips');
+        box.innerHTML = '';
+        BODY_CHIPS.forEach(c => {
+          const active = state.selectedBody.has(c.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pill-btn ${active ? 'primary' : ''}`;
+          btn.textContent = state.lang === 'zh' ? c.zh : c.en;
+          btn.addEventListener('click', () => {
+            if (state.selectedBody.has(c.id)) state.selectedBody.delete(c.id);
+            else state.selectedBody.add(c.id);
+            renderBodyChips();
+          });
+          box.appendChild(btn);
+        });
+      }
+
+      function refreshActiveUI() {
+        const tabStates = {
+          bowls: Object.keys(state.sustainBowls).length > 0,
+          melodic: state.fluteAuto,
+          nature: state.shakerLoop || state.rainLoop || Object.values(state.koshiBreeze).some(Boolean) || state.oceanAuto || state.drumPulse,
+          drones: state.shrutiOn || state.tanpuraOn || state.binauralOn
+        };
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.toggle('has-sound', Boolean(tabStates[b.dataset.tab]));
+        });
+
+        const list = document.getElementById('active-layers-list');
+        list.innerHTML = '';
+        const items = [];
+        Object.entries(state.sustainBowls).forEach(([id, e]) => {
+          const lbl = state.blindMode ? `#${Number(id) + 1}` : `${state.lang === 'zh' ? e.chakra.zh : e.chakra.en} ${e.chakra.mantra}`;
+          items.push({ lbl, off: () => stopBowlSustain(id) });
+        });
+        if (state.fluteAuto) items.push({ lbl: t('fluteAuto'), off: () => toggleFluteAuto(false) });
+        if (state.shakerLoop) items.push({ lbl: t('shakerLoop'), off: () => toggleShakerLoop(false) });
+        if (state.rainLoop) items.push({ lbl: t('rainLoop'), off: () => toggleRainLoop(false) });
+        ['terra', 'aqua', 'aria', 'ignis'].forEach(el => {
+          if (state.koshiBreeze[el]) items.push({ lbl: `Koshi ${el}`, off: () => toggleKoshiBreeze(el, false) });
+        });
+        if (state.oceanAuto) items.push({ lbl: t('oceanAuto'), off: () => toggleOceanAuto(false) });
+        if (state.drumPulse) items.push({ lbl: `${t('drumPulse')} ${state.drumBpm}`, off: () => toggleDrumPulse(false) });
+        if (state.shrutiOn) items.push({ lbl: `Shruti (${NOTE_NAMES[state.rootIndex]})`, off: () => toggleShruti(false) });
+        if (state.tanpuraOn) items.push({ lbl: `Tanpura (${NOTE_NAMES[state.rootIndex]})`, off: () => toggleTanpura(false) });
+        if (state.binauralOn) items.push({ lbl: BINAURAL_MODES[state.binauralMode][state.lang], off: () => toggleBinaural(false) });
+
+        if (!items.length) {
+          list.innerHTML = `<span style="font-size:11px;color:var(--text-muted);font-style:italic;">${t('noLayers')}</span>`;
+          return;
+        }
+        items.forEach(it => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'layer-chip';
+          chip.innerHTML = `<span>${it.lbl}</span><span>×</span>`;
+          chip.addEventListener('click', it.off);
+          list.appendChild(chip);
+        });
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = state.lang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('lang-label').textContent = state.lang === 'zh' ? 'EN' : '中文';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (key === 'footerShortcuts') el.innerHTML = t(key);
+          else if (key === 'deepWater') el.textContent = state.deepWater ? t('ricePaper') : t('deepWater');
+          else if (key === 'blindMode') el.textContent = state.blindMode ? t('blindActive') : t('blindMode');
+          else if (key === 'shrutiOff') el.textContent = state.shrutiOn ? t('shrutiOn') : t('shrutiOff');
+          else el.textContent = t(key);
+        });
+
+        document.getElementById('tanpura-label').textContent = state.tanpuraOn ? t('turnOff') : t('turnOn');
+        document.getElementById('binaural-label').textContent = state.binauralOn ? t('turnOff') : t('turnOn');
+        document.getElementById('journal-intention').placeholder = t('journalIntentionPlaceholder');
+        document.getElementById('journal-text').placeholder = t('journalPlaceholder');
+
+        updatePresetButtons();
+        renderMasterKeyPills();
+        renderChakraGrid();
+        renderHandpan();
+        renderTongueDrum();
+        renderFluteBar();
+        renderKoshiGrid();
+        renderShrutiReeds();
+        renderBodyChips();
+        updateDrumAndBinauralLabels();
+        renderReadout();
+        refreshActiveUI();
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2400);
+      }
+
+      function updateBinauralBtns() {
+        document.querySelectorAll('.binaural-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.binaural === state.binauralMode);
+        });
+      }
+
+      /* ------------------------------------------------------------------
+       * 13. EVENT BINDINGS
+       * ------------------------------------------------------------------ */
+      function bindEvents() {
+        // Explicit mobile audio unlock button + passive first-touch unlock
+        const unlockBtn = document.getElementById('btn-mobile-unlock');
+        if (unlockBtn) {
+          unlockBtn.addEventListener('click', () => {
+            audio.init();
+            playWaterDrop(0.5);
+            spawnRipple('#C5A059', 0.85);
+            showToast(t('audioReadyToast'));
+          });
+        }
+        const firstTouchUnlock = () => {
+          audio.init();
+          window.removeEventListener('touchstart', firstTouchUnlock);
+          window.removeEventListener('touchend', firstTouchUnlock);
+        };
+        window.addEventListener('touchstart', firstTouchUnlock, { passive: true });
+        window.addEventListener('touchend', firstTouchUnlock, { passive: true });
+
+        // Language & Theme
+        document.getElementById('btn-lang').addEventListener('click', () => {
+          state.lang = state.lang === 'zh' ? 'en' : 'zh';
+          applyLanguage();
+        });
+        document.getElementById('btn-theme').addEventListener('click', () => {
+          state.deepWater = !state.deepWater;
+          document.body.classList.toggle('deep-water', state.deepWater);
+          applyLanguage();
+        });
+
+        // Blind Mode, Stop All, Stillness
+        document.getElementById('btn-blind').addEventListener('click', () => {
+          state.blindMode = !state.blindMode;
+          document.getElementById('blind-dot').classList.toggle('on', state.blindMode);
+          document.getElementById('btn-blind').classList.toggle('active', state.blindMode);
+          applyLanguage();
+        });
+        document.getElementById('btn-reveal').addEventListener('click', () => {
+          if (state.lastSound) showToast(`${state.lastSound.name} (${state.lastSound.freq})`);
+        });
+        document.getElementById('btn-stop-all').addEventListener('click', () => stopAllLayers(1.0));
+        document.getElementById('btn-stillness').addEventListener('click', openStillnessMode);
+        document.getElementById('btn-stillness-wake').addEventListener('click', strikeTingsha);
+        document.getElementById('btn-stillness-close').addEventListener('click', () => {
+          clearInterval(state.stillnessTimer);
+          document.getElementById('stillness-overlay').classList.remove('open');
+        });
+
+        // Global Tuning Bar: Transpose -1 / +1, Scale, Concert Pitch
+        document.getElementById('btn-transpose-down').addEventListener('click', () => {
+          state.rootIndex = (state.rootIndex + 11) % 12;
+          retuneAllActiveSounds();
+        });
+        document.getElementById('btn-transpose-up').addEventListener('click', () => {
+          state.rootIndex = (state.rootIndex + 1) % 12;
+          retuneAllActiveSounds();
+        });
+        document.querySelectorAll('.scale-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.scaleMode = b.dataset.scale;
+            document.querySelectorAll('.scale-btn').forEach(x => x.classList.toggle('primary', x.dataset.scale === state.scaleMode));
+            retuneAllActiveSounds();
+          });
+        });
+        document.querySelectorAll('.pitch-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.concertPitch = Number(b.dataset.pitch);
+            document.querySelectorAll('.pitch-btn').forEach(x => x.classList.toggle('primary', Number(x.dataset.pitch) === state.concertPitch));
+            retuneAllActiveSounds();
+          });
+        });
+
+        // Master Volume
+        document.getElementById('master-volume').addEventListener('input', (e) => {
+          if (audio.masterGain) {
+            audio.masterGain.gain.setTargetAtTime(parseFloat(e.target.value), audio.ctx.currentTime, 0.04);
+          }
+        });
+
+        // Hero Water Pool Tap
+        document.getElementById('canvas-wrap').addEventListener('click', (e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          playWaterDrop(x / rect.width);
+          spawnRipple('#5B8A8E', 0.9, x, y);
+        });
+
+        // Continuous Sound Bath Presets
+        document.querySelectorAll('.preset-btn').forEach(b => {
+          b.addEventListener('click', () => togglePreset(b.dataset.preset));
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            const tab = b.dataset.tab;
+            state.activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x.dataset.tab === tab));
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+            if (tab === 'melodic') setTimeout(() => { renderHandpan(); renderTongueDrum(); }, 25);
+            if (tab === 'nature') setTimeout(resizeRainCanvas, 25);
+          });
+        });
+
+        // Handpan Keycap Hints & Focus Mode
+        const toggleKeyHints = () => {
+          state.handpanKeyHints = !state.handpanKeyHints;
+          document.getElementById('btn-handpan-keys').classList.toggle('active', state.handpanKeyHints);
+          document.getElementById('btn-focus-keys').classList.toggle('active', state.handpanKeyHints);
+          renderHandpan();
+        };
+        document.getElementById('btn-handpan-keys').addEventListener('click', toggleKeyHints);
+        document.getElementById('btn-focus-keys').addEventListener('click', toggleKeyHints);
+
+        const setHandpanFocus = (open) => {
+          state.handpanFocusOpen = open;
+          document.getElementById('handpan-focus-overlay').classList.toggle('open', open);
+          if (open) setTimeout(renderHandpan, 20);
+        };
+        document.getElementById('btn-handpan-focus').addEventListener('click', () => setHandpanFocus(true));
+        document.getElementById('btn-focus-close').addEventListener('click', () => setHandpanFocus(false));
+
+        // Bowls Timbre & Octave
+        document.querySelectorAll('.timbre-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.timbre = b.dataset.timbre;
+            document.querySelectorAll('.timbre-btn').forEach(x => x.classList.toggle('primary', x.dataset.timbre === state.timbre));
+          });
+        });
+        document.querySelectorAll('.octave-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.octave = b.dataset.octave;
+            document.querySelectorAll('.octave-btn').forEach(x => x.classList.toggle('primary', x.dataset.octave === state.octave));
+            retuneAllActiveSounds();
+          });
+        });
+
+        // Flute Auto Breeze
+        document.getElementById('btn-flute-auto').addEventListener('click', () => toggleFluteAuto());
+
+        // Rainstick
+        document.getElementById('btn-rain-pour').addEventListener('click', pourRainstickOnce);
+        document.getElementById('btn-rain-loop').addEventListener('click', () => toggleRainLoop());
+
+        // Seed Shaker Pad (tracks clientX/Y for full mobile touch drag support)
+        const shakerPad = document.getElementById('shaker-pad');
+        let lastShakeTime = 0;
+        let lastShakeX = null;
+        let lastShakeY = null;
+        shakerPad.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          lastShakeX = e.clientX;
+          lastShakeY = e.clientY;
+          triggerSeedBurst(0.8);
+          shakerPad.classList.add('shaking');
+          setTimeout(() => shakerPad.classList.remove('shaking'), 160);
+        });
+        shakerPad.addEventListener('pointermove', (e) => {
+          if (e.buttons === 0 && e.pointerType === 'mouse' && Math.hypot(e.movementX, e.movementY) < 6) return;
+          const dx = lastShakeX !== null ? (e.clientX - lastShakeX) : (e.movementX || 8);
+          const dy = lastShakeY !== null ? (e.clientY - lastShakeY) : (e.movementY || 8);
+          lastShakeX = e.clientX;
+          lastShakeY = e.clientY;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 4) return;
+          const now = performance.now();
+          if (now - lastShakeTime > 80) {
+            lastShakeTime = now;
+            const speed = Math.min(1, dist / 28);
+            triggerSeedBurst(0.35 + speed * 0.65);
+            shakerPad.classList.add('shaking');
+            clearTimeout(shakerPad._t);
+            shakerPad._t = setTimeout(() => shakerPad.classList.remove('shaking'), 140);
+          }
+        });
+        const endShake = () => { lastShakeX = null; lastShakeY = null; };
+        shakerPad.addEventListener('pointerup', endShake);
+        shakerPad.addEventListener('pointercancel', endShake);
+        document.getElementById('btn-shaker-loop').addEventListener('click', () => toggleShakerLoop());
+
+        // Ocean Drum
+        let lastTilt = 0;
+        document.getElementById('ocean-tilt').addEventListener('input', (e) => {
+          if (state.oceanAuto) toggleOceanAuto(false);
+          ensureOcean();
+          const val = parseFloat(e.target.value);
+          const vel = Math.abs(val - lastTilt);
+          lastTilt = val;
+          const vol = parseFloat(document.getElementById('ocean-vol').value);
+          const norm = Math.abs(val) / 100;
+          const now = audio.ctx.currentTime;
+          audio.oceanNodes.filter.frequency.setTargetAtTime(190 + norm * 580 + vel * 12, now, 0.08);
+          audio.oceanNodes.gain.gain.setTargetAtTime(Math.min(0.45, (0.04 + norm * 0.24 + vel * 0.01) * vol), now, 0.08);
+          document.getElementById('ocean-bar').style.width = `${Math.round(norm * 100)}%`;
+          clearTimeout(ensureOcean._t);
+          ensureOcean._t = setTimeout(() => {
+            if (!state.oceanAuto && audio.oceanNodes) {
+              audio.oceanNodes.gain.gain.setTargetAtTime(0.0001, audio.ctx.currentTime, 0.4);
+              document.getElementById('ocean-bar').style.width = '0%';
+            }
+          }, 360);
+        });
+        document.getElementById('btn-ocean-auto').addEventListener('click', () => toggleOceanAuto());
+
+        // Shamanic Drum & Tingsha
+        document.getElementById('btn-drum-hit').addEventListener('click', strikeDrum);
+        document.getElementById('btn-drum-pulse').addEventListener('click', () => toggleDrumPulse());
+        document.getElementById('drum-bpm').addEventListener('input', (e) => {
+          state.drumBpm = Number(e.target.value);
+          document.getElementById('drum-bpm-val').textContent = `${state.drumBpm} BPM`;
+          if (state.drumPulse) {
+            clearInterval(state.drumTimer);
+            state.drumTimer = setInterval(strikeDrum, Math.round(60000 / state.drumBpm));
+            refreshActiveUI();
+          }
+        });
+        document.getElementById('btn-tingsha').addEventListener('click', strikeTingsha);
+
+        // Shruti Box
+        document.getElementById('btn-shruti-power').addEventListener('click', () => toggleShruti());
+        document.querySelectorAll('.shruti-chord').forEach(b => {
+          b.addEventListener('click', () => {
+            const c = b.dataset.chord;
+            if (c === 'fifth') state.shrutiReeds = new Set([0, 4]);
+            else if (c === 'triad') state.shrutiReeds = new Set([0, 2, 4]);
+            else state.shrutiReeds = new Set();
+            renderShrutiReeds();
+            if (state.shrutiOn) rebuildShrutiAudio();
+          });
+        });
+        document.getElementById('shruti-breath').addEventListener('input', (e) => {
+          if (audio.shrutiNodes) audio.shrutiNodes.lfo.frequency.setTargetAtTime(parseFloat(e.target.value), audio.ctx.currentTime, 0.1);
+        });
+        document.getElementById('shruti-vol').addEventListener('input', (e) => {
+          if (audio.shrutiNodes) audio.shrutiNodes.master.gain.setTargetAtTime(parseFloat(e.target.value) * 0.26, audio.ctx.currentTime, 0.08);
+        });
+
+        // Tanpura
+        document.getElementById('btn-tanpura').addEventListener('click', () => toggleTanpura());
+        document.querySelectorAll('.tanpura-voicing').forEach(b => {
+          b.addEventListener('click', () => {
+            state.tanpuraVoicing = b.dataset.voicing;
+            document.querySelectorAll('.tanpura-voicing').forEach(x => x.classList.toggle('primary', x.dataset.voicing === state.tanpuraVoicing));
+            if (state.tanpuraOn) retuneAllActiveSounds();
+          });
+        });
+        document.getElementById('tanpura-vol').addEventListener('input', (e) => {
+          if (audio.tanpuraNodes) audio.tanpuraNodes.master.gain.setTargetAtTime(parseFloat(e.target.value) * 0.38, audio.ctx.currentTime, 0.08);
+        });
+
+        // Binaural
+        document.getElementById('btn-binaural').addEventListener('click', () => toggleBinaural());
+        document.querySelectorAll('.binaural-btn').forEach(b => {
+          b.addEventListener('click', () => {
+            state.binauralMode = b.dataset.binaural;
+            updateBinauralBtns();
+            if (state.binauralOn) retuneAllActiveSounds();
+            refreshActiveUI();
+          });
+        });
+        document.getElementById('binaural-vol').addEventListener('input', (e) => {
+          if (audio.binauralNodes) audio.binauralNodes.g.gain.setTargetAtTime(parseFloat(e.target.value) * 0.55, audio.ctx.currentTime, 0.08);
+        });
+
+        // Sound Journal Drawer
+        const openDrawer = (open) => {
+          document.getElementById('journal-drawer').classList.toggle('open', open);
+          document.getElementById('drawer-backdrop').classList.toggle('open', open);
+        };
+        document.getElementById('btn-journal').addEventListener('click', () => openDrawer(true));
+        document.getElementById('btn-close-journal').addEventListener('click', () => openDrawer(false));
+        document.getElementById('drawer-backdrop').addEventListener('click', () => openDrawer(false));
+
+        [['s-cb', 'v-cb'], ['s-eb', 'v-eb'], ['s-fb', 'v-fb'], ['s-ca', 'v-ca'], ['s-ea', 'v-ea'], ['s-fa', 'v-fa']].forEach(([s, v]) => {
+          document.getElementById(s).addEventListener('input', (e) => {
+            document.getElementById(v).textContent = e.target.value;
+          });
+        });
+
+        document.getElementById('btn-copy-journal').addEventListener('click', () => {
+          const tags = Array.from(state.selectedBody).map(id => {
+            const c = BODY_CHIPS.find(x => x.id === id);
+            return state.lang === 'zh' ? c.zh : c.en;
+          }).join(' / ') || (state.lang === 'zh' ? '未选择' : 'None');
+          const explored = Array.from(state.exploredInstruments).join('、') || (state.lang === 'zh' ? '自由探索' : 'Open Exploration');
+          const keyStr = `${NOTE_NAMES[state.rootIndex]} (${state.concertPitch}Hz)`;
+          const intention = document.getElementById('journal-intention').value.trim() || (state.lang === 'zh' ? '（未填写）' : '(None)');
+          const note = document.getElementById('journal-text').value.trim() || (state.lang === 'zh' ? '（留白）' : '(Blank)');
+
+          const lines = state.lang === 'zh' ? [
+            '【Moksha Lab · 声音实验手账】',
+            `今日意图：${intention}`,
+            `今日主调：${keyStr} · 探索乐器：${explored}`,
+            `平静 Calm：${document.getElementById('s-cb').value} → ${document.getElementById('s-ca').value}`,
+            `能量 Energy：${document.getElementById('s-eb').value} → ${document.getElementById('s-ea').value}`,
+            `专注 Focus：${document.getElementById('s-fb').value} → ${document.getElementById('s-fa').value}`,
+            `身体共鸣落点：${tags}`,
+            `体感记录：${note}`
+          ] : [
+            '[Moksha Lab · Sound Journal]',
+            `My Intention: ${intention}`,
+            `Master Key: ${keyStr} · Explored: ${explored}`,
+            `Calm: ${document.getElementById('s-cb').value} → ${document.getElementById('s-ca').value}`,
+            `Energy: ${document.getElementById('s-eb').value} → ${document.getElementById('s-ea').value}`,
+            `Focus: ${document.getElementById('s-fb').value} → ${document.getElementById('s-fa').value}`,
+            `Body Resonance: ${tags}`,
+            `Reflection: ${note}`
+          ];
+
+          const ta = document.createElement('textarea');
+          ta.value = lines.join('\n');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast(t('copiedToast'));
+          } catch (err) {}
+          document.body.removeChild(ta);
+        });
+
+        // Keyboard shortcuts
+        const HANDPAN_KEY_MAP = { a: 1, s: 2, d: 3, f: 4, j: 5, k: 6, l: 7, ';': 8 };
+        window.addEventListener('keydown', (e) => {
+          if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+          if (e.repeat) return;
+
+          if (e.key === 'Escape') {
+            if (state.handpanFocusOpen) {
+              setHandpanFocus(false);
+              return;
+            }
+            openStillnessMode();
+            return;
+          }
+
+          if (state.handpanFocusOpen || state.activeTab === 'melodic') {
+            if (e.code === 'Space') {
+              e.preventDefault();
+              triggerHandpanByIndex(0);
+              return;
+            }
+            const k = e.key.toLowerCase();
+            if (k === 'b' || k === 'v') {
+              playHandpanTak(1.0);
+              return;
+            }
+            if (HANDPAN_KEY_MAP[k] !== undefined) {
+              triggerHandpanByIndex(HANDPAN_KEY_MAP[k]);
+              return;
+            }
+          }
+
+          if (e.key >= '1' && e.key <= '7') strikeChakra(CHAKRAS[Number(e.key) - 1]);
+          else if (e.code === 'Space') { e.preventDefault(); strikeTingsha(); }
+        });
+
+        window.addEventListener('resize', () => {
+          resizeCanvas();
+          if (state.activeTab === 'melodic' || state.handpanFocusOpen) {
+            renderHandpan();
+            renderTongueDrum();
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------
+       * 14. INITIALIZATION & ANIMATION BOOT
+       * ------------------------------------------------------------------ */
+      function boot() {
+        bindEvents();
+        applyLanguage();
+        resizeCanvas();
+        requestAnimationFrame(animateCanvas);
+        requestAnimationFrame(animateRainTube);
+      }
+
+      if (document.readyState === 'complete') {
+        boot();
+      } else {
+        window.addEventListener('load', boot);
+      }
+    })();
+  </script>
+</body>
+</html>
