@@ -30,16 +30,16 @@
     }
 
     body.deep-water {
-      --bg-page: #15231D;
-      --bg-card: #1D2F27;
-      --bg-subtle: #182821;
-      --border-line: #2D453B;
+      --bg-page: #172620;
+      --bg-card: #1F322A;
+      --bg-subtle: #1A2B24;
+      --border-line: #2E463C;
       --pine: #EBE2D4;
       --terra: #D68968;
       --gold: #D6B46E;
       --text-main: #F5EFE6;
       --text-muted: #A4B3AB;
-      --text-inv: #15231D;
+      --text-inv: #172620;
       --pad-a: #273E34;
       --pad-b: #1A2B24;
     }
@@ -213,7 +213,7 @@
       </div>
     </div>
 
-    <!-- Global Harmonic Tuning, Sustain Length & Stop Fade-Out Bar -->
+    <!-- Global Harmonic Tuning, Sustain Length, Stop Fade-Out & Palm Damp Bar -->
     <div class="border-t" style="border-color: var(--border-line); background-color: var(--bg-card);">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-1.5">
@@ -250,6 +250,8 @@
             <button type="button" class="fade-btn pill px-2 py-0.5 rounded-full text-[11px]" data-fade="6.0">6s</button>
             <button type="button" class="fade-btn pill px-2 py-0.5 rounded-full text-[11px]" data-fade="10.0">10s</button>
           </div>
+
+          <button id="btn-global-damp" type="button" class="pill terra px-2.5 py-0.5 rounded-full text-[11px] font-medium" title="Shortcut: D" data-i18n="palmDampGlobal">轻按止音 (D)</button>
         </div>
       </div>
     </div>
@@ -266,7 +268,7 @@
 
     <!-- Mobile / Safari Audio Unlock Banner -->
     <div id="mobile-unlock-bar" class="rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3 text-xs" style="background-color: rgba(184,107,75,0.12); border: 1px solid var(--terra);">
-      <span data-i18n="mobileAudioBanner">建议使用电脑 + 耳机体验最佳音质与互动 · 手机端请先轻点「开启声音」（iPhone 若无声请关闭静音键）</span>
+      <span data-i18n="mobileAudioBanner">电脑端搭配耳机体验更佳 · 手机端请先轻点「开启声音」（iPhone 若无声请关闭静音键）</span>
       <button id="btn-mobile-unlock" type="button" class="pill active px-3.5 py-1.5 rounded-full text-xs shrink-0" data-i18n="mobileUnlockBtn">开启声音</button>
     </div>
 
@@ -276,7 +278,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="font-serif-cn font-medium" style="color: var(--pine);" data-i18n="poolTitle">水波共鸣池</span>
           <span class="font-editorial italic text-xs" style="color: var(--text-muted);">Water Resonance Pool</span>
-          <span class="subtle px-2.5 py-0.5 rounded-full text-[10.5px] font-medium" style="color: var(--terra);" data-i18n="desktopTip">💻 建议使用电脑 + 耳机体验更佳</span>
+          <span class="subtle px-2.5 py-0.5 rounded-full text-[10.5px] font-medium" style="color: var(--terra);" data-i18n="desktopTip">💻 电脑端搭配耳机体验更佳</span>
         </div>
         <div class="flex items-center gap-2.5">
           <span class="text-[11px]" style="color: var(--text-muted);" data-i18n="poolHint">轻触或在水面滑动弹奏泛音 · 声波实时响应</span>
@@ -703,7 +705,7 @@
   <!-- ==================== MINIMAL FOOTER ==================== -->
   <footer class="border-t px-4 sm:px-6 py-3.5 text-[11.5px]" style="border-color: var(--border-line); background-color: var(--bg-card); color: var(--text-muted);">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <span data-i18n="footerShortcuts">快捷键：<kbd>1</kbd>–<kbd>7</kbd> 颂钵 · <kbd>Space</kbd> 碰铃 · <kbd>Esc</kbd> 回归寂静</span>
+      <span data-i18n="footerShortcuts">快捷键：<kbd>1</kbd>–<kbd>7</kbd> 颂钵 · <kbd>D</kbd> 轻按止音 · <kbd>Space</kbd> 碰铃 · <kbd>Esc</kbd> 回归寂静</span>
       <div class="flex flex-wrap items-center gap-2.5">
         <span class="font-editorial tracking-[0.16em]" style="color: var(--pine);">MOKSHA LAB</span>
         <span class="opacity-40">·</span>
@@ -715,7 +717,7 @@
   </footer>
 
   <!-- ==================== STILLNESS OVERLAY ==================== -->
-  <div id="stillness-overlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center text-center p-6 gap-5 backdrop-blur-lg" style="background: rgba(21,35,29,0.95); color: #F6F1E7;">
+  <div id="stillness-overlay" class="fixed inset-0 z-50 hidden flex-col items-center justify-center text-center p-6 gap-5 backdrop-blur-lg" style="background: rgba(23,38,32,0.95); color: #F6F1E7;">
     <p class="font-editorial tracking-[0.26em] text-xs" style="color: #D6B46E;">AHATA → ANAHATA</p>
     <h2 class="font-serif-cn text-xl sm:text-2xl font-normal" data-i18n="stillnessHeadline">声音散去了，留意身体里剩下的那片安静</h2>
     <p id="stillness-sub" class="text-xs" style="color: #A4B3AB;" data-i18n="stillnessFading">正在缓缓淡出所有声波……</p>
@@ -798,13 +800,13 @@
     <div class="p-4 border-t space-y-2.5" style="border-color: var(--border-line); background-color: var(--bg-subtle);">
       <button id="btn-copy-journal" type="button" class="pill active w-full py-2.5 rounded-full text-xs font-medium" data-i18n="copyJournal">一键复制手账记录</button>
       <div class="card rounded-xl p-3 space-y-1">
-        <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);" data-i18n="journalCourseNote">制作：yogtara · 了解更多声音、瑜伽、灵气与一对一陪伴课程，请打开侧边课程页或发邮件至 yogtara@gmail.com。</p>
+        <p class="text-[11px] leading-relaxed" style="color: var(--text-muted);" data-i18n="journalCourseNote">制作：yogtara · 了解更多声音、瑜伽、具身哲学与一对一陪伴课程，请打开侧边课程页或发邮件至 yogtara@gmail.com。</p>
         <button id="btn-open-course-journal" type="button" class="text-[11.5px] font-serif-cn underline underline-offset-4" style="color: var(--terra);" data-i18n="journalCourseLink">打开更多课程与联系方式 →</button>
       </div>
     </div>
   </aside>
 
-  <!-- ==================== COURSES & CONTACT SIDE DRAWER ==================== -->
+  <!-- ==================== UPDATED COURSES & CONTACT SIDE DRAWER ==================== -->
   <aside id="courses-drawer" class="side-drawer fixed top-0 right-0 z-50 h-full w-full max-w-md card shadow-2xl flex flex-col border-l" style="border-color: var(--border-line);">
     <div class="px-5 py-4 border-b flex items-center justify-between" style="border-color: var(--border-line); background-color: var(--bg-subtle);">
       <div>
@@ -817,28 +819,32 @@
     <div class="flex-1 overflow-y-auto p-5 space-y-3 text-xs">
       <p class="leading-relaxed" style="color: var(--text-muted);" data-i18n="coursesIntro">本实验室由 yogtara 制作。除了在这里自由探索声音与频率，我们也持续开设多语境课程与私人陪伴：</p>
 
+      <!-- Offering 1: Sound & Voice Foundations -->
       <div class="subtle rounded-xl p-3.5 space-y-1">
         <div class="text-[10px] uppercase tracking-wider font-medium" style="color: var(--terra);" data-i18n="off1Tag">Sound & Voice Foundations</div>
-        <div class="font-serif-cn text-sm font-medium" style="color: var(--pine);" data-i18n="off1Title">声音、频率与人声疗愈系列课</div>
-        <p style="color: var(--text-muted);" data-i18n="off1Desc">无需唱功与乐器基础，持续进阶探索聆听共振、声音自愈与 Nada Yoga。</p>
+        <div class="font-serif-cn text-sm font-medium" style="color: var(--pine);" data-i18n="off1Title">音声与人声基础</div>
+        <p style="color: var(--text-muted);" data-i18n="off1Desc">无需唱功与乐器基础，持续进阶探索深度聆听、人声共振、Nada Yoga、疗愈乐器与神经系统自我调节。</p>
       </div>
 
+      <!-- Offering 2: Vinyasa Krama -->
       <div class="subtle rounded-xl p-3.5 space-y-1">
         <div class="text-[10px] uppercase tracking-wider font-medium" style="color: var(--terra);" data-i18n="off2Tag">Vinyasa Krama</div>
         <div class="font-serif-cn text-sm font-medium" style="color: var(--pine);" data-i18n="off2Title">一息一阶 · 阶梯串联瑜伽</div>
-        <p style="color: var(--text-muted);" data-i18n="off2Desc">比常规流瑜伽更慢、呼吸先行的古典渐进序列，温柔照顾身体的每一处细节。</p>
+        <p style="color: var(--text-muted);" data-i18n="off2Desc">以呼吸为先导的古典渐进序列，从温和动态探索自然过渡到稳定停留、呼吸控制法与静坐。</p>
       </div>
 
+      <!-- Offering 3 (NEW): Embodied Philosophy & Wisdom -->
       <div class="subtle rounded-xl p-3.5 space-y-1">
-        <div class="text-[10px] uppercase tracking-wider font-medium" style="color: var(--terra);" data-i18n="off3Tag">Energy Healing</div>
-        <div class="font-serif-cn text-sm font-medium" style="color: var(--pine);" data-i18n="off3Title">灵气疗愈个案 · Reiki Session</div>
-        <p style="color: var(--text-muted);" data-i18n="off3Desc">安静温和的线上或线下能量疗愈支持，帮助紧绷的神经系统沉静下来。</p>
+        <div class="text-[10px] uppercase tracking-wider font-medium" style="color: var(--terra);" data-i18n="off3Tag">Embodied Philosophy & Wisdom</div>
+        <div class="font-serif-cn text-sm font-medium" style="color: var(--pine);" data-i18n="off3Title">具身的哲学与智慧</div>
+        <p style="color: var(--text-muted);" data-i18n="off3Desc">把古典沉思智慧直接带入真实的身体经验——涵盖灵气实践、佛教禅修、《瑜伽经》、数论、不二论（Advaita Vedanta）等活态智慧课程。</p>
       </div>
 
+      <!-- Offering 4 (UPDATED): 1:1 Private Guide & Companionship (Merged Energy Healing & Reiki Sessions) -->
       <div class="subtle rounded-xl p-3.5 space-y-1">
-        <div class="text-[10px] uppercase tracking-wider font-medium" style="color: var(--terra);" data-i18n="off4Tag">1:1 Companionship</div>
-        <div class="font-serif-cn text-sm font-medium" style="color: var(--pine);" data-i18n="off4Title">一对一私人引导与陪伴 · 1:1 Private Guide</div>
-        <p style="color: var(--text-muted);" data-i18n="off4Desc">结合声音、呼吸与当下生活状态，为你定制安静、无评判的一对一持续陪伴。</p>
+        <div class="text-[10px] uppercase tracking-wider font-medium" style="color: var(--terra);" data-i18n="off4Tag">1:1 Private Guide & Companionship</div>
+        <div class="font-serif-cn text-sm font-medium" style="color: var(--pine);" data-i18n="off4Title">一对一私人引导与身心陪伴</div>
+        <p style="color: var(--text-muted);" data-i18n="off4Desc">根据你当下的身体与生活状态，定制一对一私人引导、身心陪伴，以及能量疗愈与灵气个案（Energy Healing / Reiki Sessions）。</p>
       </div>
 
       <!-- Direct Contact Box -->
@@ -938,8 +944,8 @@
           stopAll: '缓淡停止', returnStillness: '回归寂静', masterVol: '音量',
           journalBtn: '实验手账', coursesBtn: '更多课程与联系',
           masterKeyLabel: '主调：', scaleLabel: '音阶：', scaleMinor: '小调', scaleMajor: '大调', scalePent: '五声',
-          sustainLabel: '延音：', fadeLabel: '停止淡出：', fadingOut: '柔和淡出中…',
-          poolTitle: '水波共鸣池', desktopTip: '💻 建议使用电脑 + 耳机体验更佳', poolHint: '轻触或在水面滑动弹奏泛音 · 声波实时响应',
+          sustainLabel: '延音：', fadeLabel: '停止淡出：', palmDampGlobal: '轻按止音 (D)', fadingOut: '柔和淡出中…',
+          poolTitle: '水波共鸣池', desktopTip: '💻 电脑端搭配耳机体验更佳', poolHint: '轻触或在水面滑动弹奏泛音 · 声波实时响应',
           revealSound: '揭晓声音', readoutDefault: '轻触下方任意乐器或滑动水面，感受声波荡开',
           blindReadout: '盲测中 · 闭上眼睛，感受振动落在身体的哪里',
           activeLayers: '当前共鸣层：', noLayers: '暂无持续声层（可跨标签自由叠加混音）',
@@ -957,7 +963,7 @@
           rimSustain: '磨钵长音', rimStop: '停止磨钵', tapFeel: '轻敲感受',
           handpanTitle: '手碟 · Handpan', handpanSub: '真实 Z 字排布，原声腔体低频共鸣去电音感，支持滑奏、轻按止音与 Tak',
           handpanMirrorRight: '右手型', handpanMirrorLeft: '左手型', handpanKeyHints: '键位',
-          handpanDamp: '轻按止音', handpanDampToast: '手碟余音已轻柔止住',
+          handpanDamp: '轻按止音', handpanDampToast: '余音已轻柔止住',
           handpanFocus: '放大独奏', handpanFocusClose: '返回实验室',
           handpanTip: '中心浑厚 / 边缘清亮 · 空白处 Tak · 键盘 F D S A / J K L ; / Space / B',
           handpanTakName: '手碟 · 柔和 Tak', handpanTakCue: '温润木质碟面拍击',
@@ -984,7 +990,7 @@
           binauralTitle: '双耳节拍同频 · Binaural Beats', binauralSub: '建议佩戴耳机 · 载波自动锁定主调',
           binAlpha: 'Alpha 放松专注', binSchumann: '舒曼大地共振', binTheta: 'Theta 深度冥想', binDelta: 'Delta 深度睡眠',
           turnOn: '开启', turnOff: '关闭', vol: '音量',
-          footerShortcuts: '快捷键：<kbd>1</kbd>–<kbd>7</kbd> 颂钵 · <kbd>Space</kbd> 碰铃 · <kbd>Esc</kbd> 回归寂静',
+          footerShortcuts: '快捷键：<kbd>1</kbd>–<kbd>7</kbd> 颂钵 · <kbd>D</kbd> 轻按止音 · <kbd>Space</kbd> 碰铃 · <kbd>Esc</kbd> 回归寂静',
           craftedBy: '制作：yogtara', footerContactLink: '更多课程联系 yogtara@gmail.com →',
           stillnessHeadline: '声音散去了，留意身体里剩下的那片安静',
           stillnessFading: '正在缓缓淡出所有声波……', stillnessDone: '此刻已归于无声寂静 · 安住于呼吸',
@@ -996,16 +1002,16 @@
           journalStep2: '2. 身体共鸣落点（可多选）', journalStep3: '3. 一句诚实的体感记录',
           journalPh: '声音停下后，身体哪里最先松开了……', copyJournal: '一键复制手账记录',
           copiedToast: '已复制到剪贴板', waterDropName: '水滴泛音', waterDropCue: '一圈细微涟漪在水面荡开',
-          mobileAudioBanner: '建议使用电脑 + 耳机体验最佳音质与互动 · 手机端请先轻点「开启声音」（iPhone 若无声请关闭静音键）',
+          mobileAudioBanner: '电脑端搭配耳机体验更佳 · 手机端请先轻点「开启声音」（iPhone 若无声请关闭静音键）',
           mobileUnlockBtn: '开启声音', audioReadyToast: '声音引擎已就绪，轻触任意乐器即可体验',
-          journalCourseNote: '制作：yogtara · 了解更多声音、瑜伽、灵气与一对一陪伴课程，请打开侧边课程页或发邮件至 yogtara@gmail.com。',
+          journalCourseNote: '制作：yogtara · 了解更多声音、瑜伽、具身哲学与一对一陪伴课程，请打开侧边课程页或发邮件至 yogtara@gmail.com。',
           journalCourseLink: '打开更多课程与联系方式 →',
           coursesDrawerTitle: '更多课程与个案陪伴',
           coursesIntro: '本实验室由 yogtara 制作。除了在这里自由探索声音与频率，我们也持续开设多语境课程与私人陪伴：',
-          off1Tag: 'Sound & Voice Foundations', off1Title: '声音、频率与人声疗愈系列课', off1Desc: '无需唱功与乐器基础，持续进阶探索聆听共振、声音自愈与 Nada Yoga。',
-          off2Tag: 'Vinyasa Krama', off2Title: '一息一阶 · 阶梯串联瑜伽', off2Desc: '比常规流瑜伽更慢、呼吸先行的古典渐进序列，温柔照顾身体的每一处细节。',
-          off3Tag: 'Energy Healing', off3Title: '灵气疗愈个案 · Reiki Session', off3Desc: '安静温和的线上或线下能量疗愈支持，帮助紧绷的神经系统沉静下来。',
-          off4Tag: '1:1 Companionship', off4Title: '一对一私人引导与陪伴 · 1:1 Private Guide', off4Desc: '结合声音、呼吸与当下生活状态，为你定制安静、无评判的一对一持续陪伴。',
+          off1Tag: 'Sound & Voice Foundations', off1Title: '音声与人声基础', off1Desc: '无需唱功与乐器基础，持续进阶探索深度聆听、人声共振、Nada Yoga、疗愈乐器与神经系统自我调节。',
+          off2Tag: 'Vinyasa Krama', off2Title: '一息一阶 · 阶梯串联瑜伽', off2Desc: '以呼吸为先导的古典渐进序列，从温和动态探索自然过渡到稳定停留、呼吸控制法与静坐。',
+          off3Tag: 'Embodied Philosophy & Wisdom', off3Title: '具身的哲学与智慧', off3Desc: '把古典沉思智慧直接带入真实的身体经验——涵盖灵气实践、佛教禅修、《瑜伽经》、数论、不二论（Advaita Vedanta）等活态智慧课程。',
+          off4Tag: '1:1 Private Guide & Companionship', off4Title: '一对一私人引导与身心陪伴', off4Desc: '根据你当下的身体与生活状态，定制一对一私人引导、身心陪伴，以及能量疗愈与灵气个案（Energy Healing / Reiki Sessions）。',
           contactHeading: '制作：yogtara · 更多课程与预约联系', wechatLabel: '微信 / WeChat', copySmall: '复制',
           sendEmailBtn: '发送邮件咨询 ↗', courseContinue: '继续听声音',
           copiedEmail: '已复制邮箱 yogtara@gmail.com', copiedWa: '已复制 WhatsApp +852 56349070', copiedWc: '已复制微信 yogtara'
@@ -1016,8 +1022,8 @@
           stopAll: 'Fade Stop', returnStillness: 'Stillness', masterVol: 'Vol',
           journalBtn: 'Journal', coursesBtn: 'Courses & Contact',
           masterKeyLabel: 'Key:', scaleLabel: 'Scale:', scaleMinor: 'Minor', scaleMajor: 'Major', scalePent: 'Pentatonic',
-          sustainLabel: 'Sustain:', fadeLabel: 'Fade:', fadingOut: 'Fading out…',
-          poolTitle: 'Water Resonance Pool', desktopTip: '💻 Best experienced on Desktop + Headphones', poolHint: 'Tap or glide across the water · Live soundwave response',
+          sustainLabel: 'Sustain:', fadeLabel: 'Fade:', palmDampGlobal: 'Palm Damp (D)', fadingOut: 'Fading out…',
+          poolTitle: 'Water Resonance Pool', desktopTip: '💻 Best experienced on desktop with headphones', poolHint: 'Tap or glide across the water · Live soundwave response',
           revealSound: 'Reveal', readoutDefault: 'Touch any instrument or glide across the water to listen',
           blindReadout: 'Blind Test Active · Close your eyes and feel where vibration lands',
           activeLayers: 'Active Layers:', noLayers: 'No continuous layers yet (mix freely across tabs)',
@@ -1035,7 +1041,7 @@
           rimSustain: 'Rim Sing', rimStop: 'Stop Rim', tapFeel: 'Tap & Feel',
           handpanTitle: 'Handpan', handpanSub: 'Authentic zig-zag layout with organic cavity warmth, glide, palm damp & soft Tak',
           handpanMirrorRight: '1-Right', handpanMirrorLeft: '1-Left', handpanKeyHints: 'Keys',
-          handpanDamp: 'Palm Damp', handpanDampToast: 'Handpan softly damped',
+          handpanDamp: 'Palm Damp', handpanDampToast: 'Resonance softly damped',
           handpanFocus: 'Focus Mode', handpanFocusClose: 'Back to Studio',
           handpanTip: 'Center=warm / Edge=bright · Blank=Tak · Keys F D S A / J K L ; / Space / B',
           handpanTakName: 'Handpan · Soft Tak', handpanTakCue: 'Warm percussive shell slap',
@@ -1062,7 +1068,7 @@
           binauralTitle: 'Binaural Beats', binauralSub: 'Headphones recommended · Carrier locked to Master Key',
           binAlpha: 'Alpha Calm Focus', binSchumann: 'Schumann Grounding', binTheta: 'Theta Meditation', binDelta: 'Delta Deep Sleep',
           turnOn: 'Start', turnOff: 'Stop', vol: 'Vol',
-          footerShortcuts: 'Shortcuts: <kbd>1</kbd>–<kbd>7</kbd> Bowls · <kbd>Space</kbd> Tingsha · <kbd>Esc</kbd> Stillness',
+          footerShortcuts: 'Shortcuts: <kbd>1</kbd>–<kbd>7</kbd> Bowls · <kbd>D</kbd> Palm Damp · <kbd>Space</kbd> Tingsha · <kbd>Esc</kbd> Stillness',
           craftedBy: 'Created by yogtara', footerContactLink: 'More courses: yogtara@gmail.com →',
           stillnessHeadline: 'Sound has faded. Rest in the quietness that remains.',
           stillnessFading: 'Gently fading all sound layers…', stillnessDone: 'Resting in Anahata stillness · simply notice your breath',
@@ -1074,16 +1080,16 @@
           journalStep2: '2. Body Resonance Map', journalStep3: '3. Honest Somatic Note',
           journalPh: 'What shifted in your body when sound faded into silence…', copyJournal: 'Copy Journal Entry',
           copiedToast: 'Copied to clipboard', waterDropName: 'Water Harmonic', waterDropCue: 'Soft ripple expanding across water',
-          mobileAudioBanner: 'Best experienced on Desktop + Headphones · On mobile, tap "Enable Sound" first (iPhone: silent switch off)',
+          mobileAudioBanner: 'Best experienced on desktop with headphones · On mobile, tap "Enable Sound" first (iPhone: silent switch off)',
           mobileUnlockBtn: 'Enable Sound', audioReadyToast: 'Sound engine ready — touch any instrument',
-          journalCourseNote: 'Created by yogtara · Reach out anytime at yogtara@gmail.com for ongoing courses, Reiki sessions & 1:1 guidance.',
+          journalCourseNote: 'Created by yogtara · Reach out anytime at yogtara@gmail.com for ongoing courses, embodied philosophy & 1:1 guidance.',
           journalCourseLink: 'Open Courses & Contact →',
           coursesDrawerTitle: 'Courses & 1:1 Offerings',
           coursesIntro: 'Created by yogtara. Beyond exploring freely here, Moksha Lab offers ongoing progressive courses and private sessions:',
-          off1Tag: 'Sound & Voice Foundations', off1Title: 'Sound, Frequency & Voice Healing Series', off1Desc: 'Ongoing progressive modules exploring deep listening, vocal self-regulation & Nada Yoga — no singing skill needed.',
-          off2Tag: 'Vinyasa Krama', off2Title: 'Step-by-Step Classical Vinyasa Krama', off2Desc: 'Unhurried, breath-led sequences moving gently through every joint to prepare body and mind for stillness.',
-          off3Tag: 'Energy Healing', off3Title: 'Reiki Energy Healing Sessions', off3Desc: 'Quiet, restorative online or in-person Reiki sessions to help your nervous system soften and reset.',
-          off4Tag: '1:1 Companionship', off4Title: '1:1 Private Guide & Companionship', off4Desc: 'Personalized sound, breath, and grounded presence tailored to your rhythm and season of life.',
+          off1Tag: 'Sound & Voice Foundations', off1Title: 'Sound & Voice Foundations', off1Desc: 'Ongoing progressive modules exploring deep listening, vocal resonance, Nada Yoga, instruments, and nervous-system self-regulation through lived experience.',
+          off2Tag: 'Vinyasa Krama', off2Title: 'Vinyasa Krama · Step-by-Step Yoga', off2Desc: 'Classical breath-led sequences moving from gentle dynamic exploration to steady stillness and pranayama.',
+          off3Tag: 'Embodied Philosophy & Wisdom', off3Title: 'Embodied Philosophy & Wisdom', off3Desc: 'Bringing contemplative wisdom directly into lived bodily experience, including Reiki Practice, Buddhist Meditation, Yoga Sutras, Samkhya, Advaita Vedanta (Non-Duality), and other living wisdom courses.',
+          off4Tag: '1:1 Private Guide & Companionship', off4Title: '1:1 Private Guide & Companionship', off4Desc: 'Personalized 1:1 guidance, somatic companionship, and Energy Healing / Reiki sessions, tailored to where your body and life are right now.',
           contactHeading: 'Created by yogtara · More Courses & Inquiries', wechatLabel: 'WeChat', copySmall: 'Copy',
           sendEmailBtn: 'Email yogtara@gmail.com ↗', courseContinue: 'Back to Listening',
           copiedEmail: 'Copied yogtara@gmail.com', copiedWa: 'Copied WhatsApp +852 56349070', copiedWc: 'Copied WeChat yogtara'
@@ -1094,8 +1100,8 @@
           stopAll: 'Detener Suave', returnStillness: 'Quietud', masterVol: 'Vol',
           journalBtn: 'Diario', coursesBtn: 'Cursos y Contacto',
           masterKeyLabel: 'Tono:', scaleLabel: 'Escala:', scaleMinor: 'Menor', scaleMajor: 'Mayor', scalePent: 'Pentatónica',
-          sustainLabel: 'Duración:', fadeLabel: 'Desvanecer:', fadingOut: 'Desvaneciendo…',
-          poolTitle: 'Estanque de Resonancia', desktopTip: '💻 Mejor experiencia en computadora + audífonos', poolHint: 'Toca o desliza sobre el agua · Onda sonora en vivo',
+          sustainLabel: 'Duración:', fadeLabel: 'Desvanecer:', palmDampGlobal: 'Apagar Mano (D)', fadingOut: 'Desvaneciendo…',
+          poolTitle: 'Estanque de Resonancia', desktopTip: '💻 Mejor experiencia en ordenador con auriculares', poolHint: 'Toca o desliza sobre el agua · Onda sonora en vivo',
           revealSound: 'Revelar', readoutDefault: 'Toca cualquier instrumento o desliza sobre el agua para sentir',
           blindReadout: 'Modo Ciego · Cierra los ojos y siente dónde vibra en tu cuerpo',
           activeLayers: 'Capas activas:', noLayers: 'Sin capas continuas aún (combina libremente)',
@@ -1113,7 +1119,7 @@
           rimSustain: 'Frotar Borde', rimStop: 'Detener', tapFeel: 'Toca y Siente',
           handpanTitle: 'Handpan', handpanSub: 'Diseño auténtico en zig-zag con calidez acústica orgánica, deslizamiento y Tak suave',
           handpanMirrorRight: '1-Der', handpanMirrorLeft: '1-Izq', handpanKeyHints: 'Teclas',
-          handpanDamp: 'Apagar Mano', handpanDampToast: 'Resonancia del handpan apagada',
+          handpanDamp: 'Apagar Mano', handpanDampToast: 'Resonancia apagada suavemente',
           handpanFocus: 'Enfoque', handpanFocusClose: 'Volver al Estudio',
           handpanTip: 'Centro=cálido / Borde=brillante · Libre=Tak · Teclas F D S A / J K L ; / Space / B',
           handpanTakName: 'Handpan · Tak Suave', handpanTakCue: 'Toque percusivo orgánico',
@@ -1137,10 +1143,10 @@
           shrutiOff: 'Encender Fuelle', shrutiOn: 'Apagar Fuelle', chordFifth: 'Sa + Pa 5ª', chordTriad: 'Sa + Ga + Pa Tríada',
           chordClear: 'Apagar Todo', bellowsSpeed: 'Fuelle',
           tanpuraTitle: 'Drone Tanpura', tanpuraSub: 'Cama armónica cíclica de 4 cuerdas en el tono global',
-          binauralTitle: 'Pulsos Binaurales', binauralSub: 'Usa audífonos · Portadora sincronizada al tono global',
+          binauralTitle: 'Pulsos Binaurales', binauralSub: 'Usa auriculares · Portadora sincronizada al tono global',
           binAlpha: 'Alpha Calma', binSchumann: 'Schumann Tierra', binTheta: 'Theta Meditación', binDelta: 'Delta Descanso',
           turnOn: 'Iniciar', turnOff: 'Detener', vol: 'Vol',
-          footerShortcuts: 'Atajos: <kbd>1</kbd>–<kbd>7</kbd> Cuencos · <kbd>Space</kbd> Tingsha · <kbd>Esc</kbd> Quietud',
+          footerShortcuts: 'Atajos: <kbd>1</kbd>–<kbd>7</kbd> Cuencos · <kbd>D</kbd> Apagar · <kbd>Space</kbd> Tingsha · <kbd>Esc</kbd> Quietud',
           craftedBy: 'Creado por yogtara', footerContactLink: 'Más cursos: yogtara@gmail.com →',
           stillnessHeadline: 'El sonido se ha desvanecido. Descansa en la quietud.',
           stillnessFading: 'Desvaneciendo suavemente todas las capas…', stillnessDone: 'Descansando en quietud Anahata · observa tu respiración',
@@ -1152,16 +1158,16 @@
           journalStep2: '2. Mapa de Resonancia Corporal', journalStep3: '3. Reflexión Somática Honesta',
           journalPh: 'Qué cambió en tu cuerpo cuando volvió el silencio…', copyJournal: 'Copiar Registro',
           copiedToast: 'Copiado al portapapeles', waterDropName: 'Armónico de Agua', waterDropCue: 'Onda suave sobre el agua',
-          mobileAudioBanner: 'Mejor experiencia en computadora + audífonos · En móvil toca primero "Activar Sonido"',
+          mobileAudioBanner: 'Mejor experiencia en ordenador con auriculares · En móvil toca primero "Activar Sonido"',
           mobileUnlockBtn: 'Activar Sonido', audioReadyToast: 'Motor sonoro listo — toca cualquier instrumento',
-          journalCourseNote: 'Creado por yogtara · Escribe a yogtara@gmail.com para más cursos, Reiki y acompañamiento 1:1.',
+          journalCourseNote: 'Creado por yogtara · Escribe a yogtara@gmail.com para más cursos, filosofía encarnada y acompañamiento 1:1.',
           journalCourseLink: 'Abrir Cursos y Contacto →',
           coursesDrawerTitle: 'Más Cursos y Acompañamiento',
           coursesIntro: 'Creado por yogtara. Además de explorar este estudio libremente, Moksha Lab ofrece cursos progresivos y sesiones privadas:',
-          off1Tag: 'Sonido y Voz', off1Title: 'Serie de Sonido, Frecuencia y Voz', off1Desc: 'Módulos progresivos de escucha profunda, autorregulación vocal y Nada Yoga — sin saber cantar.',
-          off2Tag: 'Vinyasa Krama', off2Title: 'Yoga Clásico Paso a Paso', off2Desc: 'Secuencias lentas guiadas por la respiración que cuidan cada articulación hacia la quietud.',
-          off3Tag: 'Sanación Energética', off3Title: 'Sesiones de Reiki', off3Desc: 'Sesiones suaves online o presenciales para ayudar a tu sistema nervioso a descansar.',
-          off4Tag: 'Acompañamiento 1:1', off4Title: 'Guía Privada y Acompañamiento 1:1', off4Desc: 'Sonido, respiración y presencia personalizada adaptada a tu momento vital.',
+          off1Tag: 'Fundamentos de Sonido y Voz', off1Title: 'Fundamentos de Sonido y Voz', off1Desc: 'Módulos progresivos de escucha profunda, resonancia vocal, Nada Yoga, instrumentos y autorregulación del sistema nervioso desde la experiencia viva.',
+          off2Tag: 'Vinyasa Krama', off2Title: 'Vinyasa Krama · Yoga Paso a Paso', off2Desc: 'Secuencias clásicas guiadas por la respiración, pasando de la exploración dinámica suave a la quietud estable y el pranayama.',
+          off3Tag: 'Filosofía y Sabiduría Encarnada', off3Title: 'Filosofía y Sabiduría Encarnada', off3Desc: 'Llevando la sabiduría contemplativa directamente al cuerpo: Práctica de Reiki, Meditación Budista, Yoga Sutras, Samkhya, Advaita Vedanta (No-Dualidad) y otros cursos de sabiduría viva.',
+          off4Tag: 'Guía Privada y Acompañamiento 1:1', off4Title: 'Guía Privada y Acompañamiento 1:1', off4Desc: 'Guía personalizada 1:1, acompañamiento somático y sesiones de Sanación Energética / Reiki, adaptadas a donde se encuentran tu cuerpo y tu vida ahora mismo.',
           contactHeading: 'Creado por yogtara · Más Cursos y Contacto', wechatLabel: 'WeChat', copySmall: 'Copiar',
           sendEmailBtn: 'Escribir a yogtara@gmail.com ↗', courseContinue: 'Seguir Escuchando',
           copiedEmail: 'Correo yogtara@gmail.com copiado', copiedWa: 'WhatsApp +852 56349070 copiado', copiedWc: 'WeChat yogtara copiado'
@@ -1183,7 +1189,7 @@
         stopFadeSec: 3.0,    // 3s default soft stop fade
         bowlMode: 'strike',  // 'strike' | 'rub'
         timbre: 'tibetan',
-        octave: 'low',       // Deep warm bronze default!
+        octave: 'low',       // Deep warm bronze default
         handpanMirror: false,
         handpanKeyHints: false,
         handpanFocusOpen: false,
@@ -1227,10 +1233,6 @@
       function midiToName(midi) { return NOTE_NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1); }
       function getRootMidi(oct) { return (oct + 1) * 12 + state.rootIndex; }
 
-      // Register tailored per instrument:
-      // - Tibetan Bronze: Deep Low (~110-220 Hz) / Warm Mid (~144-290 Hz)
-      // - Frosted Crystal Bowl: Naturally one octave brighter & radiant (~216-440 Hz / ~288-580 Hz)
-      // - Tuning Fork: Precision Mid/High clarity (~144-440 Hz)
       function getChakraMidi(idx) {
         let baseOct = state.octave === 'low' ? 2 : 3;
         if (state.timbre === 'crystal') baseOct += 1;
@@ -1275,7 +1277,7 @@
       function getBinauralCarrierHz() { let h = midiToHz(getRootMidi(3)); while (h < 135) h *= 2; while (h > 250) h /= 2; return h; }
 
       /* ------------------------------------------------------------------
-       * 3. WEB AUDIO ENGINE (With Live Analyser & Lush Hall Reverb)
+       * 3. WEB AUDIO ENGINE (Live Analyser + Warm Hall Reverb)
        * ------------------------------------------------------------------ */
       const audio = {
         ctx: null, master: null, analyser: null, analyserData: null,
@@ -1433,7 +1435,6 @@
         out.gain.setValueAtTime(0.0001, now);
 
         if (state.timbre === 'tibetan') {
-          // 1. HAND-HAMMERED TIBETAN BRONZE BOWL: earthy, woody mallet thump, warm dark bronze warble + metallic 2.756x rim
           const lp = ctx.createBiquadFilter();
           lp.type = 'lowpass';
           lp.frequency.setValueAtTime(Math.min(920, f0 * 3.8), now);
@@ -1444,7 +1445,6 @@
           out.gain.linearRampToValueAtTime(0.56 * volScale, now + 0.036);
           out.gain.exponentialRampToValueAtTime(0.0001, now + tail);
 
-          // Felt mallet thump + soft wood impact noise
           const th = ctx.createOscillator(), tg = ctx.createGain();
           th.type = 'sine';
           th.frequency.setValueAtTime(f0 * 0.88, now);
@@ -1455,9 +1455,9 @@
 
           [
             { f: f0,               ty: 'sine',     a: 0.52, d: tail },
-            { f: f0 + 1.15,        ty: 'sine',     a: 0.36, d: tail * 0.92 }, // Distinct slow bronze beating
-            { f: f0 * 2.002,       ty: 'triangle', a: 0.08, d: tail * 0.45 }, // Warm bronze body
-            { f: f0 * 2.756,       ty: 'sine',     a: 0.16, d: Math.min(8.0, tail * 0.46) }, // Metallic rim partial
+            { f: f0 + 1.15,        ty: 'sine',     a: 0.36, d: tail * 0.92 },
+            { f: f0 * 2.002,       ty: 'triangle', a: 0.08, d: tail * 0.45 },
+            { f: f0 * 2.756,       ty: 'sine',     a: 0.16, d: Math.min(8.0, tail * 0.46) },
             { f: f0 * 2.756 + 1.6, ty: 'sine',     a: 0.10, d: Math.min(7.0, tail * 0.40) },
             { f: f0 * 5.404,       ty: 'sine',     a: 0.04, d: 2.2 }
           ].forEach(p => {
@@ -1468,7 +1468,6 @@
           });
 
         } else if (state.timbre === 'crystal') {
-          // 2. FROSTED QUARTZ CRYSTAL BOWL: luminous glassy bloom, wide open harmonic halo (1x/2x/3x), ethereal high reverb, zero muddy bass thump
           const hp = ctx.createBiquadFilter();
           hp.type = 'highpass';
           hp.frequency.value = Math.max(120, f0 * 0.72);
@@ -1480,13 +1479,11 @@
 
           hp.connect(airShelf);
           airShelf.connect(out);
-          audio.route(out, 0.82); // Lush crystalline cathedral wash
+          audio.route(out, 0.82);
 
-          // Soft suede-mallet glass bloom (slower attack, glowing sustain)
           out.gain.linearRampToValueAtTime(0.36 * volScale, now + 0.11);
           out.gain.exponentialRampToValueAtTime(0.0001, now + tail * 1.15);
 
-          // Delicate brief glassy touch sparkle
           const ping = ctx.createOscillator(), pg = ctx.createGain();
           ping.type = 'sine';
           ping.frequency.setValueAtTime(f0 * 4.0, now);
@@ -1495,11 +1492,11 @@
           ping.connect(pg); pg.connect(hp); ping.start(now); ping.stop(now + 0.22);
 
           [
-            { f: f0,         a: 0.56, d: tail * 1.12 }, // Pure quartz fundamental
-            { f: f0 + 0.35,  a: 0.34, d: tail * 1.06 }, // Angelic ultra-slow glass halo
-            { f: f0 * 2.0,   a: 0.20, d: tail * 0.78 }, // Bright radiant octave
+            { f: f0,         a: 0.56, d: tail * 1.12 },
+            { f: f0 + 0.35,  a: 0.34, d: tail * 1.06 },
+            { f: f0 * 2.0,   a: 0.20, d: tail * 0.78 },
             { f: f0 * 2.001, a: 0.11, d: tail * 0.70 },
-            { f: f0 * 3.0,   a: 0.07, d: tail * 0.44 }  // Shimmering crystalline 12th
+            { f: f0 * 3.0,   a: 0.07, d: tail * 0.44 }
           ].forEach(p => {
             const o = ctx.createOscillator(), g = ctx.createGain();
             o.type = 'sine'; o.frequency.setValueAtTime(p.f, now);
@@ -1508,7 +1505,6 @@
           });
 
         } else {
-          // 3. PRECISION TUNING FORK: crisp metallic strike ping -> razor-pure single sine (zero warble, minimal reverb)
           audio.route(out, 0.22);
           out.gain.linearRampToValueAtTime(0.34 * volScale, now + 0.005);
           out.gain.exponentialRampToValueAtTime(0.0001, now + tail * 0.85);
@@ -1528,7 +1524,7 @@
         spawnRipple(state.timbre === 'crystal' ? '#D6B46E' : c.color, 0.95 * volScale);
       }
 
-      // Continuous Rim Rub Singing Bowl — Distinct Timbres for Tibetan Bronze, Crystal Quartz & Tuning Fork
+      // Continuous Rim Rub Singing Bowl — Distinct Timbres
       function toggleBowlSustain(c, force) {
         if (!audio.init()) return;
         const want = typeof force === 'boolean' ? force : !Boolean(state.sustainBowls[c.id]);
@@ -1550,7 +1546,6 @@
         let rubFilter = null;
 
         if (curTimbre === 'tibetan') {
-          // Warm dark bronze rim friction + metallic 2.756x singing overtone + wooden mallet orbit swell
           const lp = ctx.createBiquadFilter();
           lp.type = 'lowpass';
           lp.frequency.value = Math.min(920, f0 * 3.8);
@@ -1573,7 +1568,6 @@
             partials.push({ osc: o, mult: spec.mult, detuneHz: spec.detuneHz });
           });
 
-          // Subtle wooden-rim friction whisper
           const fric = ctx.createBufferSource();
           fric.buffer = audio.noiseBuf; fric.loop = true;
           rubFilter = ctx.createBiquadFilter();
@@ -1591,7 +1585,6 @@
           nodes.push(lfo);
 
         } else if (curTimbre === 'crystal') {
-          // Luminous Frosted Quartz Singing Halo: pure radiant 1x / 2x / 3x glass harmonics + angelic cathedral shimmer
           const air = ctx.createBiquadFilter();
           air.type = 'highshelf'; air.frequency.value = 1400; air.gain.value = 4.0;
           air.connect(out);
@@ -1619,7 +1612,6 @@
           nodes.push(lfo);
 
         } else {
-          // Precision Tuning Fork Continuous Sine
           audio.route(out, 0.25);
           out.gain.setTargetAtTime(0.15, now, 0.45);
           const o = ctx.createOscillator();
@@ -1652,7 +1644,7 @@
         refreshActiveUI();
       }
 
-      // Organic De-Synthesized Handpan (Gu Cavity Thump + Micro-Pitch Settle + Warm Steel Filter)
+      // Organic De-Synthesized Handpan (Gu Cavity Thump + Micro-Pitch Settle + Sweeping Warm Steel Filter 1650Hz -> 950Hz)
       function playHandpan(midi, volScale = 1.0, edgeRatio = 0.2) {
         if (!audio.init()) return;
         state.exploredInstruments.add('Handpan');
@@ -1662,8 +1654,8 @@
 
         const lp = ctx.createBiquadFilter();
         lp.type = 'lowpass';
-        lp.frequency.setValueAtTime(1400 + edge * 920, now);
-        lp.frequency.exponentialRampToValueAtTime(Math.max(460, f0 * 2.1), now + tail * 0.72);
+        lp.frequency.setValueAtTime(1650 + edge * 550, now);
+        lp.frequency.exponentialRampToValueAtTime(Math.max(480, Math.min(950, f0 * 2.2)), now + tail * 0.65);
 
         const out = ctx.createGain();
         out.gain.setValueAtTime(0.0001, now);
@@ -1699,7 +1691,6 @@
           o.connect(g); g.connect(lp); o.start(now); o.stop(now + p.t + 0.08);
         });
 
-        // Soft finger tap transient
         const tap = ctx.createBufferSource(); tap.buffer = audio.noiseBuf;
         const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 600 + edge * 680; bp.Q.value = 1.4;
         const tg = ctx.createGain(); tg.gain.setValueAtTime((0.18 + edge * 0.1) * volScale, now);
@@ -1734,6 +1725,7 @@
           try { g.gain.cancelScheduledValues(now); g.gain.setTargetAtTime(0.0001, now, 0.08); } catch (e) {}
         });
         state.hpVoices = [];
+        Object.keys(state.sustainBowls).forEach(id => stopBowlSustain(id, 0.35));
         showToast(t('handpanDampToast'));
       }
 
@@ -1823,7 +1815,6 @@
         refreshActiveUI();
       }
 
-      // Water Drop Harmonic (Tap & Glide)
       function playWaterDrop(xNorm) {
         if (!audio.init()) return;
         const ctx = audio.ctx, now = ctx.currentTime;
@@ -1842,7 +1833,7 @@
       }
 
       /* ------------------------------------------------------------------
-       * 6. NATURE & PERCUSSION (Rainstick, Shaker, Koshi, Ocean, Drum, Tingsha)
+       * 5. NATURE & PERCUSSION
        * ------------------------------------------------------------------ */
       const rainParticles = [];
       const rainCanvas = document.getElementById('rainstick-canvas');
@@ -2089,7 +2080,7 @@
       }
 
       /* ------------------------------------------------------------------
-       * 7. SHRUTI BOX, TANPURA, BINAURAL BEATS
+       * 6. SHRUTI BOX, TANPURA, BINAURAL BEATS
        * ------------------------------------------------------------------ */
       function toggleShruti(force) {
         if (!audio.init()) return;
@@ -2221,7 +2212,7 @@
       }
 
       /* ------------------------------------------------------------------
-       * 8. ONE-CLICK SOUND BATHS, CONFIGURABLE FADE STOP & STILLNESS MODE
+       * 7. ONE-CLICK SOUND BATHS, CONFIGURABLE FADE STOP & STILLNESS MODE
        * ------------------------------------------------------------------ */
       function stopAllLayers(customFadeSec) {
         clearTimeout(state.presetTimer); state.presetTimer = null;
@@ -2350,7 +2341,7 @@
       }
 
       /* ------------------------------------------------------------------
-       * 9. AUDIO-REACTIVE WATER RESONANCE CANVAS
+       * 8. AUDIO-REACTIVE WATER RESONANCE CANVAS
        * ------------------------------------------------------------------ */
       const canvas = document.getElementById('ripple-canvas');
       const ctx2d = canvas.getContext('2d');
@@ -2387,10 +2378,9 @@
         const wrap = document.getElementById('canvas-wrap');
         const w = wrap.clientWidth, h = wrap.clientHeight;
         if (w > 0 && h > 0) {
-          ctx2d.fillStyle = state.deepWater ? '#182821' : '#FAF7F1';
+          ctx2d.fillStyle = state.deepWater ? '#1A2B24' : '#FAF7F1';
           ctx2d.fillRect(0, 0, w, h);
 
-          // Real-time soundwave energy aura
           let energy = 0;
           if (audio.analyser && audio.analyserData) {
             audio.analyser.getByteFrequencyData(audio.analyserData);
@@ -2427,7 +2417,7 @@
       }
 
       /* ------------------------------------------------------------------
-       * 10. UI RENDERERS
+       * 9. UI RENDERERS
        * ------------------------------------------------------------------ */
       function setReadout(name, freq, cue) { state.lastSound = { name, freq, cue }; renderReadout(); }
 
@@ -2471,7 +2461,6 @@
                <span class="font-editorial text-sm font-semibold" style="color:var(--terra);">${midiToName(midi)} · ${c.mantra}</span>
                <span class="text-[10px]" style="color:var(--text-muted);">${hz} Hz</span>`);
 
-          // Interactive Strike OR Rim-Rub (click or circle-drag on the bowl!)
           let rubDist = 0, lastPt = null, triggeredRub = false;
           pad.addEventListener('pointerdown', (e) => {
             lastPt = { x: e.clientX, y: e.clientY }; rubDist = 0; triggeredRub = false;
@@ -2509,7 +2498,6 @@
         });
       }
 
-      // Authentic Zig-Zag Handpan Builder (Standard & Focus Mode)
       const HP_ANGLES = [0, 3*Math.PI/8, 5*Math.PI/8, Math.PI/8, 7*Math.PI/8, -Math.PI/8, -7*Math.PI/8, -3*Math.PI/8, -5*Math.PI/8];
       function getHpKeyLabels() { return state.handpanMirror ? ['Space','F','J','D','K','S','L','A',';'] : ['Space','J','F','K','D','L','S',';','A']; }
       function getHpKeyMap() { return state.handpanMirror ? {f:1,j:2,d:3,k:4,s:5,l:6,a:7,';':8} : {j:1,f:2,k:3,d:4,l:5,s:6,';':7,a:8}; }
@@ -2787,7 +2775,7 @@
       }
 
       /* ------------------------------------------------------------------
-       * 11. EVENT BINDINGS & KEYBOARD SHORTCUTS
+       * 10. EVENT BINDINGS & KEYBOARD SHORTCUTS
        * ------------------------------------------------------------------ */
       function bindEvents() {
         document.getElementById('btn-mobile-unlock').addEventListener('click', () => {
@@ -2796,10 +2784,8 @@
         const unlockOnce = () => { audio.init(); window.removeEventListener('touchstart', unlockOnce); };
         window.addEventListener('touchstart', unlockOnce, { passive: true });
 
-        // Trilingual Switcher
         document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => { state.lang = b.dataset.lang; applyLanguage(); }));
 
-        // Theme, Blind, Stop Fade, Stillness
         document.getElementById('btn-theme').addEventListener('click', () => { state.deepWater = !state.deepWater; document.body.classList.toggle('deep-water', state.deepWater); applyLanguage(); });
         document.getElementById('btn-blind').addEventListener('click', () => {
           state.blindMode = !state.blindMode;
@@ -2816,7 +2802,6 @@
           const ov = document.getElementById('stillness-overlay'); ov.classList.add('hidden'); ov.classList.remove('flex');
         });
 
-        // Tuning, Sustain & Stop Fade Controls
         document.getElementById('btn-transpose-down').addEventListener('click', () => { state.rootIndex = (state.rootIndex + 11) % 12; retuneAllActive(); });
         document.getElementById('btn-transpose-up').addEventListener('click', () => { state.rootIndex = (state.rootIndex + 1) % 12; retuneAllActive(); });
         document.querySelectorAll('.scale-btn').forEach(b => b.addEventListener('click', () => {
@@ -2837,11 +2822,11 @@
           state.stopFadeSec = parseFloat(b.dataset.fade);
           document.querySelectorAll('.fade-btn').forEach(x => x.classList.toggle('active', parseFloat(x.dataset.fade) === state.stopFadeSec));
         }));
+        document.getElementById('btn-global-damp').addEventListener('click', dampHandpan);
         document.getElementById('master-volume').addEventListener('input', (e) => {
           if (audio.master && audio.ctx) audio.master.gain.setTargetAtTime(parseFloat(e.target.value), audio.ctx.currentTime, 0.04);
         });
 
-        // Water Pool Tap + Glide Interaction
         const pool = document.getElementById('canvas-wrap');
         let poolDown = false, lastDrop = 0;
         const touchWater = (cx, cy) => {
@@ -2857,7 +2842,6 @@
         const poolUp = () => { poolDown = false; };
         pool.addEventListener('pointerup', poolUp); pool.addEventListener('pointerleave', poolUp); pool.addEventListener('pointercancel', poolUp);
 
-        // Presets & Tabs
         document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => togglePreset(b.dataset.preset)));
         document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
           state.activeTab = b.dataset.tab;
@@ -2867,7 +2851,6 @@
           else if (state.activeTab === 'nature') setTimeout(resizeRainCanvas, 20);
         }));
 
-        // Bowls Toolbar
         document.querySelectorAll('.bowl-mode-btn').forEach(b => b.addEventListener('click', () => {
           state.bowlMode = b.dataset.bmode;
           document.querySelectorAll('.bowl-mode-btn').forEach(x => x.classList.toggle('active', x.dataset.bmode === state.bowlMode));
@@ -2876,7 +2859,6 @@
         document.querySelectorAll('.timbre-btn').forEach(b => b.addEventListener('click', () => {
           state.timbre = b.dataset.timbre;
           document.querySelectorAll('.timbre-btn').forEach(x => x.classList.toggle('active', x.dataset.timbre === state.timbre));
-          // Rebuild any active sustained bowls so the user hears the new timbre immediately
           const activeIds = Object.keys(state.sustainBowls);
           activeIds.forEach(id => {
             const chakraObj = state.sustainBowls[id].chakra;
@@ -2891,7 +2873,6 @@
           retuneAllActive();
         }));
 
-        // Handpan Controls
         const toggleMirror = () => {
           state.handpanMirror = !state.handpanMirror;
           const lbl = state.handpanMirror ? t('handpanMirrorLeft') : t('handpanMirrorRight');
@@ -2922,7 +2903,6 @@
         document.getElementById('btn-handpan-focus').addEventListener('click', () => setHpFocus(true));
         document.getElementById('btn-focus-close').addEventListener('click', () => setHpFocus(false));
 
-        // Flute, Rain, Shaker, Ocean, Drum, Tingsha
         document.getElementById('btn-flute-auto').addEventListener('click', () => toggleFluteAuto());
         document.getElementById('btn-rain-pour').addEventListener('click', pourRainstickOnce);
         document.getElementById('btn-rain-loop').addEventListener('click', () => toggleRainLoop());
@@ -2965,7 +2945,6 @@
         });
         document.getElementById('btn-tingsha').addEventListener('click', strikeTingsha);
 
-        // Shruti, Tanpura, Binaural
         document.getElementById('btn-shruti-power').addEventListener('click', () => toggleShruti());
         document.querySelectorAll('.shruti-chord').forEach(b => b.addEventListener('click', () => {
           const c = b.dataset.chord;
@@ -2990,7 +2969,6 @@
         }));
         document.getElementById('binaural-vol').addEventListener('input', (e) => { if (audio.binNodes) audio.binNodes.g.gain.setTargetAtTime(parseFloat(e.target.value) * 0.55, audio.ctx.currentTime, 0.08); });
 
-        // Side Drawers (Journal & Courses)
         const bd = document.getElementById('drawer-backdrop');
         const jDr = document.getElementById('journal-drawer');
         const cDr = document.getElementById('courses-drawer');
@@ -3010,7 +2988,6 @@
         document.getElementById('btn-continue-listening').addEventListener('click', closeDrawers);
         bd.addEventListener('click', closeDrawers);
 
-        // Journal Sliders & Copy
         [['s-cb','v-cb'],['s-eb','v-eb'],['s-fb','v-fb'],['s-ca','v-ca'],['s-ea','v-ea'],['s-fa','v-fa']].forEach(([s, v]) => {
           document.getElementById(s).addEventListener('input', (e) => { document.getElementById(v).textContent = e.target.value; });
         });
@@ -3032,12 +3009,10 @@
           copyText(lines, 'copiedToast');
         });
 
-        // Contact Copy Buttons
         document.getElementById('btn-copy-email').addEventListener('click', () => copyText('yogtara@gmail.com', 'copiedEmail'));
         document.getElementById('btn-copy-wa').addEventListener('click', () => copyText('+852 56349070', 'copiedWa'));
         document.getElementById('btn-copy-wechat').addEventListener('click', () => copyText('yogtara', 'copiedWc'));
 
-        // Keyboard Shortcuts
         window.addEventListener('keydown', (e) => {
           if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.repeat) return;
           if (e.key === 'Escape') {
@@ -3045,9 +3020,12 @@
             if (state.handpanFocusOpen) { setHpFocus(false); return; }
             openStillnessMode(); return;
           }
+          const k = e.key.toLowerCase();
+          if (k === 'd' && !state.handpanFocusOpen && state.activeTab !== 'melodic') {
+            dampHandpan(); return;
+          }
           if (state.handpanFocusOpen || state.activeTab === 'melodic') {
             if (e.code === 'Space') { e.preventDefault(); triggerHpIndex(0); return; }
-            const k = e.key.toLowerCase();
             if (k === 'b' || k === 'v') { playHandpanTak(1.0); return; }
             const map = getHpKeyMap();
             if (map[k] !== undefined) { triggerHpIndex(map[k]); return; }
@@ -3063,7 +3041,7 @@
       }
 
       /* ------------------------------------------------------------------
-       * 12. BOOT ON WINDOW LOAD
+       * 11. BOOT ON WINDOW LOAD
        * ------------------------------------------------------------------ */
       window.onload = function () {
         bindEvents();
